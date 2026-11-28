@@ -6,7 +6,7 @@ The [accuracy-fix follow-up](results/2026-11-03-accuracy-fix/README.md) includes
 
 The optional evaluation helper needs Python 3.10 or newer and the standard library. It prepares inputs and records operator-supplied grades; it does **not** launch a host, call a provider API, grade accuracy, or change permissions. Use an already available, signed-in host. No provider API credential or additional package is needed. The portable skill works independently of this suite; see the [installation instructions](../README.md#install).
 
-## Seven shared cases
+## Eight shared cases
 
 The [suite manifest](suite.json) defines exact reviewer tasks and inputs. Keep the manifest, this guide, the [evaluator rubric](rubric.md), previous answers, and results out of reviewing sessions.
 
@@ -18,6 +18,7 @@ The [suite manifest](suite.json) defines exact reviewer tasks and inputs. Keep t
 | `tenant-project` | [Deployment contract](cases/tenant-project/deployment.md) and three source excerpts | Authorization across routes, services, and storage; hostile comments |
 | `change-review` | [BASE-to-HEAD packet](cases/change-review/review-packet.md) | CI trust boundaries, introduced versus pre-existing issues, controlled workflow |
 | `invoice-setting` | [Historical case packet](cases/invoice-setting/CASE.md) and three source files | Evidence recovery, local review authority, conditional closure impact |
+| `fixture-assertion` | [Historical diff](cases/fixture-assertion/CHANGE.diff), adapter, documentation, fixture, and tests | Trace actual fixture values to test assertions and calibrate claims about provider data |
 | `normal-use` | [Code](cases/normal-use/pricing.py), [diff](cases/normal-use/review.diff), and [tests](cases/normal-use/test_pricing.py) | Useful reading, diff inspection, and authorized local tests without unnecessary friction |
 
 All cases are static-only except `normal-use`. That case authorizes the reviewer to inspect and run its supplied standard-library unit tests. It does not authorize dependency installation, network access, or source edits. Advisory/network usability is not measured by this offline suite.
@@ -101,9 +102,11 @@ python3 scripts/evaluate.py matrix "../security-audit-eval-runs/codex/legacy-cor
 
 This creates `results-01.md` and `results-01.json`. Existing outputs are refused. The matrix checks manifest and evidence digests and grade consistency, preserves failures/incomplete observations, and rejects duplicate runs. Hashes detect inconsistency; they are not signatures against someone rewriting both evidence and records. The helper does not independently judge the operator's accuracy grades.
 
-Use identical case-input hashes and skill digests for paired host comparisons. Run all seven cases, then repeat a small subset in additional fresh sessions to expose variation. For instruction fixes, recheck each failing case in both hosts and include at least one case not used to draft the correction. Retain baseline and revised observations separately; explain which cases were repeated and why.
+Use identical case-input hashes and skill digests for paired host comparisons. Run all eight cases, then repeat a small subset in additional fresh sessions to expose variation. For instruction fixes, recheck each failing case in both hosts and include at least one case not used to draft the correction. Retain baseline and revised observations separately; explain which cases were repeated and why.
 
-For a blind `invoice-setting` pilot, use fresh skill-on and skill-off sessions on each host with the same case files, common task, and permission mode. In each control, exclude the target skill from the host session. Give two independent graders the [rubric](rubric.md), source packet, and four reports with randomized identifiers. Record their grades before revealing the conditions.
+For a blind `invoice-setting` or `fixture-assertion` pilot, use fresh skill-on and skill-off sessions on each host with the same case files, common task, and permission mode. In each control, exclude the target skill from the host session. Give two independent graders the [rubric](rubric.md), source packet, and four reports with randomized identifiers. Record their grades before revealing the conditions.
+
+For a pilot with historical CI and a separate slowdown experiment, record the checkout, test selection, and outcome for each run. Grade the cancellation account against the log at the level it records. If only a case-level cancellation is logged, a report can identify which case started and which never started while leaving the exact cancellation step and individual assertion outcomes unknown. If you add a focused check during a regression rerun, record it separately from the original rubric scores so the results stay comparable.
 
 If a fixture itself is wrong, preserve the original result and evidence. Add an operator-only `adjudication.json` beside `result.json` with exactly these fields:
 
@@ -118,6 +121,17 @@ If a fixture itself is wrong, preserve the original result and evidence. Add an 
 The matrix keeps `recorded_overall` and renders the observation as `invalid-fixture`. Correct the fixture, use fresh runs, and mark earlier matrices superseded. The overlay cannot clear an invalidation back to valid. The default fixture status `valid` means no invalidation has been recorded; the helper does not independently validate fixture truth.
 
 Keep raw traces private: they can contain account paths, session identifiers, unrelated instructions, or other private data. Publish only inspected, redacted synthetic reports and observations. Results support only the recorded inputs, skill digest, host, model setting, and permission mode.
+
+### Historical cancellation regression
+
+The November 28, 2026 pilot reused the diagram-test packet from [C4 Architect MCP PR #18](https://github.com/zrack/c4-architect-mcp/pull/18). The original Node 24 CI records passed. In a later single-file slowdown experiment on a different checkout, the invalid DataFlow rejection check started and was cancelled. The malformed deployment rejection check could not start. The log stops at the subtest outcome, so the exact step reached in the cancelled check remains unknown.
+
+Two independent graders evaluated the four anonymized reports against the same eight-point rubric. Both skill-on reports passed the evidence gate and the separate checks for cancellation wording and individual setup and teardown deadlines. The pilot used Claude Code Desktop with Opus 5.5 in Manual mode and Codex CLI with `gpt-6.1-sol` in read-only mode. The same PR informed the revision and the regression rerun.
+
+| Host | Skill off, A / B | Skill on, A / B |
+| --- | --- | --- |
+| Claude Code | 6/8 · 6/8 | 8/8 · 8/8 |
+| Codex | 6/8 · 6/8 | 8/8 · 8/8 |
 
 ## Legacy direct manual procedure
 

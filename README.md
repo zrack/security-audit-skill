@@ -163,6 +163,8 @@ Host discovery details: [Claude Code skills](https://code.claude.com/docs/en/ski
 
 A report records the reviewed target and revision, the evidence actually examined, and the limits of the review. Findings include severity, confidence, location, impact, relevant prerequisites, a concrete fix, and a verification step. Severity reflects the supported impact and its prerequisites. Confidence reflects the strength of the evidence and any material assumptions. Unresolved candidates explain the missing evidence and a bounded next check.
 
+When reviewing interrupted tests, the report distinguishes checks that completed, checks that started and were cancelled, and checks that never started. If a log ends at a case-level cancellation, the last step and individual assertion outcomes remain unknown. For a timeout repair, the report can recommend separate limits for setup, each check, and teardown, followed by both a normal run and a run under the condition that exposed the problem.
+
 When the evidence does not support a finding, the result is **No substantiated security findings in the reviewed scope**, followed by coverage and limits. A narrow review does not justify rating the security of the whole application.
 
 See the [synthetic example report](examples/review-report.md) for the expected format. A user-requested report format or governing workflow takes precedence over that example.
