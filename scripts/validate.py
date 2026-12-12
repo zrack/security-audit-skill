@@ -60,6 +60,7 @@ def validate(repository: Path) -> list[str]:
         "skills/security-audit/agents/openai.yaml",
         "assets/security-audit-workflow.svg", "docs/validation.md",
         "examples/review-packet.md", "examples/review-report.md",
+        "schemas/review-v2.schema.json", "schemas/summary-v2.schema.json", "examples/review-v2.json",
         "schemas/review-v1.schema.json", "schemas/summary-v1.schema.json",
         "scripts/findings.py", "docs/structured-reviews.md", "examples/review-v1.json",
         "scripts/portable.py", "scripts/compare.py", "scripts/evaluate.py", "evals/decisions.md", "evals/suite.json",

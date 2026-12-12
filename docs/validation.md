@@ -1,5 +1,9 @@
 # Validation and compatibility
 
+## v0.7.0
+
+Dated review tests cover the 30 and 90 day boundaries, reopened episodes, last known severity during blocked reviews, undated history, invalid dates and downgrade refusal. The [dashboard handoff](structured-reviews.md#portfolio-dashboard) uses aggregate counts only. This release does not establish detection accuracy or run live portfolio scans.
+
 ## v0.6.0
 
 The [structured review utility](structured-reviews.md) adds ten tests for schema constraints, relative paths, identity, prior digest checks, changed projections, incomplete coverage, explicit verification, repeated findings, SARIF mapping and exit status. The synthetic review and summary were checked with JSON Schema, and the complete synthetic export passed the SARIF 2.1.0 schema. Five sequential synthetic reviews exercised the local Ledger command, including duplicate delivery and unchanged registry state. No live findings, external code scanning upload, recurring model run or portfolio decision are implied.

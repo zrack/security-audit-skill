@@ -2,6 +2,7 @@
 """Validate redacted reviews and maintain a private, append-only review series."""
 
 import argparse
+from datetime import date
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -67,7 +68,10 @@ def validate(value, schema, field="review"):
 
 
 def check(review):
-    validate(review, load(SCHEMAS / "review-v1.schema.json"))
+    version = 2 if isinstance(review, dict) and review.get("schemaVersion") == 2 else 1
+    validate(review, load(SCHEMAS / f"review-v{version}.schema.json"))
+    if version == 2 and date.fromisoformat(review["reviewedOn"]) > date.today():
+        raise ValueError("Review date is in the future")
     if len(encode(review)) > MAX_BYTES:
         raise ValueError("Canonical review exceeds 8 MiB")
     if review["coverage"] != "complete" and review["resolutions"]:
@@ -104,15 +108,36 @@ def sarif(review):
             "properties": properties,
         })
     return {"version": "2.1.0", "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
-            "runs": [{"tool": {"driver": {"name": "Security Audit", "version": "0.6.0",
+            "runs": [{"tool": {"driver": {"name": "Security Audit", "version": ("0.7.0" if "reviewedOn" in review else "0.6.0"),
                                           "rules": list(rules.values())}},
                       "automationDetails": {"id": "security-audit/" + review["scope"] + "/"},
                       "properties": {"revision": review["revision"], "repository": review["repository"],
                                      "limits": review["limits"]}, "results": results}]}
 
 
+def metrics(state, reviewed_on):
+    """Current open episodes, including the last known severity of unseen items."""
+    severity = dict.fromkeys(LEVELS, 0)
+    ages = dict.fromkeys(("under30", "days30to89", "days90plus", "unknown"), 0)
+    today = date.fromisoformat(reviewed_on)
+    for item in state.values():
+        if item["status"] == "resolved":
+            continue
+        severity[item["severity"]] += 1
+        opened = item["opened"]
+        if opened is None:
+            ages["unknown"] += 1
+        else:
+            days = (today - date.fromisoformat(opened)).days
+            ages["under30" if days < 30 else "days30to89" if days < 90 else "days90plus"] += 1
+    return {"reviewedOn": reviewed_on, "severity": severity, "ageDays": ages}
+
+
 def transition(review, prior, state, sequence):
     check(review)
+    reviewed_on = review.get("reviewedOn")
+    if prior and "reviewedOn" in prior and (not reviewed_on or reviewed_on < prior["reviewedOn"]):
+        raise ValueError("A dated series requires nondecreasing review dates")
     scope = fingerprint(review["repository"], review["scope"])
     if review["previous"] != (prior["reviewHash"] if prior else None):
         raise ValueError("Stale or missing previous review digest")
@@ -129,7 +154,8 @@ def transition(review, prior, state, sequence):
         status = "new" if not old else "reopened" if old["status"] == "resolved" else "persistent"
         if status == "persistent" and list(LEVELS).index(item["severity"]) > list(LEVELS).index(old["severity"]):
             changes["escalated"].append(key)
-        updated[key] = {"ruleId": item["ruleId"], "severity": item["severity"], "status": status}
+        opened = old["opened"] if status == "persistent" else reviewed_on
+        updated[key] = {"opened": opened, "ruleId": item["ruleId"], "severity": item["severity"], "status": status}
         changes[status].append(key)
     for resolution in review["resolutions"]:
         key = resolution["id"]
@@ -142,7 +168,10 @@ def transition(review, prior, state, sequence):
                "sequence": sequence, "reviewHash": sha256(encode(review)).hexdigest(),
                "revision": review["revision"], "previous": review["previous"],
                "coverage": review["coverage"], "counts": {k: len(v) for k, v in changes.items()}}
-    validate(receipt, load(SCHEMAS / "summary-v1.schema.json"))
+    if reviewed_on:
+        receipt.update(schemaVersion=2, **metrics(updated, reviewed_on))
+    version = receipt["schemaVersion"]
+    validate(receipt, load(SCHEMAS / f"summary-v{version}.schema.json"))
     files = {"review.json": review, "summary.json": receipt, "changes.json": changes}
     if review["coverage"] == "complete":
         files["review.sarif"] = sarif(review)
