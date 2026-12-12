@@ -64,10 +64,11 @@ class PackageTests(unittest.TestCase):
         self.assertFalse(list(outside.iterdir()))
         out.unlink()
         out.mkdir()
+        before = (self.root / "LICENSE").read_bytes()
         (out / "security-audit.zip").symlink_to(self.root / "LICENSE")
         with self.assertRaises(ValueError):
             build_package(self.root)
-        self.assertEqual((self.root / "LICENSE").read_bytes(), b"MIT notice\n")
+        self.assertEqual((self.root / "LICENSE").read_bytes(), before)
 
     def test_reject_redirected_source_parent(self):
         source = self.root / "skills"
