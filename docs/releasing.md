@@ -10,18 +10,18 @@ Install under the same account and environment that runs the host. If you use WS
 
 Check GitHub CLI sign-in with `gh auth status`. If needed, complete `gh auth login` using your own GitHub account. You do not need write or administrator access to this public repository to verify a release.
 
-For **v0.5.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.5.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.5.0.
+For **v0.6.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.6.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.6.0.
 
 ### 1. Download and verify
 
 Run in your terminal. Create a new, empty directory first; choose another directory name if it already exists. These commands work in macOS/Linux shells and Windows PowerShell:
 
 ```sh
-mkdir security-audit-v0.5.0
-cd security-audit-v0.5.0
-gh release verify v0.5.0 --repo zrack/security-audit-skill
-gh release download v0.5.0 --repo zrack/security-audit-skill --pattern security-audit.zip
-gh release verify-asset v0.5.0 security-audit.zip --repo zrack/security-audit-skill
+mkdir security-audit-v0.6.0
+cd security-audit-v0.6.0
+gh release verify v0.6.0 --repo zrack/security-audit-skill
+gh release download v0.6.0 --repo zrack/security-audit-skill --pattern security-audit.zip
+gh release verify-asset v0.6.0 security-audit.zip --repo zrack/security-audit-skill
 ```
 
 Verify the ZIP's build identity against the reviewed source and workflow commit. Replace both occurrences of REVIEWED_COMMIT with the same lowercase 40-character commit from the reviewed release. Never trust a commit supplied only by the downloaded metadata.
@@ -75,7 +75,7 @@ Using your file manager, create the parent `skills` directory below if needed, t
 
 Here, `~` and `%USERPROFILE%` refer to your user home/profile folder. Enable hidden-file display if your file manager hides the dot-prefixed directories. Use a destination with no existing `security-audit` folder; compare and back up an older installation before replacing it.
 
-For example, a Codex installation must end in `~/.agents/skills/security-audit/SKILL.md` (Windows: `%USERPROFILE%\.agents\skills\security-audit\SKILL.md`). Avoid an extra `security-audit/security-audit` level. The ZIP intentionally has no `scripts/install.py`.
+For example, a Codex installation must end in `~/.agents/skills/security-audit/SKILL.md` (Windows: `%USERPROFILE%\.agents\skills\security-audit\SKILL.md`). Avoid an extra `security-audit/security-audit` level. The ZIP intentionally excludes Python utilities. Use the tagged source checkout for [structured report conversion](structured-reviews.md).
 
 ### 3. Open the host and try it
 
@@ -119,12 +119,12 @@ The owner can inspect release immutability with `gh api repos/zrack/security-aud
 5. Publication creates or verifies the version tag at the expected commit, produces build provenance, prepares a draft with its assets, checks the asset inventory/digests, and publishes. It never force-moves tags or replaces uploaded assets.
 6. Confirm the published release is immutable, then run the consumer verification commands against the downloaded ZIP and expected commit.
 
-After reviewing the current remote `main` revision, choose a new, unused stable version. This **Bash** example uses v0.5.1:
+After reviewing the current remote `main` revision, choose a new, unused stable version. This **Bash** example uses v0.6.1:
 
 ```sh
 git fetch origin main
 release_commit=$(git rev-parse origin/main)
-release_version=v0.5.1
+release_version=v0.6.1
 gh workflow run release.yml --repo zrack/security-audit-skill --ref main \
   -f version="$release_version" -f expected_sha="$release_commit"
 ```

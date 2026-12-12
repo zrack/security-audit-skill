@@ -1,6 +1,6 @@
 # Security policy
 
-This repository contains an instruction-only security-review skill and its bundled Markdown references, installation, validation, and packaging tools. It is not an audit service. Reports should concern a security issue in this repository, such as unsafe installer behavior or instructions that cause a supported trust-boundary failure.
+This repository contains an instruction-only security-review skill and its bundled Markdown references, installation, validation, reporting and packaging tools. It is not an audit service. Reports should concern a security issue in this repository, such as unsafe installer behavior or instructions that cause a supported trust-boundary failure.
 
 ## Report privately
 
@@ -15,3 +15,7 @@ Vulnerabilities found in another project while using this skill belong with that
 Security fixes are made against the current default branch. There is no separate long-term support policy for older copies. Installed skills are local copies unless you deliberately link them to a checkout; review and apply updates when appropriate.
 
 Review requests do not authorize testing discovered credentials, probing live systems, or publishing private findings. Keep any reproduction within the authorization you already have.
+
+## Review artifacts
+
+Treat all reports and history as private. Only use redacted inputs. Schema validation cannot identify secrets or authenticate findings. Keep private archives outside repositories. Do not publish SARIF, upload traces, or share compact summaries without authorization. Keep independent backups of the trusted review digest.
