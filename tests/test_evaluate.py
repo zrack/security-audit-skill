@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from portable import REFERENCES
 from compare import compare
 from evaluate import EvaluationError, check, digest, main, matrix, prepare, record
 
@@ -28,6 +29,9 @@ class EvaluationTests(unittest.TestCase):
         (skill / "agents").mkdir(parents=True)
         for name, content in {"SKILL.md": "Synthetic skill\n", "agents/openai.yaml": "interface: {}\n", "LICENSE": "MIT\n"}.items():
             (skill / name).write_text(content, encoding="utf-8")
+        (skill / "references").mkdir()
+        for name in REFERENCES:
+            (skill / name).write_text("Synthetic guidance\n", encoding="utf-8")
         self.suite = {"schema_version": 1, "cases": [{
             "id": "sample", "title": "Synthetic case", "source": "evals/cases/sample",
             "target": ".", "mode": "static", "focus": ["test"],
@@ -421,6 +425,24 @@ class EvaluationTests(unittest.TestCase):
                 self.assertEqual(set(manifest["input_sha256"]),
                                  {p for p, item in manifest["before"].items()
                                   if item["kind"] == "file" and not p.startswith(".agents/")})
+
+    def test_prior_three_file_skill_and_incomplete_modular_skill(self):
+        import shutil
+        prior = self.repository / "skills/security-audit"
+        shutil.rmtree(prior / "references")
+        manifest = prepare(self.repository, "sample", "codex", self.run, variant="previous", previous=prior)
+        self.assertEqual(set(manifest["skill_sha256"]), {"SKILL.md", "agents/openai.yaml", "LICENSE"})
+        with self.assertRaises(EvaluationError):
+            prepare(self.repository, "sample", "codex", self.base / "candidate")
+        (prior / "SKILL.md").write_text("[Guidance](references/example.md)")
+        with self.assertRaises(EvaluationError):
+            prepare(self.repository, "sample", "codex", self.base / "prior", variant="previous", previous=prior)
+
+    def test_modified_reference_fails_workspace_integrity(self):
+        self.prepare()
+        location = self.run / "workspace/.agents/skills/security-audit" / REFERENCES[0]
+        location.write_text("Changed")
+        self.assertEqual(self.record()["integrity"], "fail")
 
 
 if __name__ == "__main__":

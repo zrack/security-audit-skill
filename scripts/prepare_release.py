@@ -70,7 +70,7 @@ def verify_archive(archive_path: Path, repository: Path) -> None:
     expected = {f"security-audit/{relative}" for relative in PORTABLE_FILES}
     with zipfile.ZipFile(archive_path) as archive:
         if len(archive.infolist()) != len(expected) or set(archive.namelist()) != expected:
-            raise ValueError("Portable archive must contain exactly the three portable files")
+            raise ValueError("Portable archive must contain exactly the expected portable files")
         if archive.testzip() is not None:
             raise ValueError("Portable archive failed its CRC check")
         for entry in archive.infolist():

@@ -1,6 +1,6 @@
 # Releases and verified installation
 
-The portable skill remains three files: `SKILL.md`, `agents/openai.yaml`, and `LICENSE`. Release controls protect how those files reach you. They do not change your host's tools or require a particular permission mode.
+The portable skill contains ten files, including seven topic references. Release controls protect how those files reach you. They do not change your host's tools or require a particular permission mode.
 
 ## Verify and install a release
 
@@ -10,26 +10,24 @@ Install under the same account and environment that runs the host. If you use WS
 
 Check GitHub CLI sign-in with `gh auth status`. If needed, complete `gh auth login` using your own GitHub account. You do not need write or administrator access to this public repository to verify a release.
 
-For **v0.4.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.4.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.4.0.
-
-The commands below are a reproducible **prior-release example for v0.2.0**, whose source is [commit `6d1b7bbea1e9804585df912a51d53cb350dea9d5`](https://github.com/zrack/security-audit-skill/commit/6d1b7bbea1e9804585df912a51d53cb350dea9d5). Review the source changes you intend to trust. When selecting another release, change its version and both `--source-digest` and `--signer-digest` values together to that release's expected commit; do not copy a commit from downloaded metadata alone.
+For **v0.5.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.5.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.5.0.
 
 ### 1. Download and verify
 
 Run in your terminal. Create a new, empty directory first; choose another directory name if it already exists. These commands work in macOS/Linux shells and Windows PowerShell:
 
 ```sh
-mkdir security-audit-v0.2.0
-cd security-audit-v0.2.0
-gh release verify v0.2.0 --repo zrack/security-audit-skill
-gh release download v0.2.0 --repo zrack/security-audit-skill --pattern security-audit.zip
-gh release verify-asset v0.2.0 security-audit.zip --repo zrack/security-audit-skill
+mkdir security-audit-v0.5.0
+cd security-audit-v0.5.0
+gh release verify v0.5.0 --repo zrack/security-audit-skill
+gh release download v0.5.0 --repo zrack/security-audit-skill --pattern security-audit.zip
+gh release verify-asset v0.5.0 security-audit.zip --repo zrack/security-audit-skill
 ```
 
-Verify the ZIP's build identity against that exact source and workflow commit. This is one command on one line, including in PowerShell:
+Verify the ZIP's build identity against the reviewed source and workflow commit. Replace both occurrences of REVIEWED_COMMIT with the same lowercase 40-character commit from the reviewed release. Never trust a commit supplied only by the downloaded metadata.
 
 ```sh
-gh attestation verify security-audit.zip --repo zrack/security-audit-skill --signer-workflow zrack/security-audit-skill/.github/workflows/release.yml --source-ref refs/heads/main --source-digest 6d1b7bbea1e9804585df912a51d53cb350dea9d5 --signer-digest 6d1b7bbea1e9804585df912a51d53cb350dea9d5 --deny-self-hosted-runners
+gh attestation verify security-audit.zip --repo zrack/security-audit-skill --signer-workflow zrack/security-audit-skill/.github/workflows/release.yml --source-ref refs/heads/main --source-digest REVIEWED_COMMIT --signer-digest REVIEWED_COMMIT --deny-self-hosted-runners
 ```
 
 Stop if any verification fails. Do not bypass a failure by accepting a checksum alone. A valid signature binds origin and bytes; it does not establish that the instructions are safe or that the host is configured appropriately.
@@ -55,6 +53,14 @@ Open `unpacked`. Its inner `security-audit` folder contains exactly:
 ```text
 security-audit/
 ├── SKILL.md
+├── references/
+│   ├── application-security.md
+│   ├── cloud-security.md
+│   ├── supply-chain.md
+│   ├── agent-security.md
+│   ├── evidence-integrity.md
+│   ├── test-integrity.md
+│   └── reporting.md
 ├── agents/
 │   └── openai.yaml
 └── LICENSE
@@ -113,12 +119,12 @@ The owner can inspect release immutability with `gh api repos/zrack/security-aud
 5. Publication creates or verifies the version tag at the expected commit, produces build provenance, prepares a draft with its assets, checks the asset inventory/digests, and publishes. It never force-moves tags or replaces uploaded assets.
 6. Confirm the published release is immutable, then run the consumer verification commands against the downloaded ZIP and expected commit.
 
-After reviewing the current remote `main` revision, choose a new, unused stable version. This **Bash** example uses v0.5.0:
+After reviewing the current remote `main` revision, choose a new, unused stable version. This **Bash** example uses v0.5.1:
 
 ```sh
 git fetch origin main
 release_commit=$(git rev-parse origin/main)
-release_version=v0.5.0
+release_version=v0.5.1
 gh workflow run release.yml --repo zrack/security-audit-skill --ref main \
   -f version="$release_version" -f expected_sha="$release_commit"
 ```

@@ -22,6 +22,20 @@ Use it for a security-focused review of a snippet, selected files, working-tree 
 
 A suspicious pattern starts an investigation. It does not automatically become a vulnerability. The skill separates supported findings, candidates that need validation, and optional hardening observations.
 
+## What's new in v0.5.0
+
+The shared instructions now link to seven focused guides. The core retains scope, authorization, evidence, severity, reporting and blocked-review handling. Load only the relevant guides for each review.
+
+- [Application security](skills/security-audit/references/application-security.md)
+- [Cloud security](skills/security-audit/references/cloud-security.md)
+- [Supply chain](skills/security-audit/references/supply-chain.md)
+- [Agent security](skills/security-audit/references/agent-security.md)
+- [Evidence integrity](skills/security-audit/references/evidence-integrity.md)
+- [Test integrity](skills/security-audit/references/test-integrity.md)
+- [Reporting](skills/security-audit/references/reporting.md)
+
+Upgrade the entire directory. Replacing only `SKILL.md` would leave the references missing. The evaluation tools still accept verified three-file releases as earlier comparison inputs. See the [validation record](docs/validation.md) for observed results and limits.
+
 ## Install
 
 Start with a working, signed-in **Claude Code or Codex** on your computer. This skill has no separate account or API setup. If you need the host first, follow the official [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) or [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli).
@@ -38,7 +52,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode; 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows:
 
 ```sh
-git clone --branch v0.4.0 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.5.0 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -65,7 +79,7 @@ The installer prints `Installed` and the destination for each selected host. `Al
 | Claude Code | `~/.claude/skills/security-audit/SKILL.md` |
 | Codex | `~/.agents/skills/security-audit/SKILL.md` |
 
-Here, `~` means the home directory of the account running Python, including your user profile on Windows. The installer creates missing skill folders and copies only the portable instructions, metadata, and license. It does not install scanners or change host permissions.
+Here, `~` means the home directory of the account running Python, including your user profile on Windows. The installer creates missing skill folders and copies the core instructions, seven topic references, metadata and license. It does not install scanners or change host permissions.
 
 Next, [open the host and run your first review](#use). A successful file copy and host discovery are separate checks.
 
@@ -180,7 +194,8 @@ A saved decision can cause a review inbox to discard a verified follow-up during
 ```text
 security-audit-skill/
 ├── skills/security-audit/
-│   ├── SKILL.md                 # Portable review instructions
+│   ├── SKILL.md                 # Shared review method and topic selection
+│   ├── references/              # Seven focused guides loaded as needed
 │   ├── agents/openai.yaml        # Codex display metadata and default prompt
 │   └── LICENSE                  # MIT notice retained in portable installs
 ├── assets/
@@ -195,6 +210,7 @@ security-audit-skill/
 ├── docs/releasing.md            # Verified installation and maintainer release process
 ├── evals/                       # Shared cases, rubric, and recorded native-host results
 ├── scripts/
+│   ├── portable.py              # Shared file inventory
 │   ├── install.py               # Personal or project installation
 │   ├── validate.py              # Structural checks
 │   ├── evaluate.py              # Isolated case preparation and explicit result recording
@@ -209,7 +225,7 @@ security-audit-skill/
 └── LICENSE
 ```
 
-The portable instructions live in `SKILL.md`. The host supplies the model, tools, repository access, and authorization. The Python scripts support installation, validation, packaging, and evaluation records; they are not audit engines.
+The portable instructions start in `SKILL.md`. Install the entire folder so its relative links resolve. The host supplies the model, tools, repository access, and authorization. The Python scripts support installation, validation, packaging, and evaluation records; they are not audit engines.
 
 ## Compare review quality
 

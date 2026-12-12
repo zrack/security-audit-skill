@@ -19,8 +19,9 @@ import sys
 from typing import Any
 
 
+from portable import BASE_FILES, PORTABLE_FILES
+
 HOSTS = {"claude": ".claude", "codex": ".agents"}
-PORTABLE = ("SKILL.md", "agents/openai.yaml", "LICENSE")
 STATES = {
     "invocation": {"verified", "unverified", "failed"},
     "quality": {"pass", "fail", "ungraded"},
@@ -163,13 +164,18 @@ def prepare(repository: Path, case_id: str, host: str, run: Path, *, variant: st
         raise EvaluationError("Repeat must be positive")
     skill = {}
     source_root = previous.resolve() if previous else repository / "skills/security-audit"
-    for name in (() if variant == "off" else PORTABLE):
+    inventory = PORTABLE_FILES
+    if previous and not os.path.lexists(source_root / "references"):
+        inventory = BASE_FILES
+    for name in (() if variant == "off" else inventory):
         path = source_root / name
         if not path.resolve().is_relative_to(source_root.resolve()):
             raise EvaluationError("Redirected skill source")
         if path.is_symlink() or not path.is_file():
             raise EvaluationError(f"Missing regular portable skill file: {name}")
         skill[name] = path.read_bytes()
+    if inventory == BASE_FILES and b"references/" in skill["SKILL.md"]:
+        raise EvaluationError("Previous skill is missing its reference directory")
     run.mkdir(parents=True, exist_ok=False)
     workspace = run / "workspace"
     workspace.mkdir()

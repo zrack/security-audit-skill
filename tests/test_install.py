@@ -14,6 +14,8 @@ from unittest import mock
 
 
 INSTALLER_PATH = Path(__file__).resolve().parents[1] / "scripts" / "install.py"
+sys.path.insert(0, str(INSTALLER_PATH.parent))
+from portable import REFERENCES
 SPEC = importlib.util.spec_from_file_location("security_audit_installer", INSTALLER_PATH)
 assert SPEC is not None and SPEC.loader is not None
 installer = importlib.util.module_from_spec(SPEC)
@@ -29,6 +31,9 @@ class InstallerTests(unittest.TestCase):
         self.repository = self.root / "checkout"
         self.source = self.repository / "skills" / "security-audit"
         (self.source / "agents").mkdir(parents=True)
+        (self.source / "references").mkdir()
+        for name in REFERENCES:
+            (self.source / name).write_text("Synthetic guidance\n", encoding="utf-8")
         (self.source / "SKILL.md").write_text("---\nname: security-audit\n---\nReview supported findings.\n", encoding="utf-8")
         (self.source / "agents" / "openai.yaml").write_text("interface:\n  display_name: Security Audit\n", encoding="utf-8")
         (self.repository / "LICENSE").write_text("MIT License\nFixture copyright\n", encoding="utf-8")
@@ -68,6 +73,7 @@ class InstallerTests(unittest.TestCase):
         expected = {
             "SKILL.md": (self.source / "SKILL.md").read_bytes(),
             "agents/openai.yaml": (self.source / "agents" / "openai.yaml").read_bytes(),
+            **{name: (self.source / name).read_bytes() for name in REFERENCES},
             "LICENSE": (self.repository / "LICENSE").read_bytes(),
         }
         for target in ("claude", "codex"):
@@ -294,6 +300,7 @@ class InstallerTests(unittest.TestCase):
         script = self.repository / "scripts" / "install.py"
         script.parent.mkdir()
         shutil.copyfile(INSTALLER_PATH, script)
+        shutil.copyfile(INSTALLER_PATH.with_name("portable.py"), script.parent / "portable.py")
         project = self.root / "CLI project with spaces"
         project.mkdir()
 
@@ -313,6 +320,7 @@ class InstallerTests(unittest.TestCase):
         script = self.repository / "scripts" / "install.py"
         script.parent.mkdir()
         shutil.copyfile(INSTALLER_PATH, script)
+        shutil.copyfile(INSTALLER_PATH.with_name("portable.py"), script.parent / "portable.py")
         (self.repository / "LICENSE").unlink()
 
         result = subprocess.run(

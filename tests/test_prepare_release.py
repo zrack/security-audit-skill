@@ -12,6 +12,7 @@ import zipfile
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from portable import REFERENCES
 from prepare_release import (
     PAYLOAD_FILES, REPOSITORY, WORKFLOW_REF, checksum_text, prepare_release,
     validate_inputs, verify_archive, verify_payload,
@@ -41,6 +42,9 @@ class PrepareReleaseTests(unittest.TestCase):
         self.root = Path(self.directory.name).resolve()
         source = self.root / "skills/security-audit"
         (source / "agents").mkdir(parents=True)
+        (source / "references").mkdir()
+        for name in REFERENCES:
+            (source / name).write_text("Synthetic guidance\n", encoding="utf-8")
         (source / "SKILL.md").write_text("Synthetic portable skill\n", encoding="utf-8")
         (source / "agents/openai.yaml").write_text("interface: {}\n", encoding="utf-8")
         (source / "LICENSE").write_text("Synthetic MIT notice\n", encoding="utf-8")
@@ -74,6 +78,7 @@ class PrepareReleaseTests(unittest.TestCase):
         archive_path = output / "security-audit.zip"
         with zipfile.ZipFile(archive_path) as archive:
             self.assertEqual(set(archive.namelist()), {
+                *("security-audit/" + name for name in REFERENCES),
                 "security-audit/SKILL.md", "security-audit/agents/openai.yaml", "security-audit/LICENSE",
             })
             self.assertEqual(archive.read("security-audit/SKILL.md"),
@@ -192,7 +197,7 @@ class PrepareReleaseTests(unittest.TestCase):
         archive_path = output / "security-audit.zip"
         with zipfile.ZipFile(archive_path, "a") as archive:
             archive.writestr("security-audit/unreviewed.txt", "Extra content")
-        with self.assertRaisesRegex(ValueError, "exactly the three"):
+        with self.assertRaisesRegex(ValueError, "exactly the expected"):
             verify_archive(archive_path, self.root)
         self.prepare()
         (self.root / "skills/security-audit/SKILL.md").write_text("Different source\n", encoding="utf-8")

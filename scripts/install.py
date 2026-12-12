@@ -12,8 +12,9 @@ import sys
 from typing import Mapping
 
 
+from portable import PORTABLE_FILES
+
 SKILL_NAME = "security-audit"
-PORTABLE_FILES = (Path("SKILL.md"), Path("agents/openai.yaml"))
 TARGET_PATHS = {"claude": Path(".claude/skills"), "codex": Path(".agents/skills")}
 
 
@@ -35,11 +36,11 @@ def _exists(path: Path) -> bool:
 
 def _source_files(repository: Path) -> tuple[Path, dict[Path, bytes]]:
     source = repository / "skills" / SKILL_NAME
-    required = {relative: source / relative for relative in PORTABLE_FILES}
+    required = {Path(relative): source / relative for relative in PORTABLE_FILES}
     required[Path("LICENSE")] = repository / "LICENSE"
     contents = {}
     for relative, path in required.items():
-        if path.is_symlink() or not path.is_file():
+        if path.is_symlink() or not path.is_file() or path.resolve() != path:
             raise InstallError(f"Required source file is missing or is not a regular file: {path}")
         try:
             contents[relative] = path.read_bytes()

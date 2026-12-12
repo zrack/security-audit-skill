@@ -1,6 +1,6 @@
 # Security policy
 
-This repository contains an instruction-only security-review skill and its installation, validation, and packaging tools. It is not an audit service. Reports should concern a security issue in this repository, such as unsafe installer behavior or instructions that cause a supported trust-boundary failure.
+This repository contains an instruction-only security-review skill and its bundled Markdown references, installation, validation, and packaging tools. It is not an audit service. Reports should concern a security issue in this repository, such as unsafe installer behavior or instructions that cause a supported trust-boundary failure.
 
 ## Report privately
 

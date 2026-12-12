@@ -10,8 +10,7 @@ import sys
 import tempfile
 import zipfile
 
-
-PORTABLE_FILES = ("SKILL.md", "agents/openai.yaml", "LICENSE")
+from portable import PORTABLE_FILES
 
 
 def regular_source(path: Path, repository: Path) -> None:
