@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-$script_hash'; base-uri 'none'; form-action 'none'">
+<title>Security Audit · Review history</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f6fb;color:#1b2337;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main,header div{max-width:1170px;margin:auto;padding:0 4%}
+header{background:#192440;color:white}
+header div,.line,.filters{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+header div{padding-block:16px}header b{display:flex;gap:10px;align-items:center}
+header b:before{content:"";width:17px;height:18px;border:2px solid #b2befd;border-radius:4px 4px 11px 11px}
+header span{color:#cdd7f8;font-size:13px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.12;letter-spacing:-.045em;margin:32px 0 8px}
+h2{font-size:18px;letter-spacing:-.02em;margin:0 0 12px}
+p,small,caption,output{color:#52607a;font-size:14px}p{margin:0 0 20px}
+.stats,.charts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+.charts{grid-template-columns:1fr 1fr}
+article,section{background:white;border:1px solid #dae0ee;border-radius:15px;padding:20px}
+article{color:#52607a;font-weight:550;font-size:14px}
+article strong{display:block;font-size:33px;line-height:1.25;letter-spacing:-.04em;color:#18213e;margin-top:5px}
+article:first-child{background:#3046a3;border-color:#3046a3;color:#e3e8ff}
+article:first-child strong{color:white}
+.band{display:grid;align-items:center;grid-template-columns:102px 1fr 42px;gap:8px;font-size:14px;line-height:1.95}
+.band b{text-align:right}
+progress{width:100%;height:11px;border:0;appearance:none;background:#eef1f7;border-radius:4px;overflow:hidden}
+progress::-webkit-progress-bar{background:#eef1f7}
+progress::-webkit-progress-value{background:var(--accent,#788398)}
+progress::-moz-progress-bar{background:var(--accent,#788398)}
+.critical,.days90plus{--accent:#ac2854}.high,.days30to89{--accent:#d56b2c}.medium{--accent:#d8a334}
+.low,.under30{--accent:#238476}
+.filters{justify-content:flex-start;margin:5px 0 18px}
+[hidden]{display:none!important}
+input,button,select{max-width:100%;padding:10px 14px;border:1px solid #b9c2d7;background:white;color:inherit;font:inherit;border-radius:8px}
+button,summary{cursor:pointer}button:hover,summary:hover{background:#f0f4ff}
+:focus-visible{outline:3px solid #4a62d3;outline-offset:2px}
+details,.absent{border-top:1px solid #e0e4ee}
+.absent{padding:16px 4px;color:#86441d}
+summary{list-style:none;display:grid;grid-template-columns:minmax(0,1.3fr) 1fr 2fr 22px;align-items:center;gap:12px;padding:18px 4px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:#3046a3;font-size:22px}
+details[open] summary:after{content:"−"}
+.danger{color:#a02a4b}.clear{color:#147358}.watch{color:#92440e}
+small{display:block;font-size:13px}
+code,b{overflow-wrap:anywhere}
+.scroll{overflow:auto;padding:8px 0;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+caption{text-align:left;padding-bottom:10px}th,td{text-align:right;border-bottom:1px solid #e1e5f1;padding:10px}
+th:first-child{text-align:left}thead{background:#f3f5fa}
+footer{padding:18px 2px}
+@media(max-width:760px){
+.stats{grid-template-columns:1fr 1fr}.charts{grid-template-columns:1fr}
+article,section{padding:14px}
+summary{grid-template-columns:minmax(0,1fr) 24px;gap:6px}
+summary span{grid-column:1}summary:after{grid-column:2;grid-row:1}
+.filters>*{width:100%}
+}
+</style>
+</head>
+<body>
+<header><div><b>Security Audit</b><span>Private report · Generated $generated</span></div></header>
+<main>
+<h1>Review history</h1>
+<p>Latest results from $scopes reviewed scopes. Findings can overlap across scopes. Counts include unverified items.</p>
+<div class="stats">
+<article>Repositories reviewed<strong>$reviewed / $total</strong></article>
+<article>Open findings<strong>$outstanding</strong></article>
+<article>Known high or critical<strong>$urgent</strong></article>
+<article>Repositories with gaps<strong>$gaps</strong></article>
+</div>
+<div class="charts">
+<section><h2>Last known severity</h2>$severity</section>
+<section><h2>Days open at last review</h2>$ages</section>
+</div>
+<section>
+<div class="line"><h2>Follow-up by scope</h2><output id="status" aria-live="polite"></output></div>
+<p>Open a row to compare reviews. Filters leave portfolio totals unchanged.</p>
+<div class="filters" hidden>
+<input type="search" aria-label="Search by repository or scope" placeholder="Repository or scope digest">
+<select aria-label="Filter reviews">
+<option value="">All rows</option><option value="urgent">High or critical</option>
+<option value="gap">Coverage gaps</option><option value="aged">90+ days open</option>
+<option value="repeat">Persistent or reopened</option><option value="regression">New, escalated or reopened</option>
+<option value="unknown">Missing age or severity</option>
+</select><button type="button">Reset</button>
+</div>
+$cards
+</section>
+<footer><p>Coverage gaps include missing histories for expected repositories, incomplete reviews and unverified findings.
+An escalation also counts as persistent. Undated reviews have no age or severity breakdown.</p></footer>
+</main>
+<script>
+"use strict";
+const search = document.querySelector("input");
+const filter = document.querySelector("select");
+const rows = document.querySelectorAll("[data-tags]");
+function refresh() {
+  const term = search.value.trim().toLowerCase();
+  let count = 0;
+  for (const row of rows) {
+    row.hidden = !row.dataset.name.includes(term) ||
+      (filter.value !== "" && !row.dataset.tags.split(" ").includes(filter.value));
+    if (!row.hidden) count++;
+  }
+  document.querySelector("#status").textContent = count + " of " + rows.length + " rows";
+}
+search.addEventListener("input", refresh);
+filter.addEventListener("change", refresh);
+document.querySelector("button").addEventListener("click", () => {
+  search.value = filter.value = "";
+  refresh();
+  search.focus();
+});
+refresh();
+document.querySelector(".filters").hidden = false;
+</script>
+</body>
+</html>

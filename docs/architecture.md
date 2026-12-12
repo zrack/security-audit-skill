@@ -1,0 +1,52 @@
+# Security Audit architecture
+
+## AP-001 · Portability is a release requirement
+
+**Decision · Accepted December 12, 2026.** A team must be able to install the review instructions, use its own compatible host, retain its evidence and render its reporting from the public distribution alone. Removing every integration must leave that workflow intact. The project maintainer's accounts, private repositories, network, storage and credentials must never be prerequisites.
+
+Continuity Ledger is the **first integration customer**. It consumes the same documented summaries available to any other adopter. Its registry, GitHub origin check, storage layout and decision gates belong to that integration.
+
+| Boundary | Responsibility | Dependency |
+| --- | --- | --- |
+| Portable skill | Scope, evidence, severity and reporting instructions | User-selected compatible host, model and authorized tools |
+| History | Validate reviews, replay evidence, derive changes and export SARIF and summaries | Public source files, Python 3.10+ standard library, local disk |
+| Dashboard | Render one or more verified histories as a self-contained HTML file | Same source files and a local browser |
+| Integration | Map a summary to a consumer's project, access policy and decisions | Optional consumer-owned adapter |
+
+## Data flow
+
+```mermaid
+flowchart TD
+    R["User-controlled review"] --> V["Local history verification"]
+    V --> H["Private review history"]
+    H --> D["Offline dashboard"]
+    H --> E["SARIF for complete reviews"]
+    H --> S["Versioned summary"]
+    S --> L["Optional Continuity Ledger import"]
+    S --> O["Other optional consumers"]
+```
+
+### Rules for changes
+
+1. Keep host-specific metadata separate from the review method. A plain Markdown report must remain usable without the Python tools.
+2. Keep local history and reporting independent of network services, provider SDKs, Git remotes, account registration, telemetry and license servers. Distribution, release verification and the user's chosen AI host may need connectivity. The host's own data handling remains subject to the user's configuration.
+3. Keep the full review, evidence, changes and SARIF under the operator's control. Generating a report grants no authority to send it. Consumers pull only the minimum agreed contract through an explicitly configured handoff.
+4. Publish contracts and examples alongside code. Use stable namespace/project labels without requiring a hosting provider. Preserve existing history replay. For incompatible changes introduce a new schema version, retain readers for existing records and document migration.
+5. Keep provider credentials, retries and policy decisions inside adapters. Consumer failure may stop an import. It must never invalidate an otherwise valid local review or prevent reporting.
+
+## Release checks
+
+- [Offline acceptance tests](../tests/test_dashboard.py) run the reporting pipeline in a fresh directory with only public files, standard-library Python, no Git metadata and a guard against network or subprocess calls. Browser checks exercise filtering at narrow and desktop widths.
+- Run [the quickstart](standalone.md) with no adapters installed. Verify that modified or duplicate histories cannot produce a partial report. Confirm that sensitive evidence and source paths stay out of HTML.
+- Run [the first consumer's contract check](integrations.md#consumer-acceptance) separately. A private consumer is never a required build or release dependency.
+
+## Roadmap
+
+| Milestone | Acceptance target |
+| --- | --- |
+| v0.8.0 | Public standalone reporting and an optional summary handoff |
+| v0.9.0 | Opt-in incremental checks with provider-neutral commands and a local fallback |
+| v1.0.0 | Reproducible distribution and documented compatibility and upgrade guarantees |
+| v1.1.0 | Additional adapters tested independently against the public contract |
+
+Later milestones are proposals. No scheduled jobs, external services or new integrations are enabled by installing the skill.

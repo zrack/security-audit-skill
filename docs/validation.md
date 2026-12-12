@@ -1,5 +1,11 @@
 # Validation and compatibility
 
+## v0.8.0
+
+[Dashboard tests](../tests/test_dashboard.py) isolate public files from installed packages, host integrations and Git metadata. They reject external calls during the fictional reporting exercise, validate field minimization and test historical counts, omitted repositories, malformed histories and output boundaries. The Linux Chrome check exercises filtering, search, reset and expansion. [Consumer acceptance](integrations.md#consumer-acceptance) is separate. These checks measure workflow portability, not security detection accuracy.
+
+A separate local exercise on December 12, 2026 used one fictional project, a v1 review and a dated v2 escalation. The first consumer previewed both summaries without writes, accepted them in order, ignored identical retries and rejected a changed repository or conflicting duplicate. Both reports counted one open high finding and one escalation. The test checked that the registry stayed byte-identical and that synthetic evidence, source path and issue ID stayed outside the consumer archive. No personal registry or live project reviews were used.
+
 ## v0.7.0
 
 Dated review tests cover the 30 and 90 day boundaries, reopened episodes, last known severity during blocked reviews, undated history, invalid dates and downgrade refusal. The [dashboard handoff](structured-reviews.md#portfolio-dashboard) uses aggregate counts only. This release does not establish detection accuracy or run live portfolio scans.

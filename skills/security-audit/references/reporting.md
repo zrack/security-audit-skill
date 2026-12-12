@@ -13,6 +13,10 @@ A useful finding can be short. For example, “Medium severity, high confidence,
 
 If the target was unavailable, lead with the blocked review and the exact missing input. If only part was inspected, label the result partial and name the omitted components. Keep the summary consistent with the underlying evidence.
 
+## Standalone operation
+
+Use the operator’s own host and storage. No project registration, private integration or external upload is required. The public source distribution includes an optional offline dashboard. Run it only when authorized, using local histories and a new private HTML destination. A namespace/project label does not require a remote repository. An integration request is separate from the review and should use only the authorized summary.
+
 ## Structured reviews
 
 Use this format when requested. Preserve the owning workflow’s schema when one applies. For Security Audit v2, emit a single JSON object. In the source checkout, `schemas/review-v2.schema.json` defines structural constraints and `scripts/findings.py` checks cross-record rules. An installed skill can produce the object without the checkout. Do not invent repository, revision, evidence, or previous digest to satisfy a required field. If a required identity is missing, describe the gap and provide a scoped human report.

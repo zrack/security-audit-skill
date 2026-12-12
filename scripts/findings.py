@@ -178,7 +178,8 @@ def transition(review, prior, state, sequence):
     return files, updated
 
 
-def replay(history):
+def verified_records(history):
+    """Yield each summary and state after checking every file in its record."""
     if history.is_symlink():
         raise ValueError("Use a dedicated history directory, not a symlink")
     prior, state = None, {}
@@ -196,6 +197,13 @@ def replay(history):
                         or path.read_bytes() != expected):
                     raise ValueError("Changed history record")
             prior = files["summary.json"]
+            yield prior, state
+
+
+def replay(history):
+    prior, state = None, {}
+    for summary, current in verified_records(history):
+        prior, state = summary, current
     return prior, state
 
 

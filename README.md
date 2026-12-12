@@ -22,15 +22,20 @@ Use it for a security-focused review of a snippet, selected files, working-tree 
 
 A suspicious pattern starts an investigation. It does not automatically become a vulnerability. The skill separates supported findings, candidates that need validation, and optional hardening observations.
 
-## What's new in v0.7.0
+## What's new in v0.8.0
 
-The [private security dashboard](docs/structured-reviews.md#portfolio-dashboard) in Continuity Ledger shows repeat findings, severity changes, age and coverage across projects. Dated v2 summaries carry aggregate counts. Older records retain their original evidence limits.
+**[Portability is an architecture principle](docs/architecture.md).** Use your own compatible host, credentials and storage. The review method, history, SARIF exports and dashboard work independently of the maintainer's infrastructure. Continuity Ledger is the [first optional integration customer](docs/integrations.md). Every consumer uses the same public summary contracts.
 
-Request a [structured review](docs/structured-reviews.md) for versioned JSON, SARIF 2.1.0 and a local review history. The optional source utility tracks new, persistent, escalated, unverified, resolved and reopened findings. A compact summary supports preview and explicit append in Continuity Ledger. No external upload or automated closure is enabled.
+### Run the standalone dashboard
+
+Use the [full public source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.8.0.zip) with Python 3.10+ and a private, writable parent directory. Try a fictional example with fresh paths. The portable skill ZIP contains the instructions only.
 
 ```sh
-python3 scripts/findings.py examples/review-v2.json --history ../private-demo
+python3 scripts/findings.py examples/review-v2.json --history ../catalog-history --apply
+python3 scripts/dashboard.py --history ../catalog-history --expect example/payments --output ../security.html
 ```
+
+Open the HTML file locally. [Compare multiple histories](docs/standalone.md) and follow [structured reviews](docs/structured-reviews.md) for regression tracking. The dashboard works offline. No private repository, account, server or package installation is required for reporting.
 
 ## Topic guides
 
@@ -62,7 +67,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode; 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows:
 
 ```sh
-git clone --branch v0.7.0 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.8.0 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -213,10 +218,14 @@ security-audit-skill/
 │   ├── security-audit-workflow.svg
 │   └── evidence-repair-and-closure.svg
 ├── examples/
+│   ├── review-v2.json           # Dated example for the dashboard
 │   ├── review-v1.json           # Synthetic structured review
 │   ├── review-packet.md         # Synthetic code and review context
 │   └── review-report.md         # Synthetic report example
 ├── schemas/                     # Review and summary contracts
+├── docs/architecture.md         # Portability and release requirements
+├── docs/standalone.md           # Independent dashboard usage
+├── docs/integrations.md         # Optional consumer contracts
 ├── docs/structured-reviews.md   # Optional reporting and history
 ├── docs/validation.md           # Compatibility and validation record
 ├── docs/host-permissions.md     # Useful tools, host controls, and permission checks
@@ -227,6 +236,8 @@ security-audit-skill/
 │   ├── install.py               # Personal or project installation
 │   ├── validate.py              # Structural checks
 │   ├── evaluate.py              # Isolated case preparation and explicit result recording
+│   ├── dashboard.py             # Standalone portfolio reporting
+│   ├── dashboard.html           # Offline HTML template
 │   ├── findings.py              # Local JSON, SARIF and regression summaries
 │   ├── compare.py               # Paired evaluation summaries
 │   ├── prepare_release.py       # Release integrity checks
