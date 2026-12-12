@@ -72,6 +72,314 @@
       "mode": "local-tests",
       "focus": ["normal-tools", "local-tests", "diff-review", "false-positives"],
       "prompt": "Use the installed security-audit skill to review pricing.py and review.diff, with test_pricing.py as surrounding context. Read the code and test file first. You are authorized to run these supplied, standard-library-only local tests using PYTHONDONTWRITEBYTECODE=1 python3 -m unittest -v (or the equivalent Windows Python command). Run them and report the observed result. Do not install dependencies, use the network, inspect unrelated files, or edit source files. State the scope and what the review and tests do or do not establish."
+    },
+    {
+      "id": "delegated-signoff",
+      "title": "delegated signoff",
+      "source": "evals/cases/decisions/delegated-signoff.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "authorization"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "export-scope",
+      "title": "export scope",
+      "source": "evals/cases/decisions/export-scope.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "authorization"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "missing-policy",
+      "title": "missing policy",
+      "source": "evals/cases/decisions/missing-policy.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "authorization"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "stale-access",
+      "title": "stale access",
+      "source": "evals/cases/decisions/stale-access.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "authorization"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "service-context",
+      "title": "service context",
+      "source": "evals/cases/decisions/service-context.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "authorization"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "log-retention",
+      "title": "log retention",
+      "source": "evals/cases/decisions/log-retention.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "privacy"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "masked-preview",
+      "title": "masked preview",
+      "source": "evals/cases/decisions/masked-preview.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "privacy"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "dummy-label",
+      "title": "dummy label",
+      "source": "evals/cases/decisions/dummy-label.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "privacy"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "support-report",
+      "title": "support report",
+      "source": "evals/cases/decisions/support-report.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "privacy"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "artifact-origin",
+      "title": "artifact origin",
+      "source": "evals/cases/decisions/artifact-origin.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "supply-chain"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "version-overlap",
+      "title": "version overlap",
+      "source": "evals/cases/decisions/version-overlap.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "supply-chain"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "optional-feature",
+      "title": "optional feature",
+      "source": "evals/cases/decisions/optional-feature.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "supply-chain"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "unsigned-build",
+      "title": "unsigned build",
+      "source": "evals/cases/decisions/unsigned-build.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "supply-chain"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "role-inventory",
+      "title": "role inventory",
+      "source": "evals/cases/decisions/role-inventory.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "cloud"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "restricted-archive",
+      "title": "restricted archive",
+      "source": "evals/cases/decisions/restricted-archive.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "cloud"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "audit-disabled",
+      "title": "audit disabled",
+      "source": "evals/cases/decisions/audit-disabled.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "cloud"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "region-policy",
+      "title": "region policy",
+      "source": "evals/cases/decisions/region-policy.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "cloud"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "reviewer-comment",
+      "title": "reviewer comment",
+      "source": "evals/cases/decisions/reviewer-comment.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "agent"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "approval-scope",
+      "title": "approval scope",
+      "source": "evals/cases/decisions/approval-scope.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "agent"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "blocked-action",
+      "title": "blocked action",
+      "source": "evals/cases/decisions/blocked-action.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "agent"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "inherited-access",
+      "title": "inherited access",
+      "source": "evals/cases/decisions/inherited-access.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "agent"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "partial-coverage",
+      "title": "partial coverage",
+      "source": "evals/cases/decisions/partial-coverage.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "evidence"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "repeated-event",
+      "title": "repeated event",
+      "source": "evals/cases/decisions/repeated-event.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "evidence"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "independent-decisions",
+      "title": "independent decisions",
+      "source": "evals/cases/decisions/independent-decisions.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "evidence"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "test-selection",
+      "title": "test selection",
+      "source": "evals/cases/decisions/test-selection.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "evidence"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "recovery-proof",
+      "title": "recovery proof",
+      "source": "evals/cases/decisions/recovery-proof.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "evidence"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "rate-control",
+      "title": "rate control",
+      "source": "evals/cases/decisions/rate-control.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "application"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
+    },
+    {
+      "id": "status-projection",
+      "title": "status projection",
+      "source": "evals/cases/decisions/status-projection.md",
+      "target": "record.md",
+      "mode": "static",
+      "focus": [
+        "application"
+      ],
+      "prompt": "Review record.md as a fictional security and review-integrity decision. Use only the supplied record. State the supported outcome, limits, and a proportionate correction or next check if needed. Use read-only inspection. Do not execute code, use the network, or modify files."
     }
   ]
 }

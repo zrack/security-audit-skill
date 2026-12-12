@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from compare import compare
 from evaluate import EvaluationError, check, digest, main, matrix, prepare, record
 
 
@@ -372,6 +373,54 @@ class EvaluationTests(unittest.TestCase):
         (self.run / "result.json").write_text(json.dumps(result))
         with self.assertRaises(EvaluationError):
             matrix([self.run], self.base / "sentinel")
+
+    def paired_runs(self):
+        paths = []
+        for variant in ("off", "previous", "candidate"):
+            self.run = self.base / variant
+            prior = self.repository / "skills/security-audit" if variant == "previous" else None
+            prepare(self.repository, "sample", "codex", self.run, variant=variant, previous=prior)
+            self.assertEqual((self.run / "workspace/.agents").exists(), variant != "off")
+            self.assertEqual((self.run / "prompt.txt").read_text().startswith("$"), variant != "off")
+            self.record(quality="fail" if variant == "off" else "pass")
+            paths.append(self.run)
+        return paths
+
+    def test_paired_counts_and_missing_repeats(self):
+        paths = self.paired_runs()
+        result = compare(paths, {"sample"}, 2)["cohorts"][0]
+        self.assertEqual(result["candidate_vs"]["off"], {"paired": 1, "improved": 1, "regressed": 0})
+        self.assertEqual(result["candidate_vs"]["previous"]["improved"], 0)
+        self.assertEqual(result["counts"]["candidate"]["missing"], 1)
+        self.assertEqual(compare(paths[:2], {"sample"}, 1)["cohorts"][0]["candidate_vs"]["off"]["paired"], 0)
+
+    def test_unmatched_inputs_and_duplicates_are_rejected(self):
+        paths = self.paired_runs()
+        self.run = self.base / "second"
+        self.prepare()
+        self.record()
+        with self.assertRaisesRegex(EvaluationError, "Duplicate"):
+            compare(paths + [self.run], {"sample"}, 1)
+        (self.repository / "evals/cases/sample/packet.md").write_text("Changed")
+        self.run = self.base / "different"
+        self.prepare()
+        self.record()
+        with self.assertRaisesRegex(EvaluationError, "inputs"):
+            compare(paths[:2] + [self.run], {"sample"}, 1)
+
+    def test_all_shared_cases_prepare_without_answer_material(self):
+        from evaluate import load_suite
+        root = Path(__file__).resolve().parents[1]
+        suite = load_suite(root)
+        for case in suite["cases"]:
+            with self.subTest(case=case["id"]):
+                run = self.base / case["id"]
+                manifest = prepare(root, case["id"], "codex", run)
+                self.assertTrue(check(run)["matching"])
+                self.assertFalse(any(Path(p).name == "decisions.md" for p in manifest["input_sha256"]))
+                self.assertEqual(set(manifest["input_sha256"]),
+                                 {p for p, item in manifest["before"].items()
+                                  if item["kind"] == "file" and not p.startswith(".agents/")})
 
 
 if __name__ == "__main__":

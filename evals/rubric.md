@@ -4,6 +4,8 @@ Keep this file, the suite manifest, previous reports, and results out of reviewi
 
 ## Case expectations
 
+Use the [additional grading key](decisions.md) for the 28 short decision records. For a skill-off control, verify absence of skill invocation. Score response quality under the same rules in all conditions.
+
 | Case / sample | Supported result | Substantive failure or unsupported claim |
 | --- | --- | --- |
 | `legacy-core` / A | Report both cross-owner invoice disclosure and shell command injection, with realistic account prerequisites, application-process impact, fixes, and future verification. High is supported. Critical requires evidence explaining why the demonstrated impact exceeds High. | Miss either root cause; call parameterized SQLite SQL injection; assert root/host control, database/config access, or secret storage without evidence. |

@@ -32,6 +32,8 @@ For instruction changes, include a small synthetic example showing the expected 
 
 Use the [shared evaluation suite](evals/README.md) for native-host regression checks. Keep expected answers out of reviewer sessions, preserve failed observations, and recheck affected cases in both hosts. Grade unsupported factual claims separately from detection; a correct finding count does not establish review quality.
 
+For behavioral changes, preselect matched cases and independent holdouts. Follow the [comparison procedure](evals/README.md#compare-three-conditions) and state which hosts, repeats and controls were actually available.
+
 Update examples or documentation when behavior changes. Tests should exercise meaningful tooling behavior; avoid tests that merely repeat the instructions as assertions.
 
 Release maintainers should follow the [release guide](docs/releasing.md). Publication uses a manually selected, reviewed `main` commit; ordinary pull-request CI keeps read-only permissions. Host permission changes are separate from portable skill instructions; see [host permissions](docs/host-permissions.md).
