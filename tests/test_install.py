@@ -327,6 +327,19 @@ class InstallerTests(unittest.TestCase):
         self.assertNotIn("Traceback", result.stderr)
         self.assertEqual(list(self.home.iterdir()), [])
 
+    def test_redirected_ancestor_stops_both_before_writing(self):
+        outside = self.root / "external"
+        outside.mkdir()
+        for parent in (self.home / ".agents", self.home / ".agents/skills"):
+            with self.subTest(parent=parent):
+                self.symlink(parent, outside)
+                for dry in (True, False):
+                    with self.assertRaises(installer.InstallError):
+                        self.run_install(dry_run=dry)
+                self.assertFalse((self.home / ".claude").exists())
+                self.assertEqual(list(outside.iterdir()), [])
+                parent.unlink()
+
 
 if __name__ == "__main__":
     unittest.main()

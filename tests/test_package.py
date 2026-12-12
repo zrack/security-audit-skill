@@ -51,6 +51,35 @@ class PackageTests(unittest.TestCase):
             build_package(self.root)
         self.assertFalse((self.root / "dist").exists())
 
+    def test_reject_redirected_directory_and_output_file(self):
+        outside = self.root / "external"
+        outside.mkdir()
+        out = self.root / "dist"
+        try:
+            out.symlink_to(outside, target_is_directory=True)
+        except OSError as error:
+            self.skipTest(str(error))
+        with self.assertRaises(ValueError):
+            build_package(self.root)
+        self.assertFalse(list(outside.iterdir()))
+        out.unlink()
+        out.mkdir()
+        before = (self.root / "LICENSE").read_bytes()
+        (out / "security-audit.zip").symlink_to(self.root / "LICENSE")
+        with self.assertRaises(ValueError):
+            build_package(self.root)
+        self.assertEqual((self.root / "LICENSE").read_bytes(), before)
+
+    def test_reject_redirected_source_parent(self):
+        source = self.root / "skills"
+        source.rename(self.root / "elsewhere")
+        try:
+            source.symlink_to(self.root / "elsewhere", target_is_directory=True)
+        except OSError as error:
+            self.skipTest(str(error))
+        with self.assertRaises(ValueError):
+            build_package(self.root)
+
 
 if __name__ == "__main__":
     unittest.main()

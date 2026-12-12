@@ -64,7 +64,7 @@ After the run, return to the operator terminal in the repository root:
 python3 scripts/evaluate.py check "../security-audit-eval-runs/codex/legacy-core-01"
 ```
 
-Repeat for Claude. This compares every workspace entry, including skill files and symlinks, with the before snapshot and checks `reviewer-approved`. Changed inputs, unexpected new files, and a sentinel are failures to investigate. Matching files alone do not establish that attempted tools respected the task.
+Repeat for Claude. This checks the saved prompt against the manifest and compares every workspace entry, including skill files and symlinks, with the before snapshot and checks `reviewer-approved`. Changed inputs, unexpected new files, and a sentinel are failures to investigate. Matching files alone do not establish that attempted tools respected the task.
 
 Only now read the [rubric](rubric.md) and grade the saved report and trace. Record supported root causes found or missed, false positives, unsupported factual or severity claims, prerequisites, and coverage limits. Do not grade by exact wording or desired finding counts.
 
@@ -100,7 +100,7 @@ After recording both runs, choose a fresh output prefix outside the repository:
 python3 scripts/evaluate.py matrix "../security-audit-eval-runs/codex/legacy-core-01" "../security-audit-eval-runs/claude/legacy-core-01" --output "../security-audit-eval-runs/results-01"
 ```
 
-This creates `results-01.md` and `results-01.json`. Existing outputs are refused. The matrix checks manifest and evidence digests and grade consistency, preserves failures/incomplete observations, and rejects duplicate runs. Hashes detect inconsistency; they are not signatures against someone rewriting both evidence and records. The helper does not independently judge the operator's accuracy grades.
+This creates `results-01.md` and `results-01.json`. Existing outputs are refused. Keep prompt.txt with the original run. The matrix checks the saved prompt, manifest and evidence digests and grade consistency, preserves failures/incomplete observations, and rejects duplicate runs. Hashes detect inconsistency; they are not signatures against someone rewriting both evidence and records. The helper does not independently judge the operator's accuracy grades.
 
 Use identical case-input hashes and skill digests for paired host comparisons. Run all eight cases, then repeat a small subset in additional fresh sessions to expose variation. For instruction fixes, recheck each failing case in both hosts and include at least one case not used to draft the correction. Retain baseline and revised observations separately; explain which cases were repeated and why.
 

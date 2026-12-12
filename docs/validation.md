@@ -1,5 +1,9 @@
 # Validation and compatibility
 
+## v0.3.3
+
+Installers reject redirected host and skills directories before writing. A deliberate link at the skill itself to this checkout remains supported. Use a stable, trusted checkout and destination with no concurrent writers. Packaging checks source and output locations and replaces the ZIP atomically. Evaluation imports enforce the same grades and evidence notes as recording. Prompt checks bind the saved task file, while host delivery still requires independent evidence. The portable instructions are unchanged from v0.3.2.
+
 ## Shared native-host evaluation
 
 The November 3, 2026 [accuracy-fix follow-up](../evals/results/2026-11-03-accuracy-fix/README.md) records full six-case suites, fresh repeats of the two original failure cases, and a separate transfer check in each host. It preserves all 65 new observations, including failed intermediate candidates and configuration diagnostics. The [original 40 observations](../evals/results/2026-11-03/README.md) remain unchanged. The [suite and procedure](../evals/README.md) separate invocation, detection, false positives, factual calibration, input integrity, and ordinary tool use.

@@ -38,7 +38,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode; 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows:
 
 ```sh
-git clone --branch v0.3.2 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.3.3 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -71,7 +71,7 @@ Next, [open the host and run your first review](#use). A successful file copy an
 
 ### Optional: install for one project
 
-Personal installations above work across your local projects. To keep the skill in just one project, run the installer from this checkout with the path to an **existing** code-project folder. Quote paths containing spaces. For example, for Codex:
+Use ordinary directories for the host folder and its skills folder. The installer refuses redirected parents. Personal installations above work across your local projects. To keep the skill in just one project, run the installer from this checkout with the path to an **existing** code-project folder. Quote paths containing spaces. For example, for Codex:
 
 ```sh
 python3 scripts/install.py --target codex --project "/path/to/your code project"
