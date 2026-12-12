@@ -26,6 +26,47 @@ class ReviewTests(unittest.TestCase):
         self.review["previous"] = files["summary.json"]["reviewHash"]
         return files
 
+
+    def test_dated_review_and_open_episodes(self):
+        self.review.update(schemaVersion=2, reviewedOn="2025-01-01")
+        first = self.append()["summary.json"]
+        self.assertEqual(first["severity"]["medium"], 1)
+        self.assertNotIn(self.item["id"], json.dumps(first))
+        self.review["findings"][0]["severity"] = "critical"
+        for stamp, group in [("2025-01-30", "under30"), ("2025-01-31", "days30to89"),
+                             ("2025-03-31", "days30to89"), ("2025-04-01", "days90plus")]:
+            self.review.update(reviewedOn=stamp)
+            summary = self.append()["summary.json"]
+            self.assertEqual(summary["ageDays"][group], 1)
+            self.assertEqual(summary["severity"]["critical"], 1)
+        self.review.update(coverage="blocked", findings=[])
+        self.assertEqual(self.append()["summary.json"]["severity"]["critical"], 1)
+        self.review.update(coverage="complete", resolutions=[{"id": self.item["id"], "verification": "Checked."}])
+        self.assertEqual(sum(self.append()["summary.json"]["ageDays"].values()), 0)
+        self.review.update(findings=[self.item], resolutions=[])
+        last = self.append()["summary.json"]
+        self.assertEqual(last["counts"]["reopened"], 1)
+        self.assertEqual(last["ageDays"]["under30"], 1)
+
+    def test_upgrade_leaves_legacy_history_unchanged(self):
+        legacy = self.append()
+        self.assertEqual(legacy["review.sarif"]["runs"][0]["tool"]["driver"]["version"], "0.6.0")
+        self.review.update(schemaVersion=2, reviewedOn="2025-01-01")
+        self.assertEqual(self.append()["summary.json"]["ageDays"]["unknown"], 1)
+        self.assertEqual(replay(self.history)[0]["sequence"], 2)
+        self.review.pop("reviewedOn")
+        self.review["schemaVersion"] = 1
+        with self.assertRaises(ValueError):
+            self.append()
+
+    def test_invalid_dates_and_rollback(self):
+        self.review.update(schemaVersion=2, reviewedOn="2025-03-01")
+        self.append()
+        for stamp in ("2025-02-29", "2025-02-28", "20250302", "9999-01-01", None):
+            with self.subTest(stamp=stamp), self.assertRaises(ValueError):
+                self.review["reviewedOn"] = stamp
+                self.append()
+
     def test_preview_without_history_or_mutation(self):
         files = record(self.review, self.history)
         self.assertFalse(self.history.exists())

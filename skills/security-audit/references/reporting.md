@@ -15,9 +15,9 @@ If the target was unavailable, lead with the blocked review and the exact missin
 
 ## Structured reviews
 
-Use this format when requested. Preserve the owning workflow’s schema when one applies. For Security Audit v1, emit a single JSON object. In the source checkout, `schemas/review-v1.schema.json` defines structural constraints and `scripts/findings.py` checks cross-record rules. An installed skill can produce the object without the checkout. Do not invent repository, revision, evidence, or previous digest to satisfy a required field. If a required identity is missing, describe the gap and provide a scoped human report.
+Use this format when requested. Preserve the owning workflow’s schema when one applies. For Security Audit v2, emit a single JSON object. In the source checkout, `schemas/review-v2.schema.json` defines structural constraints and `scripts/findings.py` checks cross-record rules. An installed skill can produce the object without the checkout. Do not invent repository, revision, evidence, or previous digest to satisfy a required field. If a required identity is missing, describe the gap and provide a scoped human report.
 
-- Set `schemaVersion` to 1. Use the lowercase `repository` slug (owner/name), full lowercase Git `revision`, stable `scope` ID, and `previous` equal to the last summary’s reviewHash. For a first record use null. Use lowercase IDs of 3–64 letters, digits or hyphens, starting with a letter.
+- Set `schemaVersion` to 2 and `reviewedOn` to the actual review date in YYYY-MM-DD format. Do not guess a date. For an explicit v1 request, use version 1 and omit the date. Once a series has a dated record, continue with v2. Use the lowercase `repository` slug (owner/name), full lowercase Git `revision`, stable `scope` ID, and `previous` equal to the last summary’s reviewHash. For a first record use null. Use lowercase IDs of 3–64 letters, digits or hyphens, starting with a letter.
 - Use `coverage` of complete, partial or blocked for this scope. State inspected boundaries, material omissions and unanswered questions in `limits`. Complete means the declared scope was covered. Do not describe an entire application as reviewed based on a narrow scope.
 - Include only supported findings with verifiable locations. Keep questions and hardening separate. Use a persistent `id` per underlying issue and a stable `ruleId` per rule. Reuse both through edits or line moves. Distinct occurrences must have distinct IDs. Keep the same scope when comparing iterations.
 - Each finding includes `title`, `path` relative to the repository, positive integer `line`, lowercase `severity` (critical, high, medium, low), `confidence` (high, medium), `evidenceKind` (static, local, supplied), and concise `evidence`, `impact`, `remediation` and `verification`. Include prerequisites, controls, assumptions and uncertainty in context. Optional `cwe` uses a supported CWE number such as CWE-200. Use single-line redacted text only.
@@ -28,7 +28,8 @@ The following fictional example illustrates a partial review. Never reuse these 
 
 ```json
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
+  "reviewedOn": "2026-01-01",
   "repository": "example/catalog",
   "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
   "scope": "catalog-retention",

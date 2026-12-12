@@ -1,16 +1,16 @@
 # Structured reviews and regression history
 
-Security Audit v0.6.0 can produce a redacted [review v1](../schemas/review-v1.schema.json). The optional Python 3.10+ utility lives in the source checkout. It processes a supplied review offline. It does not scan a repository, call a model, install a hook, change permissions or publish a report. The portable skill still works without Python.
+Security Audit v0.7.0 can produce a redacted [review v2](../schemas/review-v2.schema.json). The optional Python 3.10+ utility lives in the source checkout. It processes a supplied review offline. It does not scan a repository, call a model, install a hook, change permissions or publish a report. The portable skill still works without Python.
 
 ## First review
 
-Ask the skill to return a Security Audit v1 JSON object for a named scope and revision. Supply the repository slug and a permanent scope ID. Read the [format rules](../skills/security-audit/references/reporting.md#structured-reviews) and inspect evidence before saving. Use one private, trusted history directory per repository and scope. Keep the input, history and any exports outside source control, public storage and uploaded build artifacts. Files can include sensitive text. The utility validates structure, not redaction or truth.
+Ask the skill to return a Security Audit v2 JSON object for a named scope and revision. Supply the actual review date as `reviewedOn` in YYYY-MM-DD format, the repository slug and a permanent scope ID. Read the [format rules](../skills/security-audit/references/reporting.md#structured-reviews) and inspect evidence before saving. Use one private, trusted history directory per repository and scope. Keep the input, history and any exports outside source control, public storage and uploaded build artifacts. Files can include sensitive text. The utility validates structure, not redaction or truth.
 
-Try the [fictional record](../examples/review-v1.json) in a fresh private location. The first command previews. The second appends. The third verifies the series and prints the latest summary.
+Try the [fictional record](../examples/review-v2.json) in a fresh private location. The first command previews. The second appends. The third verifies the series and prints the latest summary.
 
 ```sh
-python3 scripts/findings.py examples/review-v1.json --history ../private-demo
-python3 scripts/findings.py examples/review-v1.json --history ../private-demo --apply
+python3 scripts/findings.py examples/review-v2.json --history ../private-demo
+python3 scripts/findings.py examples/review-v2.json --history ../private-demo --apply
 python3 scripts/findings.py --history ../private-demo
 ```
 
@@ -21,7 +21,7 @@ Each numbered directory contains:
 | `review.json` | Canonical private review with findings, limits and verified resolutions |
 | `changes.json` | Issue IDs grouped by transition, including severity increases |
 | `review.sarif` | SARIF 2.1.0 for a complete scope only |
-| `summary.json` | [Compact source observation](../schemas/summary-v1.schema.json) with repository, revision, scope hash, sequence, coverage, digests and counts |
+| `summary.json` | [Compact source observation](../schemas/summary-v2.schema.json) with repository, revision, scope hash, sequence, coverage, digests and counts |
 
 SARIF severity maps low to note, medium to warning, and high and critical to error. Original severity remains in properties. Rule IDs group issues. A custom partial fingerprint combines repository, scope, rule and occurrence identity across line moves. Consumers may apply their own matching. Verify any external import independently. Never upload a partial review as a complete replacement. No upload is performed here.
 
@@ -67,3 +67,17 @@ python3 scripts/portfolioctl.py security-review PROJECT --archive ARCHIVE
 ```
 
 Preview is read-only. Apply appends the summary. An identical retry is safe. Only the operator decides whether a review should influence a portfolio decision. The summary cannot activate, close or approve a gate.
+
+## Portfolio dashboard
+
+The [v2 summary](../schemas/summary-v2.schema.json) groups outstanding findings by last known severity and days open at the review date. Each new or reopened occurrence starts at day zero. Persistent and unverified occurrences keep their opening date. Resolutions remove them. Escalations overlap persistent counts. Keep review dates in order and use the same calendar convention across the series.
+
+Existing [v1 reviews](../schemas/review-v1.schema.json) and [v1 summaries](../schemas/summary-v1.schema.json) replay unchanged, including their original SARIF version. Append a dated v2 review with the last digest to upgrade. Never backfill a date by editing evidence. Previously open episodes have unknown age until resolved. A dated series cannot revert to v1.
+
+After importing summaries into a compatible local Continuity Ledger checkout, run the command below there. Choose an existing private archive and a fresh output filename outside Git and the archive.
+
+```sh
+python3 scripts/portfolioctl.py security-dashboard --archive ARCHIVE --output PRIVATE/security.html
+```
+
+Open the offline file locally. Regenerate after imports. Counts reflect the latest review per scope and can overlap across scopes. Keep project IDs, scope hashes and aggregate counts private. The portable ZIP includes the review instructions. The source utilities and Ledger dashboard run separately.

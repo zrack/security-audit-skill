@@ -10,18 +10,18 @@ Install under the same account and environment that runs the host. If you use WS
 
 Check GitHub CLI sign-in with `gh auth status`. If needed, complete `gh auth login` using your own GitHub account. You do not need write or administrator access to this public repository to verify a release.
 
-For **v0.6.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.6.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.6.0.
+For **v0.7.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.7.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.7.0.
 
 ### 1. Download and verify
 
 Run in your terminal. Create a new, empty directory first; choose another directory name if it already exists. These commands work in macOS/Linux shells and Windows PowerShell:
 
 ```sh
-mkdir security-audit-v0.6.0
-cd security-audit-v0.6.0
-gh release verify v0.6.0 --repo zrack/security-audit-skill
-gh release download v0.6.0 --repo zrack/security-audit-skill --pattern security-audit.zip
-gh release verify-asset v0.6.0 security-audit.zip --repo zrack/security-audit-skill
+mkdir security-audit-v0.7.0
+cd security-audit-v0.7.0
+gh release verify v0.7.0 --repo zrack/security-audit-skill
+gh release download v0.7.0 --repo zrack/security-audit-skill --pattern security-audit.zip
+gh release verify-asset v0.7.0 security-audit.zip --repo zrack/security-audit-skill
 ```
 
 Verify the ZIP's build identity against the reviewed source and workflow commit. Replace both occurrences of REVIEWED_COMMIT with the same lowercase 40-character commit from the reviewed release. Never trust a commit supplied only by the downloaded metadata.

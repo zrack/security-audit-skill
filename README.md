@@ -22,12 +22,14 @@ Use it for a security-focused review of a snippet, selected files, working-tree 
 
 A suspicious pattern starts an investigation. It does not automatically become a vulnerability. The skill separates supported findings, candidates that need validation, and optional hardening observations.
 
-## What's new in v0.6.0
+## What's new in v0.7.0
+
+The [private security dashboard](docs/structured-reviews.md#portfolio-dashboard) in Continuity Ledger shows repeat findings, severity changes, age and coverage across projects. Dated v2 summaries carry aggregate counts. Older records retain their original evidence limits.
 
 Request a [structured review](docs/structured-reviews.md) for versioned JSON, SARIF 2.1.0 and a local review history. The optional source utility tracks new, persistent, escalated, unverified, resolved and reopened findings. A compact summary supports preview and explicit append in Continuity Ledger. No external upload or automated closure is enabled.
 
 ```sh
-python3 scripts/findings.py examples/review-v1.json --history ../private-demo
+python3 scripts/findings.py examples/review-v2.json --history ../private-demo
 ```
 
 ## Topic guides
@@ -60,7 +62,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode; 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows:
 
 ```sh
-git clone --branch v0.6.0 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.7.0 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
