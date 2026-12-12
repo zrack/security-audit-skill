@@ -19,6 +19,10 @@ Do not put credentials, private source code, customer data, or undisclosed vulne
 
 Keep `skills/security-audit/SKILL.md` portable. Do not require a particular plugin, model, scanner, or host-specific command to perform a review. Keep common rules in the core and conditional detail under `references/`. For inventory changes update `scripts/portable.py`, the independent allowlist in the release workflow, installation documentation and archive tests together. Verify a complete install and a comparison with the prior package. Host-specific metadata belongs in its supporting file rather than in the portable review method.
 
+## Preserve portability
+
+Follow [AP-001](docs/architecture.md). Keep the portable method provider-neutral and the reporting path usable offline from public source. An optional adapter can consume versioned summaries. Its dependencies, registry, credentials and tests belong to the consumer. Include an isolated test for each new required capability.
+
 ## Check your changes
 
 Run from the repository root:
