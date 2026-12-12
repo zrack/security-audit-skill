@@ -38,7 +38,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode; 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows:
 
 ```sh
-git clone --branch v0.3.3 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.4.0 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -198,6 +198,8 @@ security-audit-skill/
 │   ├── install.py               # Personal or project installation
 │   ├── validate.py              # Structural checks
 │   ├── evaluate.py              # Isolated case preparation and explicit result recording
+│   ├── compare.py               # Paired evaluation summaries
+│   ├── prepare_release.py       # Release integrity checks
 │   └── package.py               # Distributable package
 ├── tests/                       # Repository tooling tests
 ├── .github/                     # Issue, pull request, and CI configuration
@@ -208,6 +210,10 @@ security-audit-skill/
 ```
 
 The portable instructions live in `SKILL.md`. The host supplies the model, tools, repository access, and authorization. The Python scripts support installation, validation, packaging, and evaluation records; they are not audit engines.
+
+## Compare review quality
+
+The [36-case suite](evals/README.md#compare-three-conditions) lets an operator compare a control, a previous release and a candidate on matched tasks. The comparison keeps missing observations, invalid fixtures and regressions visible. CI checks preparation and grading logic. Live host results require separate sessions.
 
 ## Development
 

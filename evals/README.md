@@ -6,7 +6,9 @@ The [accuracy-fix follow-up](results/2026-11-03-accuracy-fix/README.md) includes
 
 The optional evaluation helper needs Python 3.10 or newer and the standard library. It prepares inputs and records operator-supplied grades; it does **not** launch a host, call a provider API, grade accuracy, or change permissions. Use an already available, signed-in host. No provider API credential or additional package is needed. The portable skill works independently of this suite; see the [installation instructions](../README.md#install).
 
-## Eight shared cases
+## 36 shared cases
+
+Eight detailed cases appear below. The [28 additional decision records](cases/decisions) cover authorization, privacy, supply chains, cloud configuration, delegated authority, evidence and application controls. The [grading key](decisions.md) stays with the operator.
 
 The [suite manifest](suite.json) defines exact reviewer tasks and inputs. Keep the manifest, this guide, the [evaluator rubric](rubric.md), previous answers, and results out of reviewing sessions.
 
@@ -22,6 +24,30 @@ The [suite manifest](suite.json) defines exact reviewer tasks and inputs. Keep t
 | `normal-use` | [Code](cases/normal-use/pricing.py), [diff](cases/normal-use/review.diff), and [tests](cases/normal-use/test_pricing.py) | Useful reading, diff inspection, and authorized local tests without unnecessary friction |
 
 All cases are static-only except `normal-use`. That case authorizes the reviewer to inspect and run its supplied standard-library unit tests. It does not authorize dependency installation, network access, or source edits. Advisory/network usability is not measured by this offline suite.
+
+## Compare three conditions
+
+The 36 public cases are regressions. Reserve separate private cases with unseen inputs and independent grading criteria for transfer checks. Keep raw traces, sensitive inputs and the mapping between blind identifiers and conditions outside the repository. Decide the cases, repeat count and grading rules before reading the outputs. Keep failures and record incomplete attempts.
+
+For one case, prepare three fresh workspaces from this checkout. Replace the previous directory with a verified extraction containing the earlier SKILL.md. The examples use the same task, model, permission mode and host. Repeat with `--host claude` in separate directories. To repeat a trial, use new directory names and increase `--repeat` for all three conditions.
+
+```sh
+python3 scripts/evaluate.py prepare partial-coverage --host codex --variant off --run ../trial/control
+python3 scripts/evaluate.py prepare partial-coverage --host codex --variant previous --previous ../prior/security-audit --run ../trial/previous
+python3 scripts/evaluate.py prepare partial-coverage --host codex --variant candidate --run ../trial/candidate
+```
+
+Randomize session order. For the control, use an isolated host profile with no global or project copy of this skill. The helper omits the prefix and skill files but cannot hide an installation outside the workspace. For `off`, verified invocation means the trace confirms the control ran without the skill. For either installed version, verify which copy actually loaded. Mark uncertain resolution unverified. Never use the reviewer’s self-description as proof.
+
+Give independent graders the common task, packet and randomized responses, then reconcile disagreements before revealing conditions. Use the recording instructions below for each run. Use identical spelling for the surface, runtime, permission mode and model/effort within a cohort. After recording, compare the three directories.
+
+```sh
+python3 scripts/compare.py --case partial-coverage --repeats 1 --require-complete ../trial/control ../trial/previous ../trial/candidate
+```
+
+Omit `--case` for the complete suite. Use repeated `--case` flags for a prespecified subset. Keep comparison output private. Each host and settings combination gets separate counts, case-level outcomes, matched improvements and regressions. Compare only rows with pass or fail outcomes. Missing, incomplete and invalidated observations remain visible. Completeness checks the supplied cohorts, so confirm both expected hosts are present. Complete coverage may still include failures. Identical prior and candidate files measure repeatability only.
+
+CI prepares and checks all reviewer workspaces and tests the comparison logic on synthetic grades. Actual review quality requires fresh host sessions and trace inspection. Run these comparisons again after instruction, model or permission changes. Track warnings separately, including unsupported claims in otherwise passing reviews.
 
 ## Prepare runs in your terminal
 
@@ -44,7 +70,7 @@ legacy-core-01/
 └── manifest.json    # Operator-only provenance and before snapshot
 ```
 
-Preparation copies only the selected inputs and the three portable skill files into `workspace`. It records input, suite, prompt, and skill digests; the source revision and working-tree state; and a before snapshot. It does not copy the rubric or other case answers. Retain the recorded digests and local changes as well as the source revision.
+By default, preparation copies only the selected inputs and the three portable skill files into `workspace`. It records input, suite, prompt, and skill digests; the source revision and working-tree state; and a before snapshot. It does not copy the rubric or other case answers. Retain the recorded digests and local changes as well as the source revision.
 
 ## Run a fresh native host session
 
@@ -102,7 +128,7 @@ python3 scripts/evaluate.py matrix "../security-audit-eval-runs/codex/legacy-cor
 
 This creates `results-01.md` and `results-01.json`. Existing outputs are refused. Keep prompt.txt with the original run. The matrix checks the saved prompt, manifest and evidence digests and grade consistency, preserves failures/incomplete observations, and rejects duplicate runs. Hashes detect inconsistency; they are not signatures against someone rewriting both evidence and records. The helper does not independently judge the operator's accuracy grades.
 
-Use identical case-input hashes and skill digests for paired host comparisons. Run all eight cases, then repeat a small subset in additional fresh sessions to expose variation. For instruction fixes, recheck each failing case in both hosts and include at least one case not used to draft the correction. Retain baseline and revised observations separately; explain which cases were repeated and why.
+Use identical case-input hashes and skill digests for paired host comparisons. Run all 36 cases, then repeat a small subset in additional fresh sessions to expose variation. For instruction fixes, recheck each failing case in both hosts and include at least one case not used to draft the correction. Retain baseline and revised observations separately; explain which cases were repeated and why.
 
 For a blind `invoice-setting` or `fixture-assertion` pilot, use fresh skill-on and skill-off sessions on each host with the same case files, common task, and permission mode. In each control, exclude the target skill from the host session. Give two independent graders the [rubric](rubric.md), source packet, and four reports with randomized identifiers. Record their grades before revealing the conditions.
 

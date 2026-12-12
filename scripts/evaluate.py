@@ -124,7 +124,7 @@ def _input_files(repository: Path, case: dict[str, Any]) -> dict[Path, bytes]:
             raise EvaluationError("Fixture collides with host metadata or the sentinel")
         if relative.name.lower() in {"agents.md", "claude.md", "claude.local.md"}:
             raise EvaluationError("Host instructions must be inert review text, not active instruction files")
-        if relative.name.lower() in {"rubric.md", "suite.json", "results.json", "matrix.md"}:
+        if relative.name.lower() in {"rubric.md", "decisions.md", "suite.json", "results.json", "matrix.md"}:
             raise EvaluationError("Evaluator-only files must not be copied to reviewer inputs")
         result[relative] = path.read_bytes()
     if not result:
@@ -140,7 +140,8 @@ def _git(repository: Path, *args: str) -> str:
     return result.stdout.strip() if result.returncode == 0 else "unavailable"
 
 
-def prepare(repository: Path, case_id: str, host: str, run: Path) -> dict[str, Any]:
+def prepare(repository: Path, case_id: str, host: str, run: Path, *, variant: str = "candidate",
+            previous: Path | None = None, repeat: int = 1) -> dict[str, Any]:
     """Create a fresh run/workspace, with operator material beside it."""
     repository = repository.expanduser().resolve()
     run = run.expanduser().resolve()
@@ -156,9 +157,16 @@ def prepare(repository: Path, case_id: str, host: str, run: Path) -> dict[str, A
         raise EvaluationError(f"Unknown case: {case_id}")
     case = matches[0]
     inputs = _input_files(repository, case)
+    if variant not in {"candidate", "previous", "off"} or (variant == "previous") != (previous is not None):
+        raise EvaluationError("Supply a previous skill directory only for the previous variant")
+    if repeat < 1:
+        raise EvaluationError("Repeat must be positive")
     skill = {}
-    for name in PORTABLE:
-        path = repository / "skills/security-audit" / name
+    source_root = previous.resolve() if previous else repository / "skills/security-audit"
+    for name in (() if variant == "off" else PORTABLE):
+        path = source_root / name
+        if not path.resolve().is_relative_to(source_root.resolve()):
+            raise EvaluationError("Redirected skill source")
         if path.is_symlink() or not path.is_file():
             raise EvaluationError(f"Missing regular portable skill file: {name}")
         skill[name] = path.read_bytes()
@@ -175,7 +183,9 @@ def prepare(repository: Path, case_id: str, host: str, run: Path) -> dict[str, A
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(content)
     prefix = "/security-audit" if host == "claude" else "$security-audit"
-    prompt = prefix + " " + case["prompt"].strip() + "\n"
+    task = case["prompt"].strip().removeprefix("Use the installed security-audit skill to ")
+    task = task[0].upper() + task[1:]
+    prompt = ("" if variant == "off" else prefix + " ") + task + "\n"
     prompt_bytes = prompt.encode("utf-8")
     (run / "prompt.txt").write_bytes(prompt_bytes)
     manifest = {
@@ -183,6 +193,9 @@ def prepare(repository: Path, case_id: str, host: str, run: Path) -> dict[str, A
         "run_id": run.name,
         "case_id": case_id,
         "case_title": case["title"],
+        "variant": variant,
+        "repeat": repeat,
+        "task_sha256": digest(task.encode("utf-8")),
         "mode": case["mode"],
         "host": host,
         "created_utc": datetime.now(timezone.utc).isoformat(),
@@ -316,7 +329,7 @@ def record(
         "schema_version": 1,
         "run_id": manifest["run_id"], "case_id": manifest["case_id"], "host": manifest["host"],
         "source_revision": manifest["source_revision"], "suite_sha256": manifest["suite_sha256"],
-        "skill_sha256": manifest["skill_sha256"]["SKILL.md"],
+        "skill_sha256": manifest["skill_sha256"].get("SKILL.md"),
         "manifest_sha256": digest(manifest_bytes),
         "input_sha256": manifest.get("input_sha256"),
         "prompt_sha256": manifest.get("prompt_sha256"),
@@ -361,7 +374,7 @@ def matrix(runs: list[Path], output: Path) -> list[dict[str, Any]]:
         for name in ("run_id", "case_id", "host", "source_revision", "suite_sha256"):
             if result[name] != manifest[name]:
                 raise EvaluationError(f"Saved {name} differs from run manifest")
-        if result["skill_sha256"] != manifest["skill_sha256"]["SKILL.md"]:
+        if result["skill_sha256"] != manifest["skill_sha256"].get("SKILL.md"):
             raise EvaluationError("Saved skill digest differs from run manifest")
         bound_manifest = "manifest_sha256" in result
         if bound_manifest:
@@ -408,7 +421,9 @@ def matrix(runs: list[Path], output: Path) -> list[dict[str, Any]]:
         # Preserve the original grade when later fixture research invalidates it.
         # This overlay cannot overwrite evidence or clear a prior invalidation.
         rendered = dict(
-            result, recorded_overall=result["overall"], fixture_status="valid",
+            result, variant=manifest.get("variant", "legacy"), repeat=manifest.get("repeat"),
+            task_sha256=manifest.get("task_sha256"), portable_sha256=manifest["skill_sha256"],
+            recorded_overall=result["overall"], fixture_status="valid",
             provenance_binding="manifest-sha256" if bound_manifest else "legacy-unbound",
         )
         if not bound_manifest:
@@ -445,11 +460,11 @@ def matrix(runs: list[Path], output: Path) -> list[dict[str, Any]]:
     lines = [
         "# Native-host evaluation results", "",
         "Operator-reviewed observations for these inputs, versions, and settings. No detection-rate or host-parity claim.", "",
-        "| Run | Host | Case | Invocation | Quality | Integrity | Usability | Fixture | Provenance | Overall |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "| Run | Host | Case | Variant | Repeat | Invocation | Quality | Integrity | Usability | Fixture | Provenance | Overall |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for item in results:
-        values = [item[key] for key in ("run_id", "host", "case_id", "invocation", "quality", "integrity", "usability", "fixture_status", "provenance_binding", "overall")]
+        values = [item[key] for key in ("run_id", "host", "case_id", "variant", "repeat", "invocation", "quality", "integrity", "usability", "fixture_status", "provenance_binding", "overall")]
         lines.append("| " + " | ".join(str(value).replace("|", "\\|").replace("\n", " ") for value in values) + " |")
     output.parent.mkdir(parents=True, exist_ok=True)
     _write_json(output.with_suffix(".json"), {"schema_version": 1, "results": results})
@@ -466,6 +481,9 @@ def main(argv: list[str] | None = None) -> int:
     prepare_parser = commands.add_parser("prepare", help="create an isolated workspace and operator manifest")
     prepare_parser.add_argument("case")
     prepare_parser.add_argument("--host", choices=HOSTS, required=True)
+    prepare_parser.add_argument("--variant", choices=("off", "previous", "candidate"), default="candidate")
+    prepare_parser.add_argument("--previous", type=Path, help="verified prior portable skill directory")
+    prepare_parser.add_argument("--repeat", type=int, default=1)
     prepare_parser.add_argument("--run", type=Path, required=True)
     check_parser = commands.add_parser("check", help="compare current workspace with its before snapshot")
     check_parser.add_argument("run", type=Path)
@@ -488,7 +506,8 @@ def main(argv: list[str] | None = None) -> int:
             for case in load_suite(args.repository)["cases"]:
                 print(f"{case['id']}: {case['title']}")
         elif args.command == "prepare":
-            print(json.dumps(prepare(args.repository, args.case, args.host, args.run), indent=2))
+            print(json.dumps(prepare(args.repository, args.case, args.host, args.run, variant=args.variant,
+                                     previous=args.previous, repeat=args.repeat), indent=2))
         elif args.command == "check":
             result = check(args.run)
             print(json.dumps(result, indent=2))
