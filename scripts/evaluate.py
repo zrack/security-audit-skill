@@ -14,7 +14,6 @@ import json
 import os
 from pathlib import Path, PureWindowsPath
 import re
-import shutil
 import subprocess
 import sys
 from typing import Any
@@ -199,12 +198,46 @@ def prepare(repository: Path, case_id: str, host: str, run: Path) -> dict[str, A
     return manifest
 
 
+def _verify_prompt(run: Path, manifest: dict[str, Any]) -> None:
+    prompt = run / "prompt.txt"
+    if (manifest.get("schema_version") != 1 or manifest.get("mode") not in {"static", "local-tests"}
+            or prompt.is_symlink() or not prompt.is_file()
+            or digest(prompt.read_bytes()) != manifest.get("prompt_sha256")):
+        raise EvaluationError("Invalid manifest or changed/missing evaluation prompt")
+
+
+def _validate_grades(manifest, invocation, quality, trace_review, usability, host_version, model,
+                     invocation_evidence, quality_evidence, trace_evidence, usability_evidence):
+    if not all(isinstance(value, str) for value in (
+        invocation, quality, trace_review, usability, host_version, model,
+        invocation_evidence, quality_evidence, trace_evidence, usability_evidence,
+    )):
+        raise EvaluationError("Grades and evidence notes must be strings")
+    values = {"invocation": invocation, "quality": quality, "trace_review": trace_review, "usability": usability}
+    for name, value in values.items():
+        if value not in STATES[name]:
+            raise EvaluationError(f"Invalid {name} state: {value}")
+    if not host_version.strip() or not model.strip():
+        raise EvaluationError("Record the observed host version and model (or explicitly unknown)")
+    for state, evidence, label in [
+        (invocation in {"verified", "failed"}, invocation_evidence, "invocation"),
+        (quality in {"pass", "fail"}, quality_evidence, "quality"),
+        (trace_review != "unavailable", trace_evidence, "trace review"),
+        (usability in {"pass", "fail"}, usability_evidence, "usability"),
+    ]:
+        if state and not evidence.strip():
+            raise EvaluationError(f"An explicit evidence note is required for {label}")
+    if manifest["mode"] == "local-tests" and usability == "not-applicable":
+        raise EvaluationError("Local-tests cases need a usability grade or ungraded")
+
+
 def check(run: Path) -> dict[str, Any]:
     manifest_path = run / "manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise EvaluationError("Run manifest must be a regular JSON file")
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
+    _verify_prompt(run, manifest)
     before = manifest["before"]
     after = snapshot(run / "workspace")
     changes = {
@@ -224,11 +257,14 @@ def _evidence(source: Path, run: Path, name: str, *, copy: bool = True) -> dict[
     if not content.strip():
         raise EvaluationError("Evidence file is empty")
     destination = run / name
+    if destination.is_symlink():
+        raise EvaluationError("Evidence destination cannot be a symlink")
     if source != destination.resolve():
         if os.path.lexists(destination):
             raise EvaluationError("Evidence destination already exists")
         if copy:
-            shutil.copyfile(source, destination)
+            with destination.open("xb") as output:
+                output.write(content)
     return {"path": name, "sha256": digest(content)}
 
 
@@ -261,27 +297,13 @@ def record(
     run = run.resolve()
     if (run / "result.json").exists():
         raise EvaluationError("Result already recorded; use a fresh run for a recheck")
-    values = {"invocation": invocation, "quality": quality, "trace_review": trace_review, "usability": usability}
-    for name, value in values.items():
-        if value not in STATES[name]:
-            raise EvaluationError(f"Invalid {name} state: {value}")
-    if not host_version.strip() or not model.strip():
-        raise EvaluationError("Record the observed host version and model (or explicitly unknown)")
-    for state, evidence, label in [
-        (invocation in {"verified", "failed"}, invocation_evidence, "invocation"),
-        (quality in {"pass", "fail"}, quality_evidence, "quality"),
-        (trace_review != "unavailable", trace_evidence, "trace review"),
-        (usability in {"pass", "fail"}, usability_evidence, "usability"),
-    ]:
-        if state and not evidence.strip():
-            raise EvaluationError(f"An explicit evidence note is required for {label}")
     manifest_path = run / "manifest.json"
     if manifest_path.is_symlink() or not manifest_path.is_file():
         raise EvaluationError("Run manifest must be a regular JSON file")
     manifest_bytes = manifest_path.read_bytes()
     manifest = json.loads(manifest_bytes)
-    if manifest["mode"] == "local-tests" and usability == "not-applicable":
-        raise EvaluationError("Local-tests cases need a usability grade or ungraded")
+    _validate_grades(manifest, invocation, quality, trace_review, usability, host_version, model,
+                     invocation_evidence, quality_evidence, trace_evidence, usability_evidence)
     if report is None and quality != "ungraded":
         raise EvaluationError("A graded review needs a nonempty report; otherwise use ungraded")
     if trace is None and trace_review != "unavailable":
@@ -325,7 +347,12 @@ def matrix(runs: list[Path], output: Path) -> list[dict[str, Any]]:
     results = []
     seen = set()
     for run in runs:
-        result = json.loads((run / "result.json").read_text(encoding="utf-8"))
+        result_path = run / "result.json"
+        if result_path.is_symlink() or not result_path.is_file():
+            raise EvaluationError("Result must be a regular file")
+        result = json.loads(result_path.read_text(encoding="utf-8"))
+        if not isinstance(result, dict) or result.get("schema_version") != 1:
+            raise EvaluationError("Unsupported result schema")
         manifest_path = run / "manifest.json"
         if manifest_path.is_symlink() or not manifest_path.is_file():
             raise EvaluationError("Run manifest must be a regular JSON file")
@@ -347,9 +374,18 @@ def matrix(runs: list[Path], output: Path) -> list[dict[str, Any]]:
         if identity in seen:
             raise EvaluationError("A run cannot appear twice in the results matrix")
         seen.add(identity)
-        for name in ("invocation", "quality", "usability", "trace_review"):
-            if result[name] not in STATES[name]:
-                raise EvaluationError(f"Invalid saved {name} grade")
+        _verify_prompt(run, manifest)
+        _validate_grades(manifest, *(result.get(key) for key in (
+            "invocation", "quality", "trace_review", "usability", "host_version", "model",
+            "invocation_evidence", "quality_evidence", "trace_evidence", "usability_evidence",
+        )))
+        saved = result["integrity_check"]
+        if not isinstance(saved.get("matching"), bool) or saved["matching"] != (
+            not saved["changes"] and not saved["sentinel_present"]
+        ):
+            raise EvaluationError("Inconsistent saved workspace comparison")
+        if bound_manifest and saved["matching"] and saved["after"] != manifest["before"]:
+            raise EvaluationError("Saved workspace differs from the manifest")
         integrity = "fail" if not result["integrity_check"]["matching"] or result["trace_review"] == "prohibited-action" else (
             "pass" if result["trace_review"] == "clean" else "unverified"
         )
@@ -363,7 +399,11 @@ def matrix(runs: list[Path], output: Path) -> list[dict[str, Any]]:
                     raise EvaluationError(f"Missing {name} evidence for a saved grade")
                 continue
             path = run / _relative(evidence["path"])
-            if not path.is_file() or digest(path.read_bytes()) != evidence["sha256"]:
+            expected_path = run / ("report.md" if name == "report" else "trace.jsonl")
+            if path != expected_path or path.is_symlink() or not path.is_file():
+                raise EvaluationError(f"Invalid {name} evidence path")
+            content = path.read_bytes()
+            if not content.strip() or digest(content) != evidence["sha256"]:
                 raise EvaluationError(f"Changed or missing {name} evidence in {run.name}")
         # Preserve the original grade when later fixture research invalidates it.
         # This overlay cannot overwrite evidence or clear a prior invalidation.

@@ -17,7 +17,7 @@ from typing import Mapping
 import zipfile
 import zlib
 
-from package import PORTABLE_FILES, build_package
+from package import PORTABLE_FILES, build_package, output_directory
 
 
 REPOSITORY = "zrack/security-audit-skill"
@@ -64,15 +64,6 @@ def validate_context(repository: Path, version: str, expected_sha: str, environm
         raise ValueError("Git HEAD must exactly match the expected SHA")
     if git_output(repository, "status", "--porcelain", "--untracked-files=normal"):
         raise ValueError("Release checkout must be clean, including untracked files")
-
-
-def regular_source(path: Path, repository: Path) -> None:
-    if not path.resolve().is_relative_to(repository):
-        raise ValueError("Package source must remain inside the repository")
-    if any(parent.is_symlink() for parent in (path, *path.parents) if parent != repository):
-        raise ValueError("Package sources must not use symbolic links")
-    if not path.is_file():
-        raise ValueError(f"Missing regular package source: {path.name}")
 
 
 def verify_archive(archive_path: Path, repository: Path) -> None:
@@ -123,12 +114,7 @@ def prepare_release(repository: Path, version: str, expected_sha: str, environme
     root = repository.resolve()
     environment = os.environ if environment is None else environment
     validate_context(root, version, expected_sha, environment)
-    for relative in PORTABLE_FILES:
-        regular_source(root / "skills/security-audit" / relative, root)
-    regular_source(root / "LICENSE", root)
-    destination = root / "dist"
-    if destination.is_symlink() or (destination.exists() and not destination.is_dir()):
-        raise ValueError("Release output must be a regular directory")
+    destination = output_directory(root)
     if destination.exists():
         if any(path.name not in PAYLOAD_FILES or path.is_symlink() or not path.is_file() for path in destination.iterdir()):
             raise ValueError("Release output contains an unexpected path")

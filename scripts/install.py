@@ -93,6 +93,19 @@ def _collision(destination: Path) -> InstallError:
     )
 
 
+def _check_parents(base: Path, destination: Path) -> None:
+    """Reject redirected host/skills paths. The leaf source link is handled separately."""
+    directory = base
+    for part in destination.parent.relative_to(base).parts:
+        directory /= part
+        if not _exists(directory):
+            continue
+        if directory.is_symlink() or directory.resolve() != directory:
+            raise InstallError(f"Redirected installation parent: {directory}")
+        if not directory.is_dir():
+            raise InstallError(f"Installation parent is not a directory: {directory}")
+
+
 def _preflight(destination: Path, source: Path, contents: Mapping[Path, bytes]) -> str:
     if destination.is_symlink():
         try:
@@ -110,11 +123,6 @@ def _preflight(destination: Path, source: Path, contents: Mapping[Path, bytes]) 
         except OSError as error:
             raise InstallError(f"Cannot inspect existing destination {destination}: {error}") from error
         raise _collision(destination)
-    for parent in destination.parents:
-        if _exists(parent):
-            if not parent.is_dir():
-                raise InstallError(f"Installation parent is not a directory: {parent}")
-            break
     return "install"
 
 
@@ -162,6 +170,8 @@ def install(
         InstallResult(name, base / TARGET_PATHS[name] / SKILL_NAME, "")
         for name in selected
     ]
+    for item in plan:
+        _check_parents(base, item.destination)
     plan = [
         InstallResult(item.target, item.destination, _preflight(item.destination, source, contents))
         for item in plan
@@ -180,7 +190,9 @@ def install(
             if item.status != "install":
                 results.append(item)
                 continue
+            _check_parents(base, item.destination)
             _make_parents(item.destination.parent, created_parents)
+            _check_parents(base, item.destination)
             item.destination.mkdir()  # exist_ok=False prevents replacing a late collision.
             created_destinations.append(item.destination)
             for relative, content in contents.items():
@@ -193,13 +205,15 @@ def install(
         cleanup_failures = []
         for destination in reversed(created_destinations):
             try:
+                _check_parents(base, destination)
                 shutil.rmtree(destination)
-            except OSError as cleanup_error:
+            except (OSError, InstallError) as cleanup_error:
                 cleanup_failures.append(f"{destination}: {cleanup_error}")
         for parent in reversed(created_parents):
             try:
+                _check_parents(base, parent)
                 parent.rmdir()  # Only remove empty parent directories created by this run.
-            except OSError:
+            except (OSError, InstallError):
                 pass
         if not isinstance(error, Exception):
             raise

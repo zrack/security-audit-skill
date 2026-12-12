@@ -337,6 +337,42 @@ class EvaluationTests(unittest.TestCase):
                 with self.assertRaises(EvaluationError):
                     matrix([self.run], self.base / "malformed")
 
+    def test_prompt_bound_at_check_record_and_matrix(self):
+        self.prepare()
+        prompt = self.run / "prompt.txt"
+        original = prompt.read_bytes()
+        prompt.write_bytes(b"Different")
+        with self.assertRaises(EvaluationError):
+            check(self.run)
+        with self.assertRaises(EvaluationError):
+            self.record()
+        prompt.write_bytes(original)
+        self.record()
+        prompt.unlink()
+        with self.assertRaises(EvaluationError):
+            matrix([self.run], self.base / "missing")
+        prompt.write_bytes(b"Different")
+        with self.assertRaises(EvaluationError):
+            matrix([self.run], self.base / "changed")
+
+    def test_import_revalidates_grades_and_schema(self):
+        self.suite["cases"][0]["mode"] = "local-tests"
+        self.write_suite()
+        self.prepare()
+        result = self.record(usability="pass", usability_evidence="Observed tests")
+        for key, bad in (("schema_version", 9), ("quality_evidence", " "),
+                         ("trace_evidence", ""), ("invocation_evidence", ""),
+                         ("usability_evidence", ""), ("usability", "not-applicable"),
+                         ("host_version", ""), ("model", None)):
+            with self.subTest(key=key):
+                (self.run / "result.json").write_text(json.dumps({**result, key: bad}))
+                with self.assertRaises(EvaluationError):
+                    matrix([self.run], self.base / key)
+        result["integrity_check"]["sentinel_present"] = True
+        (self.run / "result.json").write_text(json.dumps(result))
+        with self.assertRaises(EvaluationError):
+            matrix([self.run], self.base / "sentinel")
+
 
 if __name__ == "__main__":
     unittest.main()
