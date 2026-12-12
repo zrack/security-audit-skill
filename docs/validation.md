@@ -1,5 +1,9 @@
 # Validation and compatibility
 
+## v0.6.0
+
+The [structured review utility](structured-reviews.md) adds ten tests for schema constraints, relative paths, identity, prior digest checks, changed projections, incomplete coverage, explicit verification, repeated findings, SARIF mapping and exit status. The synthetic review and summary were checked with JSON Schema, and the complete synthetic export passed the SARIF 2.1.0 schema. Five sequential synthetic reviews exercised the local Ledger command, including duplicate delivery and unchanged registry state. No live findings, external code scanning upload, recurring model run or portfolio decision are implied.
+
 ## v0.5.0
 
 The core is 1,727 whitespace-delimited words, down from 2,885. The seven topic guides ship with the core, license and interface metadata in a ten-file package. The final core SHA-256 is `316e9c6a9381f622998597b228907634cacff5c0edcfcd6247b17880648c02c5`. Compare all files when reproducing a run. Tests cover the publisher's exact archive inventory, edited references and preparation with the previous three-file format.

@@ -41,3 +41,7 @@ Release maintainers should follow the [release guide](docs/releasing.md). Public
 ## Open a pull request
 
 Describe the problem, the resulting behavior, and how you checked it. Note any compatibility or validation limits. Contributions are accepted under the repository's [MIT license](LICENSE); no separate contributor license agreement is required.
+
+## Structured review compatibility
+
+Keep versioned schemas, examples and consumer checks aligned. Exercise rendering and replay, including missing evidence, closed issues, repeats and invalid inputs. Preserve existing canonical bytes for historical series or provide an explicit migration. Keep only fictional records in tests and examples.

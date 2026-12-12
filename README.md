@@ -22,7 +22,15 @@ Use it for a security-focused review of a snippet, selected files, working-tree 
 
 A suspicious pattern starts an investigation. It does not automatically become a vulnerability. The skill separates supported findings, candidates that need validation, and optional hardening observations.
 
-## What's new in v0.5.0
+## What's new in v0.6.0
+
+Request a [structured review](docs/structured-reviews.md) for versioned JSON, SARIF 2.1.0 and a local review history. The optional source utility tracks new, persistent, escalated, unverified, resolved and reopened findings. A compact summary supports preview and explicit append in Continuity Ledger. No external upload or automated closure is enabled.
+
+```sh
+python3 scripts/findings.py examples/review-v1.json --history ../private-demo
+```
+
+## Topic guides
 
 The shared instructions now link to seven focused guides. The core retains scope, authorization, evidence, severity, reporting and blocked-review handling. Load only the relevant guides for each review.
 
@@ -52,7 +60,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode; 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows:
 
 ```sh
-git clone --branch v0.5.0 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.6.0 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -203,8 +211,11 @@ security-audit-skill/
 │   ├── security-audit-workflow.svg
 │   └── evidence-repair-and-closure.svg
 ├── examples/
+│   ├── review-v1.json           # Synthetic structured review
 │   ├── review-packet.md         # Synthetic code and review context
 │   └── review-report.md         # Synthetic report example
+├── schemas/                     # Review and summary contracts
+├── docs/structured-reviews.md   # Optional reporting and history
 ├── docs/validation.md           # Compatibility and validation record
 ├── docs/host-permissions.md     # Useful tools, host controls, and permission checks
 ├── docs/releasing.md            # Verified installation and maintainer release process
@@ -214,6 +225,7 @@ security-audit-skill/
 │   ├── install.py               # Personal or project installation
 │   ├── validate.py              # Structural checks
 │   ├── evaluate.py              # Isolated case preparation and explicit result recording
+│   ├── findings.py              # Local JSON, SARIF and regression summaries
 │   ├── compare.py               # Paired evaluation summaries
 │   ├── prepare_release.py       # Release integrity checks
 │   └── package.py               # Distributable package
@@ -225,7 +237,7 @@ security-audit-skill/
 └── LICENSE
 ```
 
-The portable instructions start in `SKILL.md`. Install the entire folder so its relative links resolve. The host supplies the model, tools, repository access, and authorization. The Python scripts support installation, validation, packaging, and evaluation records; they are not audit engines.
+The portable instructions start in `SKILL.md`. Install the entire folder so its relative links resolve. The host supplies the model, tools, repository access, and authorization. The Python scripts support installation, validation, packaging, structured reporting and evaluation records; they are not audit engines.
 
 ## Compare review quality
 

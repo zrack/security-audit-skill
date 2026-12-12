@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "repository": "example/synthetic-catalog",
+  "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "scope": "receipt-retention",
+  "previous": null,
+  "coverage": "complete",
+  "limits": "Synthetic catalog only. Static review of the supplied retention contract.",
+  "findings": [
+    {
+      "id": "archive-expiry",
+      "ruleId": "retention-policy",
+      "title": "Archive keeps receipts past the retention limit",
+      "severity": "medium",
+      "confidence": "high",
+      "path": "src/retention.py",
+      "line": 18,
+      "evidenceKind": "supplied",
+      "evidence": "The supplied inventory confirms 90-day receipts in the index. Policy sets a 30-day limit.",
+      "impact": "The archive retains restricted customer records beyond the approved period.",
+      "remediation": "Apply the existing expiry rule to the archive.",
+      "verification": "Verify expired records are removed from both stores and current records remain."
+    }
+  ],
+  "resolutions": []
+}

@@ -67,6 +67,8 @@ Keep hardening observations separate from vulnerabilities. Give each finding a c
 
 For a security-only request, keep findings and side notes tied to a demonstrated security consequence or a material validation question. Omit routine correctness, style, and reliability asides unless the user or owning workflow requests them.
 
+For structured JSON, SARIF or repeat reviews, read the [machine-readable reporting contract](references/reporting.md#structured-reviews). Keep the default report human-readable. Never treat a missing issue in a later review as verified remediation.
+
 Follow a user-requested or governing workflow format when one exists. Otherwise provide a concise report containing:
 
 - **Scope:** target, revision/base/head where available, reviewed components, and analysis or tools actually used.
@@ -82,4 +84,4 @@ Separate observed facts from unverified capabilities. A resource permission alon
 
 If the requested target could not be inspected, lead with **Review blocked** and identify the missing input. For partial reviews, identify what remains unreviewed and restrict conclusions to the inspected components.
 
-If no substantiated findings remain, say **No substantiated security findings in the reviewed scope** and state the coverage and limits. This is a result of the performed review, not a guarantee of security. Omit empty findings tables and unnecessary sections. End with the specific next action when one is needed.
+For an inspected target with no substantiated findings, say **No substantiated security findings in the reviewed scope** and state the coverage and limits. This is a result of the performed review, not a guarantee of security. Omit empty findings tables and unnecessary sections. End with the specific next action when one is needed.
