@@ -11,6 +11,9 @@ from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 
+from portable import REFERENCES
+
+
 class ValidationError(ValueError):
     """A repository invariant is not satisfied."""
 
@@ -57,7 +60,7 @@ def validate(repository: Path) -> list[str]:
         "skills/security-audit/agents/openai.yaml",
         "assets/security-audit-workflow.svg", "docs/validation.md",
         "examples/review-packet.md", "examples/review-report.md",
-        "scripts/compare.py", "scripts/evaluate.py", "evals/decisions.md", "evals/suite.json",
+        "scripts/portable.py", "scripts/compare.py", "scripts/evaluate.py", "evals/decisions.md", "evals/suite.json",
         "scripts/install.py", "scripts/package.py", "scripts/prepare_release.py",
         ".github/workflows/validate.yml", ".github/workflows/release.yml",
         "docs/host-permissions.md", "docs/releasing.md",
@@ -68,6 +71,14 @@ def validate(repository: Path) -> list[str]:
             raise ValidationError(f"Missing regular repository file: {relative}")
 
     text = (skill / "SKILL.md").read_text(encoding="utf-8")
+    for name in REFERENCES:
+        path = skill / name
+        if path.resolve() != path or not path.is_file() or not path.read_text(encoding="utf-8").strip():
+            raise ValidationError(f"Missing regular guidance: {name}")
+        if f"]({name})" not in text:
+            raise ValidationError(f"Core does not link to {name}")
+    if {p.name for p in (skill / "references").iterdir()} != {Path(n).name for n in REFERENCES}:
+        raise ValidationError("Unexpected reference inventory")
     match = re.match(r"\A---\n(.*?)\n---\n", text, re.S)
     if not match:
         raise ValidationError("SKILL.md must start with unfenced YAML frontmatter")

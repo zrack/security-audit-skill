@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="538" viewBox="0 0 880 538" role="img" aria-labelledby="title description">
   <title id="title">How the Security Audit skill runs</title>
-  <desc id="description">The review request and the portable SKILL.md instructions feed a single local session in either Claude Code or Codex. Claude Code uses /security-audit. Codex uses $security-audit or its skill picker. The host supplies the model, project access, tools, and approvals. The session inspects scoped evidence and returns findings, verification steps, and coverage limits.</desc>
+  <desc id="description">The review request and the portable SKILL.md instructions and selected references feed a single local session in either Claude Code or Codex. Claude Code uses /security-audit. Codex uses $security-audit or its skill picker. The host supplies the model, project access, tools, and approvals. The session inspects scoped evidence and returns findings, verification steps, and coverage limits.</desc>
   <defs>
     <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
       <path d="M2 1 8 5 2 9" fill="none" stroke="#345a78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -23,7 +23,7 @@
 
   <rect x="452" y="100" width="392" height="82" rx="13" fill="#e8f5ef" stroke="#afcfc0"/>
   <text x="472" y="134" class="label">Portable skill</text>
-  <text x="472" y="161" class="detail">Shared review method in SKILL.md</text>
+  <text x="472" y="161" class="detail">SKILL.md and selected references</text>
 
   <path d="M232 182V218" class="edge"/>
   <path d="M648 182V218" class="edge"/>

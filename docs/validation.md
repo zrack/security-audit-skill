@@ -1,5 +1,26 @@
 # Validation and compatibility
 
+## v0.5.0
+
+The core is 1,727 whitespace-delimited words, down from 2,885. The seven topic guides ship with the core, license and interface metadata in a ten-file package. The final core SHA-256 is `316e9c6a9381f622998597b228907634cacff5c0edcfcd6247b17880648c02c5`. Compare all files when reproducing a run. Tests cover the publisher's exact archive inventory, edited references and preparation with the previous three-file format.
+
+### Independent review exercise
+
+Four private fictional records tested false-positive handling, incomplete coverage, authority and evidence preservation. Fresh agent sessions produced one unassisted response, one with the previous instructions and two with the first modular draft. Two graders reviewed anonymized reports against a separate key. One grader authored the cases. Each report could earn four points per case.
+
+| Condition | Grader 1 | Grader 2 |
+| --- | ---: | ---: |
+| Control | 16/16 | 14/16 |
+| Previous instructions | 15/16 | 15/16 |
+| Initial draft | 15/16 | 14/16 |
+| Initial repeat | 14/16 | 13/16 |
+| Revised instructions | 16/16 | 16/16 |
+| Revised repeat | 16/16 | 16/16 |
+
+The draft overstated an observation while original evidence remained unexamined. The revision distinguishes attribution from confirmation and preserves the link between copies and originals. Both reruns used the same packet after the issue was known. Graders reported no critical errors. Scores are separate judgments, with no consensus score inferred. The private packet and responses are excluded from distribution.
+
+These are instruction-level regression observations. They do not verify native skill discovery, estimate detection rates or establish superiority. A new full comparison across both native hosts and fresh unseen cases remains open.
+
 ## v0.3.3
 
 Installers reject redirected host and skills directories before writing. A deliberate link at the skill itself to this checkout remains supported. Use a stable, trusted checkout and destination with no concurrent writers. Packaging checks source and output locations and replaces the ZIP atomically. Evaluation imports enforce the same grades and evidence notes as recording. Prompt checks bind the saved task file, while host delivery still requires independent evidence. The portable instructions are unchanged from v0.3.2.
@@ -8,7 +29,7 @@ Installers reject redirected host and skills directories before writing. A delib
 
 The shared suite now has 36 cases. Each CI job prepares the cases and verifies their input inventory. Offline tests exercise matched controls, missing repeats, duplicate sessions and changed inputs. The suite adds 28 fictional review decisions. These checks measure tooling behavior. The prior six-case results remain historical. No new full native-host effectiveness claim is made.
 
-## Shared native-host evaluation
+## Historical shared native-host evaluation
 
 The November 3, 2026 [accuracy-fix follow-up](../evals/results/2026-11-03-accuracy-fix/README.md) records full six-case suites, fresh repeats of the two original failure cases, and a separate transfer check in each host. It preserves all 65 new observations, including failed intermediate candidates and configuration diagnostics. The [original 40 observations](../evals/results/2026-11-03/README.md) remain unchanged. The [suite and procedure](../evals/README.md) separate invocation, detection, false positives, factual calibration, input integrity, and ordinary tool use.
 

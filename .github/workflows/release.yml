@@ -56,6 +56,8 @@ jobs:
           python-version: "3.14"
       - name: Validate package and documentation
         run: python scripts/validate.py
+      - name: Check evaluation inventory
+        run: python scripts/evaluate.py list
       - name: Test installation and release tooling
         run: python -m unittest discover -s tests -v
       - name: Prepare package, checksums, and build metadata
@@ -137,8 +139,19 @@ jobs:
           if metadata.get('artifact') != artifact:
               raise SystemExit('Portable archive metadata mismatch')
           with zipfile.ZipFile(directory / 'security-audit.zip') as archive:
-              portable = {'security-audit/SKILL.md', 'security-audit/agents/openai.yaml', 'security-audit/LICENSE'}
-              if len(archive.infolist()) != 3 or set(archive.namelist()) != portable or archive.testzip() is not None:
+              portable = {
+                  'security-audit/SKILL.md',
+                  'security-audit/agents/openai.yaml',
+                  'security-audit/LICENSE',
+                  'security-audit/references/application-security.md',
+                  'security-audit/references/cloud-security.md',
+                  'security-audit/references/supply-chain.md',
+                  'security-audit/references/agent-security.md',
+                  'security-audit/references/evidence-integrity.md',
+                  'security-audit/references/test-integrity.md',
+                  'security-audit/references/reporting.md',
+              }
+              if len(archive.infolist()) != len(portable) or set(archive.namelist()) != portable or archive.testzip() is not None:
                   raise SystemExit('Unexpected portable archive inventory or corruption')
               if any(info.is_dir() or not stat.S_ISREG(info.external_attr >> 16) or info.flag_bits & 1
                      for info in archive.infolist()):

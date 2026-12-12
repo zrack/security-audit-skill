@@ -7,6 +7,7 @@ import unittest
 import zipfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from portable import REFERENCES
 from package import build_package
 
 
@@ -17,6 +18,9 @@ class PackageTests(unittest.TestCase):
         self.root = Path(self.directory.name).resolve()
         source = self.root / "skills/security-audit"
         (source / "agents").mkdir(parents=True)
+        (source / "references").mkdir()
+        for name in REFERENCES:
+            (source / name).write_text("Synthetic guidance\n", encoding="utf-8")
         (source / "SKILL.md").write_text("Synthetic skill\n", encoding="utf-8")
         (source / "agents/openai.yaml").write_text('interface: {}\n', encoding="utf-8")
         (source / "LICENSE").write_text("MIT notice\n", encoding="utf-8")
@@ -29,6 +33,7 @@ class PackageTests(unittest.TestCase):
         with zipfile.ZipFile(build_package(self.root)) as archive:
             self.assertIsNone(archive.testzip())
             self.assertEqual(set(archive.namelist()), {
+                *("security-audit/" + name for name in REFERENCES),
                 "security-audit/SKILL.md",
                 "security-audit/agents/openai.yaml",
                 "security-audit/LICENSE",

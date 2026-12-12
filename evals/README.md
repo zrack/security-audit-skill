@@ -29,7 +29,7 @@ All cases are static-only except `normal-use`. That case authorizes the reviewer
 
 The 36 public cases are regressions. Reserve separate private cases with unseen inputs and independent grading criteria for transfer checks. Keep raw traces, sensitive inputs and the mapping between blind identifiers and conditions outside the repository. Decide the cases, repeat count and grading rules before reading the outputs. Keep failures and record incomplete attempts.
 
-For one case, prepare three fresh workspaces from this checkout. Replace the previous directory with a verified extraction containing the earlier SKILL.md. The examples use the same task, model, permission mode and host. Repeat with `--host claude` in separate directories. To repeat a trial, use new directory names and increase `--repeat` for all three conditions.
+For one case, prepare three fresh workspaces from this checkout. Replace the previous directory with a verified extraction containing the earlier SKILL.md. Earlier three-file releases are supported in the previous condition. For v0.5.0 and later, verify the entire reference inventory. Compare the full file hash map, since changes to a reference can change behavior even with identical core instructions. The examples use the same task, model, permission mode and host. Repeat with `--host claude` in separate directories. To repeat a trial, use new directory names and increase `--repeat` for all three conditions.
 
 ```sh
 python3 scripts/evaluate.py prepare partial-coverage --host codex --variant off --run ../trial/control
@@ -70,7 +70,7 @@ legacy-core-01/
 └── manifest.json    # Operator-only provenance and before snapshot
 ```
 
-By default, preparation copies only the selected inputs and the three portable skill files into `workspace`. It records input, suite, prompt, and skill digests; the source revision and working-tree state; and a before snapshot. It does not copy the rubric or other case answers. Retain the recorded digests and local changes as well as the source revision.
+By default, preparation copies only the selected inputs and the complete portable skill, including its seven references into `workspace`. It records input, suite, prompt, and skill digests; the source revision and working-tree state; and a before snapshot. It does not copy the rubric or other case answers. Retain the recorded digests and local changes as well as the source revision.
 
 ## Run a fresh native host session
 

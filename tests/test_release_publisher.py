@@ -7,11 +7,17 @@ import json
 import os
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
+import zipfile
 import textwrap
 import unittest
 from unittest.mock import patch
 
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from package import build_package
+from portable import PORTABLE_FILES
 
 WORKFLOW = Path(__file__).resolve().parents[1] / ".github/workflows/release.yml"
 PUBLISHER_STEP = "      - name: Stage assets, publish, and check immutability\n"
@@ -22,6 +28,58 @@ ASSETS = {"security-audit.zip", "build-metadata.json", "SHA256SUMS", "security-a
 VERSION = "v1.2.3"
 COMMIT = "a" * 40
 BASE = "repos/zrack/security-audit-skill"
+
+
+class PublisherInventoryTests(unittest.TestCase):
+    def test_real_publisher_verifier_requires_every_reference(self):
+        body = WORKFLOW.read_text(encoding="utf-8").split(
+            "      - name: Independently verify payload before signing", 1
+        )[1].split("          python3 - <<'PY'\n", 1)[1].split("\n          PY", 1)[0]
+        verifier = compile(textwrap.dedent(body), str(WORKFLOW), "exec")
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp).resolve() / "release"
+            directory.mkdir()
+            work = directory.parent
+            source = work / "skills/security-audit"
+            for name in PORTABLE_FILES:
+                path = source / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(b"test")
+            (work / "LICENSE").write_bytes(b"test")
+            archive = directory / "security-audit.zip"
+            build_package(work).replace(archive)
+            metadata = {
+                "schema_version": 1, "version": VERSION,
+                "source": {"repository": "zrack/security-audit-skill", "ref": "refs/heads/main", "commit": COMMIT},
+                "workflow": {"commit": COMMIT, "run_id": "123", "run_attempt": "1",
+                             "ref": "zrack/security-audit-skill/.github/workflows/release.yml@refs/heads/main"},
+            }
+            env = {"EXPECTED_SHA": COMMIT, "GITHUB_SHA": COMMIT, "RELEASE_VERSION": VERSION,
+                   "GITHUB_RUN_ID": "123", "GITHUB_RUN_ATTEMPT": "1"}
+
+            def verify():
+                def digest(path):
+                    return hashlib.sha256(path.read_bytes()).hexdigest()
+                metadata["artifact"] = {"name": archive.name, "sha256": digest(archive),
+                                        "size": archive.stat().st_size}
+                record = directory / "build-metadata.json"
+                record.write_text(json.dumps(metadata), encoding="utf-8")
+                (directory / "SHA256SUMS").write_text(
+                    "".join(f"{digest(p)}  {p.name}\n" for p in (record, archive)), encoding="utf-8")
+                original = Path.cwd()
+                try:
+                    os.chdir(work)
+                    with patch.dict(os.environ, env), redirect_stdout(io.StringIO()):
+                        exec(verifier, {})
+                finally:
+                    os.chdir(original)
+
+            verify()
+            with zipfile.ZipFile(archive, "w") as output:
+                for name in PORTABLE_FILES[:-1]:
+                    output.write(source / name, "security-audit/" + name)
+            with self.assertRaisesRegex(SystemExit, "inventory"):
+                verify()
 
 
 class OfflineGitHub:
