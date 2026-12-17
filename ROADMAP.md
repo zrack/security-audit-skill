@@ -2,16 +2,18 @@
 
 Updated December 16, 2026 · [v1.0.0 compatibility](docs/compatibility.md) · [Validation](docs/validation.md) · [Industry comparison](docs/review-2026-12-16.md)
 
-**Keep checks advisory.** Collect a second operator’s [rehearsal receipt](docs/compatibility.md#public-rehearsal) and resolve any setup friction. Measure review quality separately.
+**Keep checks advisory.** The release passed the public download check on a separate machine. Collect the [independent operator report](docs/operator-check.md) and measure review quality separately.
 
 | Milestone | Status | Evidence or decision |
 | --- | --- | --- |
 | v0.8.0 | Shipped | [Offline reporting and the first optional integration](docs/standalone.md) |
 | v0.8.1 | Shipped | [Pinned rechecks and approved SARIF](docs/recheck.md) |
 | v0.9.0 | Shipped | [Local change planning, optional CI and incomplete-review handling](docs/change-review.md) |
-| Quality pilot | In progress | [Matched host sessions and independent grading](evals/pilot.md) |
-| v1.0.0 | Implemented | [Rebuild, upgrade, verified restore and rollback](docs/compatibility.md) |
-| Independent adoption | Open | Confirm the public procedure works for a second operator without help |
+| Quality pilot | Awaiting grades | [Four complete reports and two matched pairs](docs/validation.md#matched-local-pilot). No independent grades yet. |
+| v1.0.0 | Shipped | [Rebuild, upgrade, verified restore and rollback](docs/compatibility.md) |
+| Public download check | Passed | [Seven matching checks on macOS and a fresh Ubuntu runner](docs/validation.md#public-download-check) |
+| Local host discovery | Verified | [Full instructions delivered only in the assisted projects](docs/validation.md#native-discovery-check) |
+| Independent adoption | Open | [Second operator](docs/operator-check.md) records setup friction, assistance and discovery |
 | v1.1.0 | Conditional | A second consumer demonstrates an unmet integration need |
 
 [AP-001](docs/architecture.md) applies throughout. Remove every integration and the operator can still review in a compatible host, retain evidence and report offline. Continuity Ledger remains the first optional consumer.
@@ -30,9 +32,9 @@ Updated December 16, 2026 · [v1.0.0 compatibility](docs/compatibility.md) · [V
 
 ## Review quality pilot
 
-Use the [pilot procedure](evals/pilot.md) and [observed results](docs/validation.md#local-pilot). Preserve unsuccessful runs, verify native invocation and obtain two independent masked grades before reporting a paired outcome. No automated grade or CI status authorizes a policy change.
+Use the [pilot procedure](evals/pilot.md) and [latest results](docs/validation.md#matched-local-pilot). Preserve unsuccessful runs, verify native invocation and obtain two independent masked grades before reporting a paired outcome. No automated grade or CI status authorizes a policy change.
 
-1. Freeze one authorized, previously reviewed change, its reference decision, rubric, effort budget and grading rules. Run ordinary review and v0.8.0 in fresh sessions on each of Claude Code and Codex. Two independent graders assess the four anonymized reports before seeing condition or host.
+1. **Grade the completed rehearsal.** Give each independent grader only the masked packet. Lock both returns before revealing conditions. Check for grading disagreements and possible clues to identity. The operator observed a missed assertion defect in all four local reports and unsupported claims. Repeat both conditions with a more capable model under a new frozen plan. Preserve the first results. Resolve errors in evidence handling before expanding.
 2. If the rehearsal confirms the grading procedure works, expand to four unseen cases spanning a supported issue, an effective control, incomplete evidence and a remedial change. Use the [three-condition protocol](evals/README.md#compare-three-conditions) with unassisted, v0.7.0 and v0.8.0 runs on both hosts. That is 24 planned observations before repeats. Keep the 36 known cases separate. The v0.7.0 comparison mainly tests reporting changes.
 3. Report paired wins, ties and losses by host, missed supported issues, unsupported claims, false closure, invocation failures, time and grader disagreement. Include denominators and interrupted attempts. Repeat every material difference on a new case. Publish only reviewed, redacted results.
 
@@ -44,7 +46,7 @@ Any future blocking policy requires an explicit maintainer decision, a named own
 
 [The public drill](docs/compatibility.md#public-rehearsal) checks both host layouts, the portable ZIP, installation, a real version change, mixed histories, restoration and rollback. The [compatibility table](docs/compatibility.md#supported-combinations) covers runtimes, formats and retention. [Validation](docs/validation.md) separates automation from adoption.
 
-**Next evidence** — Ask a second operator to start with the public release on a clean machine. Record setup friction, receipt and host discovery separately. If recovery fails or instructions are unclear, prioritize a corrective patch before adding adapters.
+**Next evidence** — Compare a second operator’s unassisted run with the [public download receipt](docs/validation.md#public-download-check). Preserve failed first attempts and record host discovery separately. If recovery fails or instructions are unclear, prioritize a corrective patch before adding adapters.
 
 ## v1.1.0 · Consumer demand
 

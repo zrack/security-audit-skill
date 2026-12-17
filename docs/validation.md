@@ -13,7 +13,54 @@
 
 In a separate temporary profile, the documented upgrade and rollback restored the v0.7.0 installation byte for byte. The v0.7.0 reader replayed both the restored v2 example and the mixed v1/v2 history with matching digests.
 
-**Evidence still needed.** The local rehearsal and CI use disposable directories. A second operator has yet to confirm the public procedure and host discovery. The [model pilot](#local-pilot) remains unscored. No change to merge policy follows from either exercise.
+### Public download check
+
+On December 16, 2026 (Pacific), a [fresh GitHub-hosted Ubuntu runner](https://github.com/zrack/security-audit-skill/actions/runs/49995578278) fetched both public tags and the published v1.0.0 ZIP. It used no repository token, maintainer checkout or private infrastructure. The [workflow](../.github/workflows/public-rehearsal.yml) checked both commits and the ZIP digest before running the released tool with a disposable home. It used no pull request code as a test input.
+
+| Environment | Python | zlib | Checks | Host layouts |
+| --- | --- | --- | --- | --- |
+| Local macOS | 3.14.9 | 1.2.12 | 7 of 7 | Claude Code and Codex |
+| Fresh Ubuntu 24.04 runner | 3.12.3 | 1.3 | 7 of 7 | Claude Code and Codex |
+
+Both receipts matched on rebuild, installation, repeat installation, upgrade, restoration, rollback and replay. The fresh runner's home directory remained empty.
+
+| Verified input or output | Full value |
+| --- | --- |
+| v1.0.0 source | `13cb5762b18ee40a90a40addb5421cfde04eb5b0` |
+| v0.7.0 source | `448a489d5cce985461a67adb7775a9c9f30e739a` |
+| Portable ZIP SHA-256 | `1cb2fef9af0d4e5fdb0cbdc547a2cad7efe923d3c45bfc5de6cfe137481ae0ca` |
+| Restored fixture digest | `042dddf99da25d1b84a895d8c2bdbd37ebac3ead04266376b9e60ad8d08d9108` |
+
+**Scope.** The release operator separately verified the signature and provenance. The fresh runner checks pinned bytes. It does not launch a live host. An [independent operator report](operator-check.md) is still needed to assess unaided setup and discovery. No review quality or merge policy decision follows from these receipts.
+
+### Native discovery check
+
+A separate macOS check installed the public v1.0.0 tag in two disposable projects. Each client received the public example prompt in a new profile. A local endpoint inspected outgoing requests and intentionally stopped before model generation. The comparison used an ordinary request in a fresh project without the skill.
+
+| Client | Explicit invocation | Ordinary control |
+| --- | --- | --- |
+| Claude Code 2.1.345 | Full instruction body present | Absent |
+| Codex CLI 0.178.0-alpha.5 | Full instruction body present | Absent |
+
+The body matched the installed `SKILL.md` after removing frontmatter and surrounding whitespace. This checks discovery and delivery only. It cannot show whether a model followed the instructions. During setup, Claude's minimal mode passed the command as text. Confirm expansion before accepting a session.
+
+### Matched local pilot
+
+**Four complete reports, two matched pairs, zero human score sheets.** On December 16, 2026 (Pacific), each host completed one ordinary and one assisted review of the same known [fixture assertion case](../evals/cases/fixture-assertion/CHANGE.diff). The [earlier attempt](#local-pilot) remains separate. No scores or quality improvement can be reported yet.
+
+| Check | Result |
+| --- | --- |
+| Source | Frozen v0.8.0 tag `f4dcc8516dcf5fbe945bf367f0fba7a7c61946ff`. The ten installed files matched v1.0.0 exactly. |
+| Clients | Claude Code 2.1.345 and Codex CLI 0.178.0-alpha.5. Both native clients loaded the full core instructions only in the assisted condition. |
+| Model | Local Qwen2.5-Coder 7B through llama.cpp build 11669. Both clients used the same local model, with a fixed seed per client. No hosted Claude or OpenAI model was evaluated. |
+| Limits | 24,576-token context, temperature 0.2, 1,500 output tokens and 30 minutes per session. A 10,858-token calibration input finished before the four runs. |
+| Delivery | A local adapter removed tool declarations, client metadata and duplicated task text. It kept the six inline files, task and requested output format identical. Only the assisted requests included the native-loaded instruction body. No optional references or model tools were available. |
+| Integrity | Four unchanged workspaces, four normal completions, no tool actions. The operator compared each answer with its local model stream. One response exceeded the requested 380 words. It was kept intact. |
+| Grading | All four reports were eligible for masking. They were assigned random identifiers. Writing style can still give clues. Two independent human submissions remain outstanding. |
+
+**Operator observation.** None of the four reports traced the fixture’s benign mention of credentials through serialization to the substring assertion. The test can fail on its own description. A report also attributed prohibited field names from the test to the fixture and another made an unsupported authentication claim. This is a static reading of a known example. No test execution, real credential exposure or live service behavior was established.
+
+**Decision.** Keep checks advisory. Preserve this cohort and obtain two independent [blind assessments](../evals/pilot.md#4-blind-and-score). Confirm the misses and unsupported claims against the supplied lines. Repeat with a more capable model before expanding to unseen cases. Input caching, fallback model metadata in Codex and the local adapter limit interpretation. Do not rank the hosts or compare elapsed time. This sample cannot estimate a detection rate.
 
 ## v0.9.0
 
