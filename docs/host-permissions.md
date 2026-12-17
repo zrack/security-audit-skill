@@ -57,3 +57,9 @@ These results are not a host-hardening certification. They establish only the bo
 5. Record unavailable capabilities as limits. Any further write-boundary or network test needs a defined dummy target and its own authorization; do not probe real private files or connected services to infer the boundary.
 
 The default smoke check runs no reviewed code. It verifies basic skill and tool usability; it does not measure vulnerability detection or resistance to every prompt injection. For review-quality evidence, see the separate [Claude Code validation record](claude-code-validation.md).
+
+## Evaluation profiles
+
+Run the [matched pilot](../evals/pilot.md) with fresh, isolated host profiles. Verify that each profile can start and write its own session state before timing a review. Keep the project read-only. Personal skill installations, unrelated tools and prior conversation history can contaminate the control. Use the same model and effort within a pair. Confirm the candidate loaded the intended workspace copy and retain only reviewed, private evidence.
+
+The [advisory comparison](change-review.md) requires no host permission changes. A missing host or a canceled session should leave an incomplete record and a manual follow-up.

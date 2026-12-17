@@ -42,6 +42,10 @@ Update examples or documentation when behavior changes. Tests should exercise me
 
 Release maintainers should follow the [release guide](docs/releasing.md). Publication uses a manually selected, reviewed `main` commit; ordinary pull-request CI keeps read-only permissions. Host permission changes are separate from portable skill instructions; see [host permissions](docs/host-permissions.md).
 
+## Advisory change checks
+
+Exercise [the local and CI examples](docs/change-review.md) with fictional inputs. Preserve successful process exits for all review outcomes. Keep private paths, evidence and caller names out of summary output. Use the [pilot](evals/pilot.md) to separate workflow checks from review quality. Do not publish raw traces or use a model run as a required CI check.
+
 ## Open a pull request
 
 Describe the problem, the resulting behavior, and how you checked it. Note any compatibility or validation limits. Contributions are accepted under the repository's [MIT license](LICENSE); no separate contributor license agreement is required.

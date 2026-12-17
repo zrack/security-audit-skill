@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="426" viewBox="0 0 680 426" role="img" aria-labelledby="title desc">
+  <title id="title">New to the review, already in the code</title>
+  <desc id="desc">The fictional archive changes name. It keeps receipts for 90 days before and after the rename. The review discovers one pre-existing issue and no introduced issue. Follow up without blocking the merge.</desc>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#16233f}
+    .top{font-size:19px;font-weight:600;letter-spacing:1px;fill:#bed0ff}
+    .title{font-size:30px;font-weight:700;letter-spacing:-.5px;fill:#fff}
+    .label{font-size:19px;font-weight:700;letter-spacing:1px;fill:#425378}
+    .file{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;font-weight:600}
+    .body{font-size:22px;fill:#34486b}
+    .number{font-size:36px;font-weight:700}
+    .label2{font-size:21px;font-weight:600}
+  </style>
+  <rect x="1" y="1" width="678" height="424" rx="20" fill="#f6f8fd" stroke="#ced8ec" stroke-width="2"/>
+  <path d="M0 21Q0 0 21 0H659Q680 0 680 21V99H0Z" fill="#192440"/>
+  <text class="top" x="28" y="34">CHANGE REVIEW  /  EXAMPLE</text>
+  <text class="title" x="28" y="75">Did the rename introduce the issue?</text>
+  <rect x="22" y="118" width="287" height="127" rx="13" fill="white" stroke="#d5dfee"/>
+  <rect x="371" y="118" width="287" height="127" rx="13" fill="white" stroke="#d5dfee"/>
+  <g transform="translate(43 152)">
+    <text class="label">BASE</text>
+    <text y="36" class="file">src/archive.py</text>
+    <text y="71" class="body">Keeps data 90 days</text>
+  </g>
+  <path d="M320 182H359M347 170L359 182L347 194" fill="none" stroke="#3046a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(391 152)">
+    <text class="label">HEAD</text>
+    <text y="36" class="file">src/retention.py</text>
+    <text y="71" class="body">Keeps data 90 days</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="340" y="282" class="body">Policy requires deletion after 30 days.</text>
+    <path d="M22 304H658M222 318V397M458 318V397" stroke="#ced8ec" stroke-width="2"/>
+    <text x="122" y="355" class="number" style="fill:#3046a3">1</text>
+    <text x="122" y="388" class="label2">First observed</text>
+    <text x="340" y="355" class="number" style="fill:#8c4908">1</text>
+    <text x="340" y="388" class="label2">Pre-existing</text>
+    <text x="558" y="355" class="number" style="fill:#10604a">0</text>
+    <text x="558" y="388" class="label2">Introduced</text>
+  </g>
+</svg>

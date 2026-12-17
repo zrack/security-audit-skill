@@ -9,6 +9,7 @@ Continuity Ledger is the **first integration customer**. It consumes the same do
 | Boundary | Responsibility | Dependency |
 | --- | --- | --- |
 | Portable skill | Scope, evidence, severity and reporting instructions | User-selected compatible host, model and authorized tools |
+| Advisory review | Compare declared revisions, validate evidence and flag omissions | Local files and standard-library Python. Local Git is optional. |
 | History | Validate reviews, replay evidence, derive changes and export SARIF and summaries | Public source files, Python 3.10+ standard library, local disk |
 | Dashboard | Render one or more verified histories as a self-contained HTML file | Same source files and a local browser |
 | Integration | Map a summary to a consumer's project, access policy and decisions | Optional consumer-owned adapter |
@@ -32,6 +33,21 @@ flowchart TD
 
 Use the [recheck guide](recheck.md) before sharing a replacement report. Private historical SARIF remains inside the archive.
 
+## Change review boundary
+
+```mermaid
+flowchart TD
+    G["Trusted local commits"] --> P["Private change packet"]
+    F["Supplied snapshots"] --> P
+    P --> C["Advisory comparison"]
+    R["Head review"] --> C
+    H["Accepted history and trusted digest"] --> C
+    C --> L["Private details for the maintainer"]
+    C --> S["Counts and reason codes for CI"]
+```
+
+The [change packet](../schemas/change-v1.schema.json) stays separate from history. The CLI verifies declared identity and an optional Git inventory. The reviewer establishes origin, impact and test evidence. Missing context stays incomplete. No arrow promotes a baseline, changes a gate or transfers data. The [pilot](../evals/pilot.md) has separate, private workspaces.
+
 ### Rules for changes
 
 1. Keep host-specific metadata separate from the review method. A plain Markdown report must remain usable without the Python tools.
@@ -41,6 +57,8 @@ Use the [recheck guide](recheck.md) before sharing a replacement report. Private
 5. Keep provider credentials, retries and policy decisions inside adapters. Consumer failure may stop an import. It must never invalidate an otherwise valid local review or prevent reporting.
 
 ## Release checks
+
+- [Change review tests](../tests/test_advisory.py) compare the local and read-only CI examples and check a disposable Git rename. [Pilot tests](../tests/test_pilot.py) exercise masking, exclusions and disagreement with synthetic evidence.
 
 - [Offline acceptance tests](../tests/test_dashboard.py) run the reporting pipeline in a fresh directory with only public files, standard-library Python, no Git metadata and a guard against network or subprocess calls. Browser checks exercise filtering at narrow and desktop widths.
 - Run [the quickstart](standalone.md) with no adapters installed. Verify that modified or duplicate histories cannot produce a partial report. Confirm that sensitive evidence and source paths stay out of HTML.

@@ -1,5 +1,6 @@
 """Public distribution and offline dashboard acceptance tests."""
 
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -30,10 +31,11 @@ class DashboardTests(unittest.TestCase):
         # An unpacked source tree has no .git, installed skills or private integrations.
         scripts = self.base / "scripts"
         scripts.mkdir()
-        for filename in ("findings.py", "dashboard.py", "dashboard.html"):
+        for filename in ("findings.py", "advisory.py", "change_plan.py", "dashboard.py", "dashboard.html"):
             shutil.copyfile(ROOT / "scripts" / filename, scripts / filename)
         shutil.copytree(ROOT / "schemas", self.base / "schemas")
         shutil.copyfile(ROOT / "examples/review-v2.json", self.base / "input.json")
+        shutil.copyfile(ROOT / "examples/change-v1.json", self.base / "change.json")
         bootstrap = """
 import runpy, sys
 def offline(event, args):
@@ -44,11 +46,17 @@ sys.path.insert(0, 'scripts')
 sys.argv = sys.argv[1:]
 runpy.run_path(sys.argv[0], run_name='__main__')
 """
-        for args in (["scripts/findings.py", "input.json", "--history", "history", "--apply"],
+        for args in (["scripts/advisory.py", "change.json", "--review", "input.json",
+                      "--history", "history", "--accepted", "empty", "--repository", "example/synthetic-catalog",
+                      "--scope", "receipt-retention", "--base", "b" * 40, "--head", "a" * 40, "--summary-only"],
+                     ["scripts/findings.py", "input.json", "--history", "history", "--apply"],
                      ["scripts/dashboard.py", "--history", "history", "--output", "view.html"]):
             result = subprocess.run([sys.executable, "-I", "-S", "-c", bootstrap, *args],
                                     cwd=self.base, capture_output=True, text=True, timeout=30)
             self.assertEqual(result.returncode, 0, result.stderr)
+            if args[0] == "scripts/advisory.py":
+                self.assertEqual(json.loads(result.stdout)["status"], "attention")
+                self.assertFalse((self.base / "history").exists())
         page = self.target.read_text(encoding="utf-8")
         self.assertIn("example/synthetic-catalog", page)
         self.assertIn("default-src 'none'", page)
