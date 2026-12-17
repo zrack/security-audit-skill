@@ -2,6 +2,8 @@
 
 Contributions that make reviews more accurate, clearer, or easier to use across Claude Code and Codex are welcome. Keep changes focused so their effect can be reviewed.
 
+For release tooling changes, run the [compatibility tests](tests/test_compatibility.py) and [public rehearsal](docs/compatibility.md#public-rehearsal). Keep replay fixtures pinned. Document any format or retention change before changing a reader.
+
 ## Propose a change
 
 Use an issue for a reproducible problem or a proposed improvement. For a small correction, opening a pull request directly is fine. Explain the behavior you want to change and give a minimal, synthetic example when useful.

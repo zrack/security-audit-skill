@@ -1,5 +1,20 @@
 # Validation and compatibility
 
+## v1.0.0
+
+[The public rehearsal](compatibility.md#public-rehearsal) uses the v0.7.0 instructions and a v1.0.0 ZIP. Existing v0.8.x and v0.9.0 users have identical portable files. An unchanged copy exercises the no-op path.
+
+| Check | Evidence and limits |
+| --- | --- |
+| Install and rollback | [Compatibility tests](../tests/test_compatibility.py) install twice, switch both host layouts, verify saved copies and switch back. Modified copies, occupied paths, failed writes and late collisions are tested separately. |
+| History | A fictional v1 record followed by v2 ends at `042dddf99da25d1b84a895d8c2bdbd37ebac3ead04266376b9e60ad8d08d9108`. The original, snapshot and restored files match byte for byte. Wrong scope, wrong project, stale digests and altered evidence are rejected. |
+| Package | The [independent builder](../scripts/rehearse.py) reads the portable tree without calling the packager. The local build matched the prior published ZIP. Check each published build against its own signature. |
+| Platform | The [CI matrix](../.github/workflows/validate.yml) runs the file workflow on Linux, macOS and Windows. The macOS Python 3.14 run passed 136 tests with one Linux-only Chrome skip. |
+
+In a separate temporary profile, the documented upgrade and rollback restored the v0.7.0 installation byte for byte. The v0.7.0 reader replayed both the restored v2 example and the mixed v1/v2 history with matching digests.
+
+**Evidence still needed.** The local rehearsal and CI use disposable directories. A second operator has yet to confirm the public procedure and host discovery. The [model pilot](#local-pilot) remains unscored. No change to merge policy follows from either exercise.
+
 ## v0.9.0
 
 | Evidence | What it establishes |

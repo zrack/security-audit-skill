@@ -8,6 +8,7 @@ from dataclasses import dataclass
 import os
 from pathlib import Path
 import shutil
+import stat
 import sys
 from typing import Mapping
 
@@ -64,7 +65,8 @@ def _identical(destination: Path, contents: Mapping[Path, bytes]) -> bool:
             for entry in entries:
                 path = Path(entry.path)
                 relative = path.relative_to(destination)
-                if entry.is_symlink():
+                attrs = getattr(entry.stat(follow_symlinks=False), "st_file_attributes", 0)
+                if entry.is_symlink() or attrs & stat.FILE_ATTRIBUTE_REPARSE_POINT:
                     return False
                 if entry.is_dir(follow_symlinks=False):
                     actual_directories.add(relative)

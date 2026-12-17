@@ -46,13 +46,13 @@ def build_package(repository: Path) -> Path:
         raise ValueError("Portable and root licenses must match")
 
     buffer = BytesIO()
-    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9) as archive:
+    with zipfile.ZipFile(buffer, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         for relative in sorted(payload):
             entry = zipfile.ZipInfo(f"security-audit/{relative}", date_time=(2026, 1, 1, 0, 0, 0))
             entry.create_system = 3
             entry.external_attr = 0o100644 << 16
             entry.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(entry, payload[relative])
+            archive.writestr(entry, payload[relative], compresslevel=6)
     destination = output_directory(root) / "security-audit.zip"
     destination.parent.mkdir(exist_ok=True)
     if destination.is_symlink() or (destination.exists() and not destination.is_file()):

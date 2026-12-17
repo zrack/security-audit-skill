@@ -2,6 +2,8 @@
 
 This repository contains an instruction-only security-review skill and its bundled Markdown references, installation, validation, reporting and packaging tools. It is not an audit service. Reports should concern a security issue in this repository, such as unsafe installer behavior or instructions that cause a supported trust-boundary failure.
 
+Treat [history snapshots](docs/compatibility.md#retention-and-access) as private evidence. Keep the latest accepted digest under separate access control. Pause writers before switching copies or recovering records. Use trusted local directories outside shared or untrusted worktrees.
+
 ## Report privately
 
 Use [GitHub private vulnerability reporting](https://github.com/zrack/security-audit-skill/security/advisories/new). Do not disclose an unresolved vulnerability, credentials, or sensitive evidence in a public issue or pull request.

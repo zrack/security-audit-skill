@@ -9,6 +9,7 @@ Continuity Ledger is the **first integration customer**. It consumes the same do
 | Boundary | Responsibility | Dependency |
 | --- | --- | --- |
 | Portable skill | Scope, evidence, severity and reporting instructions | User-selected compatible host, model and authorized tools |
+| Upgrade and recovery | Switch copied instructions separately from accepted evidence. Verify restored copies against a protected digest. | Trusted local source directories, private storage and Python |
 | Advisory review | Compare declared revisions, validate evidence and flag omissions | Local files and standard-library Python. Local Git is optional. |
 | History | Validate reviews, replay evidence, derive changes and export SARIF and summaries | Public source files, Python 3.10+ standard library, local disk |
 | Dashboard | Render one or more verified histories as a self-contained HTML file | Same source files and a local browser |
@@ -56,7 +57,13 @@ The [change packet](../schemas/change-v1.schema.json) stays separate from histor
 4. Publish contracts and examples alongside code. Use stable namespace/project labels without requiring a hosting provider. Preserve existing history replay. For incompatible changes introduce a new schema version, retain readers for existing records and document migration.
 5. Keep provider credentials, retries and policy decisions inside adapters. Consumer failure may stop an import. It must never invalidate an otherwise valid local review or prevent reporting.
 
+## Installation and history are separate
+
+A host loads the copied instructions. A checkout supplies the optional tools. A third directory holds private records. Switching versions changes one host copy at a time. [Recovery](compatibility.md#restore-a-history) reads and verifies each record and creates a new copy. The operator decides when to select it. A consumer must never infer a new observation from a software rollback or a restored snapshot.
+
 ## Release checks
+
+- [Run the public rehearsal](compatibility.md#public-rehearsal) with both host layouts. Verify the downloaded package independently of the release job.
 
 - [Change review tests](../tests/test_advisory.py) compare the local and read-only CI examples and check a disposable Git rename. [Pilot tests](../tests/test_pilot.py) exercise masking, exclusions and disagreement with synthetic evidence.
 

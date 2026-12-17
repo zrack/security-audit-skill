@@ -132,6 +132,7 @@ class DecisionTests(unittest.TestCase):
         self.assertEqual(payload, encode(preview["sarif"]))
         self.assertIn(b"src/example%20file.py", payload)
         self.assertEqual(sha256(payload).hexdigest(), preview["approvalDigest"])
+        self.assertEqual(json.loads(payload)["runs"][0]["tool"]["driver"]["version"], "1.0.0")
         self.review["limits"] = "Another review"
         self.assertFalse(self.invoke("--approved-sarif", preview["approvalDigest"], status=2).stdout)
         self.assertFalse(self.history.exists())

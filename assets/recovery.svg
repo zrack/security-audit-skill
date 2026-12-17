@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="448" viewBox="0 0 680 448" role="img" aria-labelledby="title desc">
+  <title id="title">Roll back the skill and keep the evidence</title>
+  <desc id="desc">The copied skill upgrades from v0.7 to v1.0 and back. The private history remains unchanged. The original history, snapshot and restored copy all verify against the same separately retained digest.</desc>
+  <style>
+    text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#172440}
+    .eyebrow{font-size:18px;font-weight:700;fill:#c6d6ff;letter-spacing:1px}
+    .title{font-size:29px;font-weight:700;fill:white}
+    .section{font-size:22px;font-weight:700}
+    .box{font-size:21px;font-weight:650;text-anchor:middle}
+    .note{font-size:19px;fill:#34486b}
+    .action{font-size:17px;font-weight:650;text-anchor:middle;fill:#3046a3}
+    .pin{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;fill:#006445;text-anchor:middle}
+  </style>
+  <rect x="1" y="1" width="678" height="446" rx="20" fill="#f6f8fd" stroke="#c8d5ec" stroke-width="2"/>
+  <path fill="#192440" d="M0 21Q0 0 21 0H659Q680 0 680 21V92H0Z"/>
+  <text x="26" y="32" class="eyebrow">V1.0  /  RECOVERY DRILL</text>
+  <text x="26" y="71" class="title">Roll back the skill. Keep the evidence.</text>
+  <text class="section" x="26" y="130">Installed instructions</text>
+  <g fill="white" stroke="#b8c9e6" stroke-width="1.5">
+    <rect x="26" y="151" width="134" height="62" rx="10"/>
+    <rect x="273" y="151" width="134" height="62" rx="10" fill="#e1e9ff" stroke="#526ab6"/>
+    <rect x="520" y="151" width="134" height="62" rx="10"/>
+  </g>
+  <g class="box"><text x="93" y="190">v0.7.0</text><text x="340" y="190">v1.0.0</text><text x="587" y="190">v0.7.0</text></g>
+  <g class="action"><text x="216" y="176">Upgrade</text><text x="463" y="176">Roll back</text></g>
+  <path d="M174 191H258M250 184L258 191L250 198M421 191H505M497 184L505 191L497 198" fill="none" stroke="#3046a3" stroke-width="3" stroke-linecap="round"/>
+  <path d="M26 240H654" stroke="#ced8ec" stroke-width="2"/>
+  <text class="section" x="26" y="276">Private review history</text>
+  <g fill="#eaf8f2" stroke="#8dc5b0" stroke-width="1.5">
+    <rect x="26" y="295" width="185" height="80" rx="10"/>
+    <rect x="247" y="295" width="186" height="80" rx="10"/>
+    <rect x="469" y="295" width="185" height="80" rx="10"/>
+  </g>
+  <g class="box"><text x="118" y="326">Original</text><text x="340" y="326">Snapshot</text><text x="561" y="326">Restored copy</text></g>
+  <g class="pin"><text x="118" y="357">042dddf9…</text><text x="340" y="357">042dddf9…</text><text x="561" y="357">042dddf9…</text></g>
+  <path d="M217 335H240M233 329L240 335L233 341M439 335H462M455 329L462 335L455 341" fill="none" stroke="#006445" stroke-width="3" stroke-linecap="round"/>
+  <text class="note" x="26" y="415">Check each copy against the full digest saved separately.</text>
+</svg>

@@ -4,9 +4,11 @@ Use `scripts/decision.py` when you need to know **what changed**, **what remains
 
 For a base-to-head comparison with caller and test context, see [advisory change review](change-review.md). Its outcomes always remain advisory. The decision command below retains its original regression exit codes.
 
+**Upgrading to v1.0.0** — The minimized SARIF driver now records version `1.0.0`. Generate a fresh preview and approve its exact bytes. Earlier approvals cannot authorize a changed export. Historical SARIF in accepted records retains its original format and version.
+
 ## 1. Try a read-only check
 
-From the v0.9.0 [source distribution](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.9.0.zip), run the following with Python 3.10+. On Windows, substitute `py -3` for `python3`. Choose an unused history path for this fictional example.
+From the v1.0.0 [source distribution](https://github.com/zrack/security-audit-skill/archive/refs/tags/v1.0.0.zip), run the following with Python 3.10+. On Windows, substitute `py -3` for `python3`. Choose an unused history path for this fictional example.
 
 ```sh
 python3 scripts/decision.py examples/review-v2.json --history ../demo-accepted --accepted empty --repository example/synthetic-catalog --scope receipt-retention --revision aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
