@@ -1,75 +1,42 @@
 # Security Audit
 
-A reusable skill for evidence-backed security reviews in Claude Code and Codex.
+Review a change in **Claude Code or Codex**, trace each finding to evidence and verify whether a later change fixed it. You choose the host and keep the review history under your control.
 
-Security Audit gives your coding agent a review method: establish the scope, trace a suspected issue through the surrounding code, check existing controls, and report only what the evidence supports. It works with the host's available tools and can fit inside an existing security-review workflow.
+[Install](#install) · [First review](#use) · [Recheck a finding](docs/recheck.md) · [Offline dashboard](docs/standalone.md) · [Roadmap](ROADMAP.md)
 
-[Install](#install) · [First review](#use) · [Review workflow](#review-workflow) · [Report example](#what-to-expect) · [Troubleshooting](#troubleshooting)
+## What's new in v0.8.1
 
-![A review request and the portable skill feed one local Claude Code or Codex session. The host supplies the model, project access, tools, and approvals. The session returns a review report.](assets/security-audit-architecture.svg)
+A passing regression check can still leave an issue open. The new [read-only comparison](docs/recheck.md) shows both outcomes. It checks the expected revision and accepted history before it offers a SARIF preview.
 
-## What it reviews
+![Rechecking one open finding under complete coverage. An unchanged finding stays open. An omitted finding stays open and blocks export. A verified fix permits an empty preview.](assets/recheck.svg)
 
-Use it for a security-focused review of a snippet, selected files, working-tree changes, a commit range, a pull request, dependency changes, or a repository. Relevant review areas include:
+**Already on v0.8.0?** Get the [v0.8.1 source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.8.1.zip) for the new command. The ten installed instruction files are unchanged. Existing histories replay without migration.
 
-- Secrets, sensitive data exposure, and unsafe logging.
-- Authentication, object authorization, tenant isolation, and privilege changes.
-- Injection, browser security, and session handling.
-- File paths, uploads, archive extraction, and unsafe parsing.
-- Network trust boundaries, SSRF, and TLS configuration.
-- Security-sensitive state, resource abuse, and agent/tool permissions.
-- Deployment defaults, CI permissions, and dependency changes.
+## Choose a starting point
 
-A suspicious pattern starts an investigation. It does not automatically become a vulnerability. The skill separates supported findings, candidates that need validation, and optional hardening observations.
+| Goal | What you need |
+| --- | --- |
+| [Review a change](#review-your-own-project) | A compatible host and the [portable instructions](docs/releasing.md#verify-and-install-a-release) |
+| [Compare a recheck](docs/recheck.md) | The source tools, Python 3.10+ and an independently accepted baseline |
+| [Track multiple projects](docs/standalone.md) | Verified local histories and a browser. Reporting works offline. |
+| [Connect another system](docs/integrations.md) | An authorized handoff of a versioned summary |
 
-## What's new in v0.8.0
-
-**[Portability is an architecture principle](docs/architecture.md).** Use your own compatible host, credentials and storage. The review method, history, SARIF exports and dashboard work independently of the maintainer's infrastructure. Continuity Ledger is the [first optional integration customer](docs/integrations.md). Every consumer uses the same public summary contracts.
-
-See the [roadmap](ROADMAP.md) for planned releases and the [December 2026 review](docs/review-2026-12-16.md) for current limits, test evidence and industry comparisons.
-
-### Run the standalone dashboard
-
-Use the [full public source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.8.0.zip) with Python 3.10+ and a private, writable parent directory. Try a fictional example with fresh paths. The portable skill ZIP contains the instructions only.
-
-```sh
-python3 scripts/findings.py examples/review-v2.json --history ../catalog-history --apply
-python3 scripts/dashboard.py --history ../catalog-history --expect example/payments --output ../security.html
-```
-
-Open the HTML file locally. [Compare multiple histories](docs/standalone.md) and follow [structured reviews](docs/structured-reviews.md) for regression tracking. The dashboard works offline. No private repository, account, server or package installation is required for reporting.
-
-## Topic guides
-
-The shared instructions now link to seven focused guides. The core retains scope, authorization, evidence, severity, reporting and blocked-review handling. Load only the relevant guides for each review.
-
-- [Application security](skills/security-audit/references/application-security.md)
-- [Cloud security](skills/security-audit/references/cloud-security.md)
-- [Supply chain](skills/security-audit/references/supply-chain.md)
-- [Agent security](skills/security-audit/references/agent-security.md)
-- [Evidence integrity](skills/security-audit/references/evidence-integrity.md)
-- [Test integrity](skills/security-audit/references/test-integrity.md)
-- [Reporting](skills/security-audit/references/reporting.md)
-
-Upgrade the entire directory. Replacing only `SKILL.md` would leave the references missing. The evaluation tools still accept verified three-file releases as earlier comparison inputs. See the [validation record](docs/validation.md) for observed results and limits.
+[Portability is a release requirement](docs/architecture.md). Continuity Ledger is the first optional integration customer. You can remove every adapter and still review, retain evidence and report locally.
 
 ## Install
 
 Start with a working, signed-in **Claude Code or Codex** on your computer. This skill has no separate account or API setup. If you need the host first, follow the official [Claude Code quickstart](https://code.claude.com/docs/en/quickstart) or [Codex CLI setup](https://learn.chatgpt.com/docs/codex/cli).
 
-Choose an installation route:
+Use the source installer below with Git and Python 3.10+. For instructions alone, the [verified ZIP](docs/releasing.md#verify-and-install-a-release) requires GitHub CLI and an archive extractor.
 
-- **Source installer below:** requires Git and Python 3.10 or newer. No extra Python packages are needed.
-- **[Verified ZIP](docs/releasing.md#verify-and-install-a-release):** requires a current GitHub CLI and an archive extractor, with no Git or Python required.
-
-These are local installations. For Claude Desktop, use its local **Code** mode; for Codex, use a local desktop, CLI, or IDE session. If the host runs in WSL, a container, or a remote environment, install there. Local folders are not automatically synced to web/cloud sessions or other computers.
+These are local installations. For Claude Desktop, use its local **Code** mode. For Codex, use a local desktop, CLI, or IDE session. If the host runs in WSL, a container, or a remote environment, install there. Local folders are not automatically synced to web/cloud sessions or other computers.
 
 ### 1. Download the source
 
-Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows:
+Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows.
 
 ```sh
-git clone --branch v0.8.0 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.8.1 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -128,18 +95,18 @@ Choose the next version, verify it, compare any local customizations, and back u
 
 This demo assumes a personal installation. If you installed only into a project, open that project and skip to [Review your own project](#review-your-own-project).
 
-For a quick check with included sample code, open this `security-audit-skill` checkout in your local host. In a terminal, start `claude` or `codex` from this directory; in a desktop app or IDE, select this folder and start a fresh local session.
+For a quick check with included sample code, open this `security-audit-skill` checkout in your local host. In a terminal, start `claude` or `codex` from this directory. In a desktop app or IDE, select this folder and start a fresh local session.
 
 Paste the following into **Claude Code's chat**, not your terminal shell:
 
 ```text
-/security-audit Review examples/review-packet.md for security issues. Use static inspection only; do not execute the sample or modify files. State the reviewed scope and any missing context.
+/security-audit Review examples/review-packet.md for security issues. Use static inspection only. Do not execute the sample or modify files. State the reviewed scope and any missing context.
 ```
 
 In **Codex CLI or the IDE extension**, type `$` and select `security-audit`, or paste this into its chat:
 
 ```text
-$security-audit Review examples/review-packet.md for security issues. Use static inspection only; do not execute the sample or modify files. State the reviewed scope and any missing context.
+$security-audit Review examples/review-packet.md for security issues. Use static inspection only. Do not execute the sample or modify files. State the reviewed scope and any missing context.
 ```
 
 In the desktop app, select **Security Audit** from the skill picker and send the same review request without the `$security-audit` prefix if that interface uses a picker instead. See the official [Codex skill guide](https://learn.chatgpt.com/docs/build-skills) for your interface.
@@ -171,6 +138,14 @@ $security-audit Review the dependency changes between main and HEAD. Verify curr
 The skill activates for security-focused work. It is not intended to turn every implementation task or general code review into a security audit.
 
 Use your normal host permissions. Code reading, search, diffs, authorized local tests, and current advisory lookups are useful review capabilities. This skill neither grants tools nor installs tool restrictions. See [practical host permissions](docs/host-permissions.md) for choosing the scope and checking approvals without disabling useful work.
+
+## What it reviews
+
+Choose a file, working tree, commit range, pull request, dependency change or repository. The review covers relevant trust boundaries, authorization, sensitive data, input handling, network access, CI permissions and agent behavior. It separates substantiated findings, questions that need evidence and optional hardening.
+
+### Topic guides
+
+[Application security](skills/security-audit/references/application-security.md) · [Cloud](skills/security-audit/references/cloud-security.md) · [Supply chain](skills/security-audit/references/supply-chain.md) · [Agents](skills/security-audit/references/agent-security.md) · [Evidence](skills/security-audit/references/evidence-integrity.md) · [Tests](skills/security-audit/references/test-integrity.md) · [Reporting](skills/security-audit/references/reporting.md)
 
 ## Review workflow
 
@@ -206,53 +181,25 @@ A saved decision can cause a review inbox to discard a verified follow-up during
 
 ![Restore the follow-up after verifying it against the merged case. Preserve the saved decision and pin and leave the case open. An explicit close succeeds with a matching pin and passing checks. A conflicting or missing pin keeps the case open and preserves the recovered evidence.](assets/evidence-repair-and-closure.svg)
 
-## How the repository is organized
+## Run the standalone dashboard
 
-```text
-security-audit-skill/
-├── skills/security-audit/
-│   ├── SKILL.md                 # Shared review method and topic selection
-│   ├── references/              # Seven focused guides loaded as needed
-│   ├── agents/openai.yaml        # Codex display metadata and default prompt
-│   └── LICENSE                  # MIT notice retained in portable installs
-├── assets/
-│   ├── security-audit-architecture.svg
-│   ├── security-audit-workflow.svg
-│   └── evidence-repair-and-closure.svg
-├── examples/
-│   ├── review-v2.json           # Dated example for the dashboard
-│   ├── review-v1.json           # Synthetic structured review
-│   ├── review-packet.md         # Synthetic code and review context
-│   └── review-report.md         # Synthetic report example
-├── schemas/                     # Review and summary contracts
-├── docs/architecture.md         # Portability and release requirements
-├── docs/standalone.md           # Independent dashboard usage
-├── docs/integrations.md         # Optional consumer contracts
-├── docs/structured-reviews.md   # Optional reporting and history
-├── docs/validation.md           # Compatibility and validation record
-├── docs/host-permissions.md     # Useful tools, host controls, and permission checks
-├── docs/releasing.md            # Verified installation and maintainer release process
-├── evals/                       # Shared cases, rubric, and recorded native-host results
-├── scripts/
-│   ├── portable.py              # Shared file inventory
-│   ├── install.py               # Personal or project installation
-│   ├── validate.py              # Structural checks
-│   ├── evaluate.py              # Isolated case preparation and explicit result recording
-│   ├── dashboard.py             # Standalone portfolio reporting
-│   ├── dashboard.html           # Offline HTML template
-│   ├── findings.py              # Local JSON, SARIF and regression summaries
-│   ├── compare.py               # Paired evaluation summaries
-│   ├── prepare_release.py       # Release integrity checks
-│   └── package.py               # Distributable package
-├── tests/                       # Repository tooling tests
-├── .github/                     # Issue, pull request, and CI configuration
-├── README.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-└── LICENSE
+Try the fictional example from the source checkout. Choose fresh paths in a private parent directory outside version control.
+
+```sh
+python3 scripts/findings.py examples/review-v2.json --history ../catalog-history --apply
+python3 scripts/dashboard.py --history ../catalog-history --expect example/payments --output ../security.html
 ```
 
-The portable instructions start in `SKILL.md`. Install the entire folder so its relative links resolve. The host supplies the model, tools, repository access, and authorization. The Python scripts support installation, validation, packaging, structured reporting and evaluation records; they are not audit engines.
+Open `security.html` locally. Expect one open finding and one missing review. See [dashboard instructions](docs/standalone.md) and [history format](docs/structured-reviews.md).
+
+## How the repository is organized
+
+| Location | Purpose |
+| --- | --- |
+| [skills/security-audit](skills/security-audit/) | Install this entire directory, including the seven guides. |
+| [scripts](scripts/) and [schemas](schemas/) | Installation, local reporting, validation, packaging and data contracts |
+| [examples](examples/) | Fictional [review packet](examples/review-packet.md), [report](examples/review-report.md) and [v2 record](examples/review-v2.json) |
+| [tests](tests/) and [evals](evals/) | Automated tooling tests and separately graded host evaluations |
 
 ## Compare review quality
 
@@ -279,12 +226,8 @@ For instruction changes, use the [shared native-host evaluation suite](evals/REA
 
 ## Limits and validation
 
-This is an instruction-only skill, not an audit service or a guarantee that vulnerabilities will be found. Results depend on the host model, available tools, supplied context, review scope, and validation performed. Current advisory checks require access to current primary sources; the report must say when they were not performed.
+Review quality depends on the host, supplied evidence and checks performed. Require coverage limits and disclosure of skipped advisory lookups. Obtain authorization before running untrusted code, using credentials, probing services, publishing findings or implementing fixes.
 
-The skill does not authorize running untrusted code, using discovered credentials, probing services, publishing findings, or implementing fixes. Those actions require authorization from the conversation and any governing workflow.
-
-Validation includes structural checks and live native-host evaluations in Claude desktop Code mode and Codex CLI. The [accuracy-fix results matrix](evals/results/2026-11-03-accuracy-fix/README.md) records six primary cases, two fresh repeats, and a separate transfer check passing in each host for the selected development candidate. Both found all seven supported root causes and ran the two authorized local tests successfully. Earlier failures and nonblocking report warnings remain visible, including the [original results](evals/results/2026-11-03/README.md). See [validation and compatibility](docs/validation.md) for the exact scope and limits. These checks are not an effectiveness benchmark and do not establish detection rates, identical behavior across hosts, or flawless factual accuracy.
-
-Release hardening adds an explicit source-commit check, separate build and publication jobs, build provenance, and verification instructions. These controls establish the origin of a release; they do not certify the security of reviewed code. The [release guide](docs/releasing.md) describes the required GitHub controls and recovery procedure.
+The [validation record](docs/validation.md) separates tooling checks from native-host evaluations. The [December review](docs/review-2026-12-16.md) covers known limitations and industry comparisons. No general detection rate has been established.
 
 Created by Scott Zeitner. Released under the [MIT license](LICENSE).

@@ -116,20 +116,21 @@ def validate(repository: Path) -> list[str]:
     if "$security-audit" not in interface["default_prompt"]:
         raise ValidationError("Codex default_prompt must mention $security-audit")
 
-    image = ET.parse(root / "assets/security-audit-workflow.svg").getroot()
-    ns = "{http://www.w3.org/2000/svg}"
-    if image.tag != ns + "svg" or not image.get("viewBox"):
-        raise ValidationError("Infographic must be a scalable SVG")
-    if image.find(ns + "title") is None or image.find(ns + "desc") is None:
-        raise ValidationError("Infographic needs an accessible title and description")
-    if any(element.tag in {ns + "script", ns + "foreignObject"} for element in image.iter()):
-        raise ValidationError("Infographic must be static and self-contained")
-    for element in image.iter():
-        for attribute, value in element.attrib.items():
-            if attribute.lower().startswith("on"):
-                raise ValidationError("Infographic must not contain event handlers")
-            if attribute.rsplit("}", 1)[-1] == "href" and not value.startswith("#"):
-                raise ValidationError("Infographic must not load external resources")
+    for asset in sorted((root / "assets").glob("*.svg")):
+        image = ET.parse(asset).getroot()
+        ns = "{http://www.w3.org/2000/svg}"
+        if image.tag != ns + "svg" or not image.get("viewBox"):
+            raise ValidationError("Infographic must be a scalable SVG")
+        if image.find(ns + "title") is None or image.find(ns + "desc") is None:
+            raise ValidationError("Infographic needs an accessible title and description")
+        if any(element.tag in {ns + "script", ns + "foreignObject"} for element in image.iter()):
+            raise ValidationError("Infographic must be static and self-contained")
+        for element in image.iter():
+            for attribute, value in element.attrib.items():
+                if attribute.lower().startswith("on"):
+                    raise ValidationError("Infographic must not contain event handlers")
+                if attribute.rsplit("}", 1)[-1] == "href" and not value.startswith("#"):
+                    raise ValidationError("Infographic must not load external resources")
 
     docs = [path for path in root.rglob("*.md") if not {".git", "dist"}.intersection(path.relative_to(root).parts)]
     for path in docs:
@@ -147,7 +148,7 @@ def validate(repository: Path) -> list[str]:
     return [
         "Portable skill metadata and license",
         "Codex display metadata",
-        "Static, accessible SVG infographic",
+        "Static SVG diagrams with accessible descriptions",
         f"Local links in {len(docs)} Markdown files",
     ]
 

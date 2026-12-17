@@ -1,6 +1,8 @@
 # Structured reviews and regression history
 
-Security Audit v0.8.0 can produce a redacted [review v2](../schemas/review-v2.schema.json). The optional Python 3.10+ utility lives in the source checkout. It processes a supplied review offline. It does not scan a repository, call a model, install a hook, change permissions or publish a report. The portable skill still works without Python.
+Security Audit v0.8.1 can produce a redacted [review v2](../schemas/review-v2.schema.json). The optional Python 3.10+ utility lives in the source checkout. It processes a supplied review offline. It does not scan a repository, call a model, install a hook, change permissions or publish a report. The portable skill still works without Python.
+
+For a new comparison, start with [Recheck a finding](recheck.md). Use this page to record accepted observations and interpret older archives.
 
 ## First review
 
@@ -43,6 +45,8 @@ Retrieve the most recent verified summary. Keep the repository and scope unchang
 The first observation establishes a baseline and counts every finding as new. Later reviews may cover a new revision or recheck the same revision. For a verified resolution, remove the issue from `findings` and include its ID with the observed check in `resolutions`. An outstanding question belongs in limits. Partial or blocked reviews cannot close issues. A blocked review has no current findings.
 
 ## Continuous checks
+
+Prefer [the pinned comparison](recheck.md) for new jobs. The following command supports existing jobs that compare against the latest record in the supplied history.
 
 Run after each authorized review in a private job with a retained, single-writer history. Supply the new JSON file and history location. Without `--apply`, CI can compare a proposed review without advancing the trusted baseline. Append only after review and preserve the directory between jobs.
 

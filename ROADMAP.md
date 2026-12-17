@@ -1,17 +1,17 @@
 # Security Audit roadmap
 
-Updated December 16, 2026 · [Shipped v0.8.0](https://github.com/zrack/security-audit-skill/releases/tag/v0.8.0) · [Review and industry comparison](docs/review-2026-12-16.md)
+Updated December 16, 2026 · [v0.8.1](docs/recheck.md) · [Review and industry comparison](docs/review-2026-12-16.md)
 
-**Next decision** — Can a maintainer trust the same review evidence across a local check, a pull request and a later recheck? Make that reliable before enabling automated decisions. Keep review quality and reporting reliability separate when measuring progress.
+**Next up** — Run the [quality pilot](#review-quality-pilot) in working, isolated host profiles. Build opt-in change checks for v0.9.0. Keep them advisory until maintainers have evidence that the review improves their decisions.
 
 [AP-001](docs/architecture.md) applies to every milestone. A team can remove all adapters and still review with its own host, retain its own history and report offline. Continuity Ledger remains the first optional consumer. No private service, scheduled job or external upload is required.
 
 | Order | Milestone | What a maintainer gains | Decision to advance |
 | --- | --- | --- | --- |
 | Shipped | v0.8.0 | Standalone dashboard, local history and optional summary handoff | [Validation record](docs/validation.md) |
-| Next | v0.8.1 | Reliable interpretation of incomplete evidence and repeat checks | Every decision in the table below passes with old histories intact |
-| In parallel | Review quality pilot | Evidence of whether the skill changes a review decision | Publish a redacted comparison with missing runs, effort and limitations |
-| Then | v0.9.0 | Opt-in advisory checks on a specific change | Local and CI decisions agree, with no implicit writes or uploads |
+| Implemented | v0.8.1 | Read-only comparisons and approved replacement reports | [Compatibility checks](docs/validation.md#v081) |
+| Started | Review quality pilot | Evidence of whether the skill changes a review decision | Publish a redacted comparison with missing runs, effort and limitations |
+| Next | v0.9.0 | Opt-in advisory checks on a specific change | Local and CI decisions agree, with no implicit writes or uploads |
 | Later | v1.0.0 | Stable installation, upgrade and evidence contracts | Independent installation, migration and recovery rehearsals pass |
 | Conditional | v1.1.0 | Additional consumer integrations | A second adopter demonstrates a need the public files cannot meet alone |
 
@@ -19,7 +19,7 @@ Future versions are proposals. Installing the skill enables none of the proposed
 
 ## v0.8.1 · Protect the comparison and the export
 
-Start with regression tests for the [observed behavior](docs/review-2026-12-16.md#two-reproduction-checks). Add a read-only decision report alongside the existing history format. Identify the accepted review digest, candidate revision, open counts and reasons a handoff is unsafe. Keep recording an observation separate from accepting a baseline. Preserve the documented behavior of existing CLI flags.
+The [recheck command](docs/recheck.md) addresses the [two observed risks](docs/review-2026-12-16.md#two-reproduction-checks) without changing legacy flags. [Regression tests](tests/test_decision.py) cover these decisions.
 
 | Test with fictional records | Required result in the new workflow |
 | --- | --- |
@@ -30,9 +30,11 @@ Start with regression tests for the [observed behavior](docs/review-2026-12-16.m
 | Explicit resolution of the last open ID with verification evidence | A complete review is eligible for an empty replacement report after separate operator approval. |
 | Archived v1 and v2 series | Replay with original bytes. A shareable derivative must stay outside the canonical series. |
 
-Test synthetic sensitive strings in every free-text field. Keep raw evidence private. Use an explicit field allowlist for each destination, preview what would leave the machine and require authorization for any transfer. Leave the existing [summary contract](docs/integrations.md) intact.
+The preview retains source locations and severity. It excludes free-form evidence and raw identifiers. Only an exact digest match permits output of the separate minimized report. The existing [summary contract](docs/integrations.md) remains unchanged.
 
-## Review quality pilot · Start alongside v0.8.1
+## Review quality pilot
+
+[Rehearsal status](docs/validation.md#review-quality-rehearsal) · Four matched workspaces prepared. Zero gradable reports. Repeat the rehearsal before expanding to unseen cases.
 
 1. Freeze one authorized, previously reviewed change, its reference decision, rubric, effort budget and grading rules. Run ordinary review and v0.8.0 in fresh sessions on each of Claude Code and Codex. Two independent graders assess the four anonymized reports before seeing condition or host.
 2. If the rehearsal confirms the grading procedure works, expand to four unseen cases spanning a supported issue, an effective control, incomplete evidence and a remedial change. Use the [three-condition protocol](evals/README.md#compare-three-conditions) with unassisted, v0.7.0 and v0.8.0 runs on both hosts. That is 24 planned observations before repeats. Keep the 36 known cases separate. The v0.7.0 comparison mainly tests reporting changes.
