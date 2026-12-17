@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="408" viewBox="0 0 680 408" role="img" aria-labelledby="title desc">
+  <title id="title">One open finding, three possible rechecks</title>
+  <desc id="desc">With complete scope and no other findings, reporting the same issue leaves one open. Omitting it leaves one unverified and blocks replacement export. A verified resolution leaves zero open and permits a preview.</desc>
+  <style>
+    text {font-family:system-ui,-apple-system,"Segoe UI",sans-serif;fill:#192440}
+    .lead {font-size:31px;font-weight:720;letter-spacing:-.7px;fill:white}
+    .label {font-size:20px;font-weight:600;fill:#bfccfe}
+    .case {font-size:25px;font-weight:690;letter-spacing:-.5px}
+    .action {font-size:22px;fill:#435471}
+    .count {font-size:23px;font-weight:680;text-anchor:middle}
+    .line {fill:none;stroke:#a7b4d5;stroke-width:2.5}
+    .icon {fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <rect x="1" y="1" width="678" height="406" rx="21" fill="#f6f8fd" stroke="#d1d8e9" stroke-width="2"/>
+  <path fill="#192440" d="M0 22Q0 0 22 0H658Q680 0 680 22V98H0Z"/>
+  <text class="label" x="30" y="35">Accepted review  /  1 open finding</text>
+  <text class="lead" x="30" y="76">What did the recheck show?</text>
+  <path class="line" d="M34 98V352Q34 360 42 360H65M34 150H65M34 255H65"/>
+  <path d="M110 202H650M110 307H650" stroke="#d6dded" stroke-width="1.5"/>
+  <g transform="translate(83 150)">
+    <circle r="23" fill="#dde6ff"/>
+    <path class="icon" stroke="#3046a3" d="M-10 -4A11 11 0 1 1 -9 6M-11 -12V-3H-2"/>
+  </g>
+  <text x="127" y="145" class="case">Same issue, same severity</text>
+  <text x="127" y="176" class="action">No new regression</text>
+  <rect x="526" y="126" width="130" height="48" rx="12" fill="#e0e8ff"/>
+  <text x="591" y="158" class="count" style="fill:#28418e">1 open</text>
+  <g transform="translate(83 255)">
+    <circle r="23" fill="#ffead1"/>
+    <path class="icon" stroke="#954a0a" d="M-7 -6C-6 -16 10 -12 7 -3Q6 0 2 2Q0 3 0 6M0 12V12.5"/>
+  </g>
+  <text x="127" y="250" class="case">Issue omitted</text>
+  <text x="127" y="281" class="action">Unverified · export withheld</text>
+  <rect x="526" y="231" width="130" height="48" rx="12" fill="#ffead1"/>
+  <text x="591" y="263" class="count" style="fill:#86441d">1 open</text>
+  <g transform="translate(83 360)">
+    <circle r="23" fill="#d2f1e6"/>
+    <path class="icon" stroke="#127154" d="M-11 0L-3 8L12 -9"/>
+  </g>
+  <text x="127" y="355" class="case">Resolution verified</text>
+  <text x="127" y="386" class="action">Empty report ready to preview</text>
+  <rect x="526" y="336" width="130" height="48" rx="12" fill="#d2f1e6"/>
+  <text x="591" y="368" class="count" style="fill:#10604a">0 open</text>
+</svg>

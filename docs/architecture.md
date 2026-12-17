@@ -13,18 +13,24 @@ Continuity Ledger is the **first integration customer**. It consumes the same do
 | Dashboard | Render one or more verified histories as a self-contained HTML file | Same source files and a local browser |
 | Integration | Map a summary to a consumer's project, access policy and decisions | Optional consumer-owned adapter |
 
+![A scoped request and the installed instructions enter your chosen host. The host provides project access and returns a scoped report.](../assets/security-audit-architecture.svg)
+
 ## Data flow
 
 ```mermaid
 flowchart TD
-    R["User-controlled review"] --> V["Local history verification"]
-    V --> H["Private review history"]
+    R["Accepted review"] --> H["Verified private history"]
     H --> D["Offline dashboard"]
-    H --> E["SARIF for complete reviews"]
+    H --> E["Private historical SARIF"]
+    H --> C["Read-only comparison"]
+    T["Candidate and trusted inputs"] --> C
+    C --> P["Eligible preview and separately approved export"]
     H --> S["Versioned summary"]
     S --> L["Optional Continuity Ledger import"]
     S --> O["Other optional consumers"]
 ```
+
+Use the [recheck guide](recheck.md) before sharing a replacement report. Private historical SARIF remains inside the archive.
 
 ### Rules for changes
 

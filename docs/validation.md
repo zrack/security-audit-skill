@@ -1,5 +1,22 @@
 # Validation and compatibility
 
+## v0.8.1
+
+[Decision tests](../tests/test_decision.py) exercise repeated comparisons, escalation, reopening, omitted findings, explicit resolution, incorrect targets, altered history and exact export approval. Two archived records generated with v0.8.0 supply the reference digests for replay. The ten portable files remain unchanged.
+
+On December 16, 2026 the macOS Python 3.14 run passed 108 of 109 tests. The Linux Chrome check was skipped locally. Four minimized reports (v1 and v2, with one or zero findings) validated against the [SARIF 2.1.0 schema](https://json.schemastore.org/sarif-2.1.0.json). Destination matching and automatic closure remain untested.
+
+### Review quality rehearsal
+
+The [fixture assertion case](../evals/rubric.md#fixture-assertion-blind-grading) was frozen at [v0.8.0](https://github.com/zrack/security-audit-skill/tree/v0.8.0). Each workspace received the same six input files and task. The installed conditions also received the same ten portable files. The operator retained the input manifests, order and grading rules separately. This historical case tests the procedure and cannot serve as an unseen holdout.
+
+| Host | Planned | Observed | Gradable |
+| --- | --- | --- | --- |
+| Codex CLI | Ordinary review and v0.8.0 | Both stopped during local runtime startup. One diagnostic retry per condition also stopped before producing a report. | 0 of 2 |
+| Claude Code CLI | Ordinary review and v0.8.0 | Neither session could start with an authenticated CLI profile. | 0 of 2 |
+
+All six workspace integrity checks passed. No review output or independent grades were available. Leave the four planned slots unscored. Repeat in fresh, authenticated, isolated profiles and verify native invocation before blind grading. The [pilot plan](../ROADMAP.md#review-quality-pilot) describes the expansion criteria.
+
 ## v0.8.0
 
 [Dashboard tests](../tests/test_dashboard.py) isolate public files from installed packages, host integrations and Git metadata. They reject external calls during the fictional reporting exercise, validate field minimization and test historical counts, omitted repositories, malformed histories and output boundaries. The Linux Chrome check exercises filtering, search, reset and expansion. [Consumer acceptance](integrations.md#consumer-acceptance) is separate. These checks measure workflow portability, not security detection accuracy.
