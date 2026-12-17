@@ -41,7 +41,9 @@ python3 scripts/rehearse.py --previous ../previous --archive ../security-audit.z
 
 Look for `"result": "passed"`, both targets, the archive SHA-256 and the fixture digest beginning `042dddf9`. The command compares an independent in-memory rebuild with the downloaded ZIP. It installs and repeats in temporary projects, verifies a mixed history, restores a snapshot, switches both hosts forward and back, and checks all evidence bytes. It never changes your installed skills or executes the previous release's scripts.
 
-**Independent operator check.** Record the exact source commit, receipt, whether you needed help and any unclear step. If you have a compatible host, also record discovery and invocation in a disposable project. Remove identifying details before sharing a receipt. A local pass alone establishes neither independent adoption nor model quality.
+**Independent operator check.** Use the [return form](operator-check.md). Record the exact source commit, receipt, whether you needed help and any unclear step. If you have a compatible host, also record discovery and invocation in a disposable project. Remove identifying details before sharing a receipt. A local pass alone establishes neither independent adoption nor model quality.
+
+For an automated comparison, see the [public download results](validation.md#public-download-check). Maintainers can rerun the [public release rehearsal](../.github/workflows/public-rehearsal.yml) on demand. It also runs on pull requests that change its own definition. A new version needs separately reviewed source and package digests.
 
 ### Reproducible build
 

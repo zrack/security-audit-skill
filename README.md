@@ -11,7 +11,7 @@ Review a change in **Claude Code or Codex**, trace each finding to evidence and 
 ![An upgrade from v0.7.0 to v1.0.0 and back leaves the original, snapshot and restored history at the same independently verified digest.](assets/recovery.svg)
 
 - **Already using v0.8.x or v0.9.0?** Keep the installed instructions. Download the [v1.0.0 source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v1.0.0.zip) for the new tools. No history migration is needed.
-- **Evaluating the release?** [Run the public rehearsal](docs/compatibility.md#public-rehearsal) in temporary projects without connecting your host or sharing evidence.
+- **Evaluating the release?** [Run the public rehearsal](docs/compatibility.md#public-rehearsal) in temporary projects. [Compare the two receipts](docs/validation.md#public-download-check) or [record your first install](docs/operator-check.md).
 - **Recovering a review?** [Verify the accepted digest](docs/compatibility.md#restore-a-history) before selecting a restored copy. No review result blocks a merge by default.
 
 ## Choose a starting point
@@ -218,6 +218,8 @@ Open `security.html` locally. Expect one open finding and one missing review. Se
 | [tests](tests/) and [evals](evals/) | Automated tooling tests and separately graded host evaluations |
 
 ## Compare review quality
+
+[The latest local pilot](docs/validation.md#matched-local-pilot) produced two matched pairs. All four reports missed the known test defect on operator inspection. Independent grades are pending. Keep review decisions advisory.
 
 Start with the [four-session pilot](evals/pilot.md). See the [validation record](docs/validation.md) for the actual host, model and evidence limits.
 

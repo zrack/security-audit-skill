@@ -1,0 +1,64 @@
+name: Public release rehearsal
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/public-rehearsal.yml
+
+permissions: {}
+
+jobs:
+  rehearse:
+    name: Public v1.0.0 downloads on a fresh runner
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Fetch public inputs without repository credentials
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+          GIT_CONFIG_NOSYSTEM: "1"
+          GIT_CONFIG_GLOBAL: /dev/null
+        run: |
+          set -euo pipefail
+          url=https://github.com/zrack/security-audit-skill
+          git clone --quiet --branch v1.0.0 --depth 1 "$url.git" current
+          git clone --quiet --branch v0.7.0 --depth 1 "$url.git" previous
+          test "$(git -C current rev-parse HEAD)" = 13cb5762b18ee40a90a40addb5421cfde04eb5b0
+          test "$(git -C previous rev-parse HEAD)" = 448a489d5cce985461a67adb7775a9c9f30e739a
+          curl -q --proto '=https' --fail --silent --show-error --location --retry 2 \
+            "$url/releases/download/v1.0.0/security-audit.zip" -o security-audit.zip
+          echo '1cb2fef9af0d4e5fdb0cbdc547a2cad7efe923d3c45bfc5de6cfe137481ae0ca  security-audit.zip' | sha256sum --check
+      - name: Run only the released tools with a disposable home
+        run: |
+          set -euo pipefail
+          mkdir profile
+          cd current
+          env -i HOME="$PWD/../profile" PATH=/usr/bin:/bin python3 -B scripts/rehearse.py \
+            --previous ../previous --archive ../security-audit.zip | tee ../receipt.json
+          cd ..
+          python3 -I - <<'PY'
+          import json
+          from pathlib import Path
+          receipt = json.loads(Path('receipt.json').read_text())
+          expected = {
+              'result': 'passed',
+              'previous': 'v0.7.0',
+              'targets': ['claude', 'codex'],
+              'archiveSha256': '1cb2fef9af0d4e5fdb0cbdc547a2cad7efe923d3c45bfc5de6cfe137481ae0ca',
+              'fixtureReviewHash': '042dddf99da25d1b84a895d8c2bdbd37ebac3ead04266376b9e60ad8d08d9108',
+              'checks': ['rebuild', 'install', 'repeat', 'upgrade', 'restore', 'rollback', 'replay'],
+          }
+          for key, value in expected.items():
+              if receipt.get(key) != value:
+                  raise SystemExit(f'Unexpected receipt field {key}')
+          if any(Path('profile').iterdir()):
+              raise SystemExit('The drill wrote to the operator profile')
+          PY
+          {
+            echo '### Automated v1.0.0 check'
+            echo 'This receipt covers file operations only. Human setup and host discovery require separate evidence.'
+            echo '```json'
+            cat receipt.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"

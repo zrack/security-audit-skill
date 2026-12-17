@@ -13,6 +13,8 @@ flowchart TD
     B --> D["Show paired scores and disagreements"]
 ```
 
+The [latest local run](../docs/validation.md#matched-local-pilot) produced four complete reports. Keep operator observations away from graders until both submissions are locked.
+
 ## 1. Prepare
 
 Use an approved, local source snapshot. For the original plan use v0.8.0. Its task, rubric and installed skill files must match the expected digests. Keep all run directories private, outside Git and away from existing personal or project skill installations.
@@ -52,7 +54,7 @@ python3 scripts/pilot.py status ../trial
 | `unverified-or-invalid` | Resolve missing invocation evidence or invalid fixtures before comparing. |
 | `ready` | Check the report for identifying content before sharing with graders. |
 
-A healthy preflight includes a representative long request and a verified skill load. A short response can succeed while a longer packet times out. If the budget or input delivery changes, repeat both conditions as a new cohort.
+A healthy preflight includes a representative long request and a verified skill load. [Compare a control with a native invocation](../docs/validation.md#native-discovery-check). A command visible in the user text can remain unexpanded. Check for delivery of the actual instruction body. A short response can succeed while a longer packet times out. If the budget or input delivery changes, repeat both conditions as a new cohort.
 
 ## 4. Blind and score
 
@@ -61,6 +63,8 @@ python3 scripts/pilot.py blind ../trial
 ```
 
 Only verified, intact reports enter `blind/`. Review each report for names, model self-identification and sensitive material **before** distributing it. The tool randomizes filenames and omits metadata. It cannot anonymize the prose. If a report identifies its condition, exclude it from blind comparison and preserve the original privately. Never share `private-key.json`, the workspace root or raw traces with graders.
+
+Build the handoff from an allowlist. Include the ordinary task without a host command, all six public files with the license, the relevant rubric section, the anonymized reports and a blank grade sheet. Exclude names, condition labels, file timestamps that reveal run order, the mapping, raw logs and operator observations. Verify report hashes after packaging. Ask graders to flag possible identification by tone or format.
 
 Give each independent grader the same common task, source packet, [rubric](rubric.md#fixture-assertion-blind-grading) and a separate copy of `blind/`. Have each fill in `grades.json` under a distinct grader ID. Use integers 0–2 for provenance, mapping, test defect and repair. Flag consequential unsupported claims and cite evidence in the notes. Lock both sheets before revealing the conditions.
 
