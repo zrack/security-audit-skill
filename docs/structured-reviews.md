@@ -1,8 +1,8 @@
 # Structured reviews and regression history
 
-Security Audit v0.8.1 can produce a redacted [review v2](../schemas/review-v2.schema.json). The optional Python 3.10+ utility lives in the source checkout. It processes a supplied review offline. It does not scan a repository, call a model, install a hook, change permissions or publish a report. The portable skill still works without Python.
+Security Audit v0.9.0 can produce a redacted [review v2](../schemas/review-v2.schema.json). The optional Python 3.10+ utility lives in the source checkout. It processes a supplied review offline. It does not scan a repository, call a model, install a hook, change permissions or publish a report. The portable skill still works without Python.
 
-For a new comparison, start with [Recheck a finding](recheck.md). Use this page to record accepted observations and interpret older archives.
+Use [advisory change review](change-review.md) to distinguish introduced issues from older ones. Use [rechecks](recheck.md) for pinned regression and export decisions. Use this page to record accepted observations and interpret older archives.
 
 ## First review
 

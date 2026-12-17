@@ -1,6 +1,6 @@
 # Standalone dashboard
 
-Use this workflow with your own projects, including repositories without a remote. You need the public [source archive](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.8.1.zip) or checkout, Python 3.10+ and a browser. The ten-file skill ZIP contains the review instructions. The full source includes the reporting tools. Once downloaded, these commands work offline without an AI account, Git, package installation or a server.
+Use this workflow with your own projects, including repositories without a remote. You need the public [source archive](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.9.0.zip) or checkout, Python 3.10+ and a browser. The ten-file skill ZIP contains the review instructions. The full source includes the reporting tools. Once downloaded, these commands work offline without an AI account, Git, package installation or a server.
 
 ## Try a fictional review
 

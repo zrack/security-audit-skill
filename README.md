@@ -2,21 +2,26 @@
 
 Review a change in **Claude Code or Codex**, trace each finding to evidence and verify whether a later change fixed it. You choose the host and keep the review history under your control.
 
-[Install](#install) · [First review](#use) · [Recheck a finding](docs/recheck.md) · [Offline dashboard](docs/standalone.md) · [Roadmap](ROADMAP.md)
+[Install](#install) · [First review](#use) · [Change review](docs/change-review.md) · [Offline dashboard](docs/standalone.md) · [Roadmap](ROADMAP.md)
 
-## What's new in v0.8.1
+## What's new in v0.9.0
 
-A passing regression check can still leave an issue open. The new [read-only comparison](docs/recheck.md) shows both outcomes. It checks the expected revision and accepted history before it offers a SARIF preview.
+**A finding can be new to you and older than the pull request.** [Advisory change review](docs/change-review.md) compares the proposed change with the accepted history and keeps those two facts separate.
 
-![Rechecking one open finding under complete coverage. An unchanged finding stays open. An omitted finding stays open and blocks export. A verified fix permits an empty preview.](assets/recheck.svg)
+![An archive is renamed. Both versions keep data for 90 days against a 30-day limit. The one newly observed issue was already present.](assets/change-review.svg)
 
-**Already on v0.8.0?** Get the [v0.8.1 source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.8.1.zip) for the new command. The ten installed instruction files are unchanged. Existing histories replay without migration.
+- **Plan the review.** Compare two local commits and check suggested callers and tests. Use a supplied file inventory when Git is unavailable.
+- **Read the result.** See introduced and pre-existing issues, missing evidence, skipped work and time spent. Every review outcome is advisory.
+- **Measure review quality.** Prepare matched control and skill sessions, mask eligible reports and compare two graders’ decisions in the [evaluation pilot](evals/pilot.md).
+
+The [full source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.9.0.zip) includes the new tools. Existing v0.8.x instructions and histories need no reinstall or migration. No hosted service, scheduled job or merge gate is enabled.
 
 ## Choose a starting point
 
 | Goal | What you need |
 | --- | --- |
 | [Review a change](#review-your-own-project) | A compatible host and the [portable instructions](docs/releasing.md#verify-and-install-a-release) |
+| [Try the change example](docs/change-review.md#try-the-example) | Python 3.10+ and the source checkout. No model or Git remote required. |
 | [Compare a recheck](docs/recheck.md) | The source tools, Python 3.10+ and an independently accepted baseline |
 | [Track multiple projects](docs/standalone.md) | Verified local histories and a browser. Reporting works offline. |
 | [Connect another system](docs/integrations.md) | An authorized handoff of a versioned summary |
@@ -36,7 +41,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode. 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows.
 
 ```sh
-git clone --branch v0.8.1 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v0.9.0 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -175,6 +180,12 @@ When the evidence does not support a finding, the result is **No substantiated s
 
 See the [synthetic example report](examples/review-report.md) for the expected format. A user-requested report format or governing workflow takes precedence over that example.
 
+### Recheck an open finding
+
+![A persistent issue remains open. An omitted finding withholds export. A verified fix permits an empty preview.](assets/recheck.svg)
+
+[How to recheck a finding](docs/recheck.md) · [How to verify a change](docs/change-review.md)
+
 ### Example of evidence repair
 
 A saved decision can cause a review inbox to discard a verified follow-up during import. The workflow pin identifies the baseline used for comparison. After recovery, that pin affects whether the reviewer can close the case.
@@ -202,6 +213,8 @@ Open `security.html` locally. Expect one open finding and one missing review. Se
 | [tests](tests/) and [evals](evals/) | Automated tooling tests and separately graded host evaluations |
 
 ## Compare review quality
+
+Start with the [four-session pilot](evals/pilot.md). See the [validation record](docs/validation.md) for the actual host, model and evidence limits.
 
 The [36-case suite](evals/README.md#compare-three-conditions) lets an operator compare a control, a previous release and a candidate on matched tasks. The comparison keeps missing observations, invalid fixtures and regressions visible. CI checks preparation and grading logic. Live host results require separate sessions.
 

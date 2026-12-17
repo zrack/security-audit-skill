@@ -2,6 +2,8 @@
 
 [Portability](architecture.md) puts the integration boundary at a versioned local file. The [standalone workflow](standalone.md) is complete without a consumer. Integrations may add project matching, private storage, approvals and views of their own.
 
+The [advisory report](change-review.md) is private working material. Do not import it as an accepted summary or use its process status to change a decision gate.
+
 ## Public contract
 
 Read only the numbered review's `summary.json` after the operator reviews and authorizes the handoff. Validate the exact [v1](../schemas/summary-v1.schema.json) or [v2](../schemas/summary-v2.schema.json) schema. Reject unknown versions and additional fields. The summary carries repository and revision identifiers, a scope digest, sequence, review digests, coverage and transition counts. Version 2 adds a review date, severity and age buckets. Even these aggregates may be sensitive.

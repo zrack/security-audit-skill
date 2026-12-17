@@ -1,5 +1,33 @@
 # Validation and compatibility
 
+## v0.9.0
+
+| Evidence | What it establishes |
+| --- | --- |
+| [Change review tests](../tests/test_advisory.py) | Supplied and Git comparisons, rename and line movement, stale targets, missing base, cancellation, unavailable host, budget and private output |
+| [CI example](../examples/advisory-ci.yml) | The fictional comparison matches local summary output. Newly observed issues can predate the change. |
+| [Pilot tests](../tests/test_pilot.py) | Synthetic operator records exercise masking, two distinct grader submissions, disagreement, missing slots and rejected changes. |
+| [Compatibility](recheck.md) | Portable instructions, legacy flags, v1/v2 replay and optional summary handoff remain unchanged. |
+
+The macOS Python 3.14 run passed 125 of 126 tests. The Linux-only Chrome test was skipped locally. An isolated source copy ran the file-only example with subprocess and network access blocked, without creating history or changing input files. The portable ZIP matched v0.8.1 byte for byte.
+
+On December 16, 2026 the planner compared the two published Git trees for v0.8.0 and v0.8.1. It returned 13 changed entries and five candidate test paths. The resulting draft and the published example both passed the change-v1 schema. This checks planning mechanics. A reviewer still has to verify the candidates.
+
+### Local pilot
+
+**No paired effectiveness score.** The [rehearsal](../evals/pilot.md) reached both native CLI runtimes using local inference. It did not establish a quality improvement. Earlier [startup attempts](#review-quality-rehearsal) remain separate.
+
+The operator used the v0.8.0 historical fixture, isolated profiles, six inline source files, a 420-second per-session budget and a 660-token generation cap. The four delivered requests matched the new helper's `--inline` output byte for byte. The local backend was Qwen2.5-Coder-0.5B-Instruct Q4_K_M on llama.cpp build 11669 with a 32,768-token context. The installed host names identify the clients only. No hosted Claude or OpenAI model was evaluated.
+
+| Client | Control | Skill condition |
+| --- | --- | --- |
+| Claude Code CLI 2.1.345 | Returned an unrelated template. No usable review. | Skill available. Timed out at 420 seconds while processing input. |
+| Codex CLI 0.178.0-alpha.5 | Output limit reached mid-response. | Output limit reached during repetition. |
+
+All four workspaces passed post-run integrity checks. The operator retained one negative control for inspection and excluded three incomplete outputs. A preliminary 7B local startup exercise was canceled before a comparison. The Codex trace reported fallback model metadata. Skill presence and a response do not establish correct invocation. Neither client produced a usable control for paired scoring. No independent human grades were submitted. The two-grader tests use synthetic receipts only.
+
+**Next run** — Preflight a full-length packet with a model capable of completing it. Capture native invocation and completion evidence, then repeat both conditions under one fixed configuration per host. Preserve the unsuccessful attempts and keep human grading separate from CI.
+
 ## v0.8.1
 
 [Decision tests](../tests/test_decision.py) exercise repeated comparisons, escalation, reopening, omitted findings, explicit resolution, incorrect targets, altered history and exact export approval. Two archived records generated with v0.8.0 supply the reference digests for replay. The ten portable files remain unchanged.

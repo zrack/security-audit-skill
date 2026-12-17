@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "repository": "example/synthetic-catalog",
+  "scope": "receipt-retention",
+  "base": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "head": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "reviewHash": "997e74c246cc4de8b2ee2a8e0932630f9564b403740d125c744f714bddbd4b55",
+  "status": "completed",
+  "durationSeconds": 42,
+  "budgetSeconds": 120,
+  "changes": [
+    {
+      "path": "src/retention.py",
+      "previousPath": "src/archive.py"
+    }
+  ],
+  "callers": [
+    "src/receipts.py calls the renamed archive function."
+  ],
+  "tests": [
+    "tests/test_retention.py covers expiry at day 30."
+  ],
+  "omitted": [],
+  "expand": [],
+  "skipped": [],
+  "origins": [
+    {
+      "id": "archive-expiry",
+      "origin": "pre-existing",
+      "evidence": "Both snapshots retain receipts for 90 days. The change only renames the file."
+    }
+  ]
+}

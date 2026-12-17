@@ -4,7 +4,7 @@ The portable skill contains ten files, including seven topic references. Release
 
 ## Distribution boundary
 
-The portable ZIP installs instructions only. v0.8.1 adds [read-only rechecks](recheck.md) to the source tools. Its portable files are unchanged from v0.8.0. For the [standalone dashboard](standalone.md), use the full source at the reviewed tag. Run the [portability checks](architecture.md#release-checks) before publishing. Optional consumer tests stay separate from public release jobs.
+The portable ZIP contains the same ten instruction files as v0.8.1. Use the source at the release tag for [change review](change-review.md), [rechecks](recheck.md), the [pilot](../evals/pilot.md) and [dashboard](standalone.md). Run the [portability checks](architecture.md#release-checks) before publishing. Private consumers and live models remain outside public release jobs.
 
 ## Verify and install a release
 
@@ -14,18 +14,18 @@ Install under the same account and environment that runs the host. If you use WS
 
 Check GitHub CLI sign-in with `gh auth status`. If needed, complete `gh auth login` using your own GitHub account. You do not need write or administrator access to this public repository to verify a release.
 
-For **v0.8.1**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.8.1) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.8.1.
+For **v0.9.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.9.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.9.0.
 
 ### 1. Download and verify
 
 Run in your terminal. Create a new, empty directory first; choose another directory name if it already exists. These commands work in macOS/Linux shells and Windows PowerShell:
 
 ```sh
-mkdir security-audit-v0.8.1
-cd security-audit-v0.8.1
-gh release verify v0.8.1 --repo zrack/security-audit-skill
-gh release download v0.8.1 --repo zrack/security-audit-skill --pattern security-audit.zip
-gh release verify-asset v0.8.1 security-audit.zip --repo zrack/security-audit-skill
+mkdir security-audit-v0.9.0
+cd security-audit-v0.9.0
+gh release verify v0.9.0 --repo zrack/security-audit-skill
+gh release download v0.9.0 --repo zrack/security-audit-skill --pattern security-audit.zip
+gh release verify-asset v0.9.0 security-audit.zip --repo zrack/security-audit-skill
 ```
 
 Verify the ZIP's build identity against the reviewed source and workflow commit. Replace both occurrences of REVIEWED_COMMIT with the same lowercase 40-character commit from the reviewed release. Never trust a commit supplied only by the downloaded metadata.
@@ -123,12 +123,12 @@ The owner can inspect release immutability with `gh api repos/zrack/security-aud
 5. Publication creates or verifies the version tag at the expected commit, produces build provenance, prepares a draft with its assets, checks the asset inventory/digests, and publishes. It never force-moves tags or replaces uploaded assets.
 6. Confirm the published release is immutable, then run the consumer verification commands against the downloaded ZIP and expected commit.
 
-After reviewing the current remote `main` revision, choose a new, unused stable version. This **Bash** example uses v0.6.1:
+Confirm the exact remote `main` commit and select a new, unused stable version before dispatch. The Bash example requires an explicit version.
 
 ```sh
 git fetch origin main
 release_commit=$(git rev-parse origin/main)
-release_version=v0.6.1
+release_version="${RELEASE_VERSION:?Set an unused version such as v1.2.3}"
 gh workflow run release.yml --repo zrack/security-audit-skill --ref main \
   -f version="$release_version" -f expected_sha="$release_commit"
 ```

@@ -1,0 +1,31 @@
+# Optional manual demonstration. Run only on a reviewed default branch.
+name: Advisory example
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  example:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.14'
+      - name: Compare fictional evidence without a model or upload
+        run: >
+          python scripts/advisory.py examples/change-v1.json
+          --review examples/review-v2.json
+          --history "$RUNNER_TEMP/unused-example-history"
+          --accepted empty --repository example/synthetic-catalog
+          --scope receipt-retention
+          --base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
+          --head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+          --summary-only

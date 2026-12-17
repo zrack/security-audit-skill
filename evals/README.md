@@ -6,6 +6,10 @@ The [accuracy-fix follow-up](results/2026-11-03-accuracy-fix/README.md) includes
 
 The optional evaluation helper needs Python 3.10 or newer and the standard library. It prepares inputs and records operator-supplied grades; it does **not** launch a host, call a provider API, grade accuracy, or change permissions. Use an already available, signed-in host. No provider API credential or additional package is needed. The portable skill works independently of this suite; see the [installation instructions](../README.md#install).
 
+## Start with a matched pair
+
+Use the [four-session pilot](pilot.md) to run the fixture case with and without the skill on each host. It keeps missing observations visible and produces masked grading packets. Use the full three-condition comparison below for broader work.
+
 ## 36 shared cases
 
 Eight detailed cases appear below. The [28 additional decision records](cases/decisions) cover authorization, privacy, supply chains, cloud configuration, delegated authority, evidence and application controls. The [grading key](decisions.md) stays with the operator.
