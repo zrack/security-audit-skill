@@ -26,6 +26,8 @@ A suspicious pattern starts an investigation. It does not automatically become a
 
 **[Portability is an architecture principle](docs/architecture.md).** Use your own compatible host, credentials and storage. The review method, history, SARIF exports and dashboard work independently of the maintainer's infrastructure. Continuity Ledger is the [first optional integration customer](docs/integrations.md). Every consumer uses the same public summary contracts.
 
+See the [roadmap](ROADMAP.md) for planned releases and the [December 2026 review](docs/review-2026-12-16.md) for current limits, test evidence and industry comparisons.
+
 ### Run the standalone dashboard
 
 Use the [full public source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.8.0.zip) with Python 3.10+ and a private, writable parent directory. Try a fictional example with fresh paths. The portable skill ZIP contains the instructions only.

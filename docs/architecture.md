@@ -42,11 +42,4 @@ flowchart TD
 
 ## Roadmap
 
-| Milestone | Acceptance target |
-| --- | --- |
-| v0.8.0 | Public standalone reporting and an optional summary handoff |
-| v0.9.0 | Opt-in incremental checks with provider-neutral commands and a local fallback |
-| v1.0.0 | Reproducible distribution and documented compatibility and upgrade guarantees |
-| v1.1.0 | Additional adapters tested independently against the public contract |
-
-Later milestones are proposals. No scheduled jobs, external services or new integrations are enabled by installing the skill.
+See the [release roadmap](../ROADMAP.md) for milestones and decision criteria. The [December 2026 review](review-2026-12-16.md) covers the supporting evidence. Installing the skill enables no scheduled jobs, external services or integrations.
