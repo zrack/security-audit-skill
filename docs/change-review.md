@@ -4,7 +4,7 @@ Use this workflow to answer **what changed, which callers and tests need attenti
 
 ## Try the example
 
-From the [v0.9.0 source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.9.0.zip), use Python 3.10+ and an unused history path. On Windows replace `python3` with `py -3`.
+From the [v1.0.0 source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v1.0.0.zip), use Python 3.10+ and an unused history path. On Windows replace `python3` with `py -3`.
 
 ```sh
 python3 scripts/advisory.py examples/change-v1.json --review examples/review-v2.json --history ../unused-example-history --accepted empty --repository example/synthetic-catalog --scope receipt-retention --base bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb --head aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa

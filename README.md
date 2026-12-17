@@ -2,19 +2,17 @@
 
 Review a change in **Claude Code or Codex**, trace each finding to evidence and verify whether a later change fixed it. You choose the host and keep the review history under your control.
 
-[Install](#install) · [First review](#use) · [Change review](docs/change-review.md) · [Offline dashboard](docs/standalone.md) · [Roadmap](ROADMAP.md)
+[Install](#install) · [First review](#use) · [Change review](docs/change-review.md) · [Recovery](docs/compatibility.md) · [Roadmap](ROADMAP.md)
 
-## What's new in v0.9.0
+## What's new in v1.0.0
 
-**A finding can be new to you and older than the pull request.** [Advisory change review](docs/change-review.md) compares the proposed change with the accepted history and keeps those two facts separate.
+**You can change versions without losing your review history.** Preview a switch, keep the previous installation and restore a verified snapshot into a fresh directory. Your accepted evidence stays in place.
 
-![An archive is renamed. Both versions keep data for 90 days against a 30-day limit. The one newly observed issue was already present.](assets/change-review.svg)
+![An upgrade from v0.7.0 to v1.0.0 and back leaves the original, snapshot and restored history at the same independently verified digest.](assets/recovery.svg)
 
-- **Plan the review.** Compare two local commits and check suggested callers and tests. Use a supplied file inventory when Git is unavailable.
-- **Read the result.** See introduced and pre-existing issues, missing evidence, skipped work and time spent. Every review outcome is advisory.
-- **Measure review quality.** Prepare matched control and skill sessions, mask eligible reports and compare two graders’ decisions in the [evaluation pilot](evals/pilot.md).
-
-The [full source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v0.9.0.zip) includes the new tools. Existing v0.8.x instructions and histories need no reinstall or migration. No hosted service, scheduled job or merge gate is enabled.
+- **Already using v0.8.x or v0.9.0?** Keep the installed instructions. Download the [v1.0.0 source](https://github.com/zrack/security-audit-skill/archive/refs/tags/v1.0.0.zip) for the new tools. No history migration is needed.
+- **Evaluating the release?** [Run the public rehearsal](docs/compatibility.md#public-rehearsal) in temporary projects without connecting your host or sharing evidence.
+- **Recovering a review?** [Verify the accepted digest](docs/compatibility.md#restore-a-history) before selecting a restored copy. No review result blocks a merge by default.
 
 ## Choose a starting point
 
@@ -23,6 +21,7 @@ The [full source](https://github.com/zrack/security-audit-skill/archive/refs/tag
 | [Review a change](#review-your-own-project) | A compatible host and the [portable instructions](docs/releasing.md#verify-and-install-a-release) |
 | [Try the change example](docs/change-review.md#try-the-example) | Python 3.10+ and the source checkout. No model or Git remote required. |
 | [Compare a recheck](docs/recheck.md) | The source tools, Python 3.10+ and an independently accepted baseline |
+| [Switch versions](docs/compatibility.md#switch-an-installed-copy) | Verified source directories and a fresh backup location |
 | [Track multiple projects](docs/standalone.md) | Verified local histories and a browser. Reporting works offline. |
 | [Connect another system](docs/integrations.md) | An authorized handoff of a versioned summary |
 
@@ -41,7 +40,7 @@ These are local installations. For Claude Desktop, use its local **Code** mode. 
 Run these commands in your **terminal**, such as Terminal on macOS/Linux or PowerShell on Windows.
 
 ```sh
-git clone --branch v0.9.0 --depth 1 https://github.com/zrack/security-audit-skill.git
+git clone --branch v1.0.0 --depth 1 https://github.com/zrack/security-audit-skill.git
 cd security-audit-skill
 ```
 
@@ -92,7 +91,7 @@ For a manual source-checkout installation, copy the entire `skills/security-audi
 
 ### Updating an installed copy
 
-Choose the next version, verify it, compare any local customizations, and back up the installed folder before replacing it. Use a fresh versioned checkout for the installer above. Rename or remove the old skill folder yourself, then rerun the installer. The installer leaves a different existing version untouched. A deliberate symlink installation follows checkout edits and updates immediately; use it when you want that development workflow. See [compatibility notes](docs/validation.md) and the [release guide](docs/releasing.md).
+For a copied installation, [preview an upgrade or rollback](docs/compatibility.md#switch-an-installed-copy) against the exact source you installed. The switcher preserves the previous folder and refuses local modifications. If you deliberately linked a checkout, manage that link separately. See [release verification](docs/releasing.md).
 
 ## Use
 
@@ -163,7 +162,7 @@ Choose a file, working tree, commit range, pull request, dependency change or re
 | `git` or Python command is not found | Install the prerequisite for the source route, or use the verified ZIP route. On Windows, try the installed `py -3` or `python` launcher; check for Python 3.10+. |
 | Git says the checkout directory already exists | Clone into a fresh folder; do not mix a new checkout into an existing directory. |
 | `scripts/install.py` cannot be found | Run the installer from the cloned `security-audit-skill` directory. The portable ZIP intentionally contains no installer. |
-| `Refusing to overwrite existing destination` | Compare and back up the printed destination, then rename or remove that old installation before reinstalling. With `both`, a conflict in either host prevents both installs; choose just your host when appropriate. |
+| `Refusing to overwrite existing destination` | Inspect the existing files and [preview a version switch](docs/compatibility.md#switch-an-installed-copy). A conflict in either host prevents installation with `both`. |
 | Installed, but the skill is missing | Check the exact `SKILL.md` path above, restart the session/app, and verify you installed for the same OS account and environment the host uses. Check any managed skill restrictions. |
 | Skill folder contains another `security-audit` folder | Place the directory containing `SKILL.md` directly under `skills`, so the path ends in `skills/security-audit/SKILL.md`. Compare existing contents before moving files. |
 | Review reports no changed files | A clean working tree has no uncommitted diff. Give an existing file or an explicit commit range. |
@@ -174,11 +173,17 @@ Host discovery details: [Claude Code skills](https://code.claude.com/docs/en/ski
 
 A report records the reviewed target and revision, the evidence actually examined, and the limits of the review. Findings include severity, confidence, location, impact, relevant prerequisites, a concrete fix, and a verification step. Severity reflects the supported impact and its prerequisites. Confidence reflects the strength of the evidence and any material assumptions. Unresolved candidates explain the missing evidence and a bounded next check.
 
-When reviewing interrupted tests, the report distinguishes checks that completed, checks that started and were cancelled, and checks that never started. If a log ends at a case-level cancellation, the last step and individual assertion outcomes remain unknown. For a timeout repair, the report can recommend separate limits for setup, each check, and teardown, followed by both a normal run and a run under the condition that exposed the problem.
+When reviewing interrupted tests, the report distinguishes checks that completed, checks that started and were canceled, and checks that never started. If a log ends at a case-level cancellation, the last step and individual assertion outcomes remain unknown. For a timeout repair, the report can recommend separate limits for setup, each check, and teardown, followed by both a normal run and a run under the condition that exposed the problem.
 
 When the evidence does not support a finding, the result is **No substantiated security findings in the reviewed scope**, followed by coverage and limits. A narrow review does not justify rating the security of the whole application.
 
 See the [synthetic example report](examples/review-report.md) for the expected format. A user-requested report format or governing workflow takes precedence over that example.
+
+### Did this change introduce the issue?
+
+[Advisory change review](docs/change-review.md) separates first observations from issues introduced by a change. Review skipped work, missing evidence and elapsed time before deciding what to do next.
+
+![The renamed archive already exceeded the retention limit. One first observation, zero introduced issues.](assets/change-review.svg)
 
 ### Recheck an open finding
 
@@ -208,7 +213,7 @@ Open `security.html` locally. Expect one open finding and one missing review. Se
 | Location | Purpose |
 | --- | --- |
 | [skills/security-audit](skills/security-audit/) | Install this entire directory, including the seven guides. |
-| [scripts](scripts/) and [schemas](schemas/) | Installation, local reporting, validation, packaging and data contracts |
+| [scripts](scripts/) and [schemas](schemas/) | Installation, upgrades, recovery, reporting, validation, packaging and data contracts |
 | [examples](examples/) | Fictional [review packet](examples/review-packet.md), [report](examples/review-report.md) and [v2 record](examples/review-v2.json) |
 | [tests](tests/) and [evals](evals/) | Automated tooling tests and separately graded host evaluations |
 

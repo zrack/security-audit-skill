@@ -2,6 +2,8 @@
 
 Security Audit supplies review instructions. Claude Code or Codex supplies the tools, filesystem access, network access, approval controls, and connected services. Installing or invoking the skill does not grant authorization to execute project code, change files, or publish findings.
 
+The [version switcher](compatibility.md#switch-an-installed-copy) changes a single local copy only with `--apply`. The public drill uses temporary projects. Neither operation authorizes host invocation, credential access or publication.
+
 Keep the capabilities needed for a useful review available. Apply the host's controls to the requested action and scope; the skill does not require a global tool ban or a read-only host mode.
 
 ## Capabilities by task

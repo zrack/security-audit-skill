@@ -68,6 +68,9 @@ def validate(repository: Path) -> list[str]:
         "scripts/portable.py", "scripts/compare.py", "scripts/evaluate.py", "evals/decisions.md", "evals/suite.json",
         "scripts/install.py", "scripts/package.py", "scripts/prepare_release.py",
         ".github/workflows/validate.yml", ".github/workflows/release.yml",
+        "scripts/recover.py", "scripts/upgrade.py", "scripts/rehearse.py", "docs/compatibility.md",
+        "assets/recovery.svg", "tests/test_compatibility.py", "scripts/advisory.py",
+        "scripts/change_plan.py", "scripts/pilot.py", "docs/change-review.md", "evals/pilot.md",
         "docs/host-permissions.md", "docs/releasing.md",
     ]
     for relative in required:

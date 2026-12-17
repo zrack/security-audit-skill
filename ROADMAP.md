@@ -1,16 +1,17 @@
 # Security Audit roadmap
 
-Updated December 16, 2026 · [v0.9.0 change review](docs/change-review.md) · [Validation](docs/validation.md) · [Industry comparison](docs/review-2026-12-16.md)
+Updated December 16, 2026 · [v1.0.0 compatibility](docs/compatibility.md) · [Validation](docs/validation.md) · [Industry comparison](docs/review-2026-12-16.md)
 
-**Keep checks advisory.** The next release should make installation, upgrades and recovery predictable for a team using only public materials. Continue measuring review quality separately.
+**Keep checks advisory.** Collect a second operator’s [rehearsal receipt](docs/compatibility.md#public-rehearsal) and resolve any setup friction. Measure review quality separately.
 
 | Milestone | Status | Evidence or decision |
 | --- | --- | --- |
 | v0.8.0 | Shipped | [Offline reporting and the first optional integration](docs/standalone.md) |
 | v0.8.1 | Shipped | [Pinned rechecks and approved SARIF](docs/recheck.md) |
-| v0.9.0 | Implemented | [Local change planning, optional CI and incomplete-review handling](docs/change-review.md) |
+| v0.9.0 | Shipped | [Local change planning, optional CI and incomplete-review handling](docs/change-review.md) |
 | Quality pilot | In progress | [Matched host sessions and independent grading](evals/pilot.md) |
-| v1.0.0 | Next | A second operator can install, upgrade, restore and roll back independently |
+| v1.0.0 | Implemented | [Rebuild, upgrade, verified restore and rollback](docs/compatibility.md) |
+| Independent adoption | Open | Confirm the public procedure works for a second operator without help |
 | v1.1.0 | Conditional | A second consumer demonstrates an unmet integration need |
 
 [AP-001](docs/architecture.md) applies throughout. Remove every integration and the operator can still review in a compatible host, retain evidence and report offline. Continuity Ledger remains the first optional consumer.
@@ -41,7 +42,9 @@ Any future blocking policy requires an explicit maintainer decision, a named own
 
 ## v1.0.0 · Compatibility and recovery
 
-Rebuild the published ZIP independently, verify provenance and document the supported build environment. Test fresh installs and upgrades on the supported OS matrix. Exercise old and new histories, restore from a known digest and demonstrate rollback without rewriting evidence. Publish a compatibility table covering the instruction ZIP, optional source tools, Python versions, schemas and retention expectations. Have an independent adopter complete the workflow using only public materials.
+[The public drill](docs/compatibility.md#public-rehearsal) checks both host layouts, the portable ZIP, installation, a real version change, mixed histories, restoration and rollback. The [compatibility table](docs/compatibility.md#supported-combinations) covers runtimes, formats and retention. [Validation](docs/validation.md) separates automation from adoption.
+
+**Next evidence** — Ask a second operator to start with the public release on a clean machine. Record setup friction, receipt and host discovery separately. If recovery fails or instructions are unclear, prioritize a corrective patch before adding adapters.
 
 ## v1.1.0 · Consumer demand
 

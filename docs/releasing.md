@@ -4,7 +4,7 @@ The portable skill contains ten files, including seven topic references. Release
 
 ## Distribution boundary
 
-The portable ZIP contains the same ten instruction files as v0.8.1. Use the source at the release tag for [change review](change-review.md), [rechecks](recheck.md), the [pilot](../evals/pilot.md) and [dashboard](standalone.md). Run the [portability checks](architecture.md#release-checks) before publishing. Private consumers and live models remain outside public release jobs.
+The portable ZIP contains the same ten files as v0.9.0. Use the source at the release tag for [upgrade, restore and rollback](compatibility.md), [change review](change-review.md), [rechecks](recheck.md), the [pilot](../evals/pilot.md) and [dashboard](standalone.md). Run the [portability checks](architecture.md#release-checks) before publishing. Private consumers and live models remain outside public release jobs.
 
 ## Verify and install a release
 
@@ -14,18 +14,18 @@ Install under the same account and environment that runs the host. If you use WS
 
 Check GitHub CLI sign-in with `gh auth status`. If needed, complete `gh auth login` using your own GitHub account. You do not need write or administrator access to this public repository to verify a release.
 
-For **v0.9.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v0.9.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v0.9.0.
+For **v1.0.0**, use the source commit in the [current release notes](https://github.com/zrack/security-audit-skill/releases/tag/v1.0.0) after independently checking the tag and reviewed source. Apply that commit and version to the verification commands below. The [source-checkout quickstart](../README.md#install) also selects v1.0.0.
 
 ### 1. Download and verify
 
 Run in your terminal. Create a new, empty directory first; choose another directory name if it already exists. These commands work in macOS/Linux shells and Windows PowerShell:
 
 ```sh
-mkdir security-audit-v0.9.0
-cd security-audit-v0.9.0
-gh release verify v0.9.0 --repo zrack/security-audit-skill
-gh release download v0.9.0 --repo zrack/security-audit-skill --pattern security-audit.zip
-gh release verify-asset v0.9.0 security-audit.zip --repo zrack/security-audit-skill
+mkdir security-audit-v1.0.0
+cd security-audit-v1.0.0
+gh release verify v1.0.0 --repo zrack/security-audit-skill
+gh release download v1.0.0 --repo zrack/security-audit-skill --pattern security-audit.zip
+gh release verify-asset v1.0.0 security-audit.zip --repo zrack/security-audit-skill
 ```
 
 Verify the ZIP's build identity against the reviewed source and workflow commit. Replace both occurrences of REVIEWED_COMMIT with the same lowercase 40-character commit from the reviewed release. Never trust a commit supplied only by the downloaded metadata.
@@ -77,7 +77,7 @@ Using your file manager, create the parent `skills` directory below if needed, t
 | Claude Code | `~/.claude/skills/` | `%USERPROFILE%\.claude\skills\` |
 | Codex | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` |
 
-Here, `~` and `%USERPROFILE%` refer to your user home/profile folder. Enable hidden-file display if your file manager hides the dot-prefixed directories. Use a destination with no existing `security-audit` folder; compare and back up an older installation before replacing it.
+Here, `~` and `%USERPROFILE%` refer to your user home/profile folder. Enable hidden-file display if your file manager hides the dot-prefixed directories. Use an empty destination. If the skill already exists, follow the [switch procedure](compatibility.md#switch-an-installed-copy).
 
 For example, a Codex installation must end in `~/.agents/skills/security-audit/SKILL.md` (Windows: `%USERPROFILE%\.agents\skills\security-audit\SKILL.md`). Avoid an extra `security-audit/security-audit` level. The ZIP intentionally excludes Python utilities. Use the tagged source checkout for [structured report conversion](structured-reviews.md).
 
@@ -136,6 +136,10 @@ gh workflow run release.yml --repo zrack/security-audit-skill --ref main \
 The ZIP is accompanied by checksums, build metadata, and its provenance bundle. GitHub's release attestation locks the published tag/assets to a signed release record. Build provenance separately identifies the workflow and source revision. Consumers must verify those identities for the controls to help.
 
 Python uses the current patch in the workflow's selected minor version, and the actual runtime is recorded. Package tests check repeated builds within one runtime; identical DEFLATE bytes across different Python/zlib versions are not promised.
+
+### Verify the published build
+
+Download the final ZIP and tagged source to a clean directory. Verify the release, asset and signer as above. Then [run the public rehearsal](compatibility.md#public-rehearsal) against the published ZIP. Keep the receipt with the reviewed commit. Record independent operator feedback separately from automated results.
 
 ## Recover from a failed release
 

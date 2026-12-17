@@ -31,7 +31,7 @@ def _replacement(review, digest):
         "version": "2.1.0",
         "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
         "runs": [{
-            "tool": {"driver": {"name": "Security Audit", "version": "0.8.1"}},
+            "tool": {"driver": {"name": "Security Audit", "version": "1.0.0"}},
             "automationDetails": {"id": f"security-audit-minimal/{namespace}/"},
             "properties": {"reviewHash": digest, "revision": review["revision"]},
             "results": results,

@@ -2,6 +2,8 @@
 
 [Portability](architecture.md) puts the integration boundary at a versioned local file. The [standalone workflow](standalone.md) is complete without a consumer. Integrations may add project matching, private storage, approvals and views of their own.
 
+A [restored history](compatibility.md#restore-a-history) may contain summaries a consumer already accepted. Compare its last receipt with the selected history before resuming handoff. Restoration alone authorizes no resend.
+
 The [advisory report](change-review.md) is private working material. Do not import it as an accepted summary or use its process status to change a decision gate.
 
 ## Public contract
