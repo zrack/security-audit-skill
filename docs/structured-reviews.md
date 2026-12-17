@@ -23,6 +23,8 @@ Each numbered directory contains:
 | `review.sarif` | SARIF 2.1.0 for a complete scope only |
 | `summary.json` | [Compact source observation](../schemas/summary-v2.schema.json) with repository, revision, scope hash, sequence, coverage, digests and counts |
 
+**Before a replacement export**, check the matching summary. Require complete coverage and zero unverified findings. A complete review can omit an open finding without resolving it. The local SARIF can then contain zero results while the history still shows an open issue. Inspect source locations and evidence for sensitive information and verify the intended revision before authorizing any handoff.
+
 SARIF severity maps low to note, medium to warning, and high and critical to error. Original severity remains in properties. Rule IDs group issues. A custom partial fingerprint combines repository, scope, rule and occurrence identity across line moves. Consumers may apply their own matching. Verify any external import independently. Never upload a partial review as a complete replacement. No upload is performed here.
 
 ## Subsequent reviews
@@ -53,6 +55,8 @@ python3 scripts/findings.py review.json --history ../private-history --fail-on-r
 | 0 | Valid record with no requested blocking condition. Persistent issues may remain. |
 | 2 | Input or history error, or incomplete or unverified evidence under the regression check |
 | 3 | Complete comparison contains new, reopened or escalated issues |
+
+**Keep comparison and acceptance separate.** Use the read-only command above on each candidate. Protect the accepted digest outside the candidate job. A newly linked review of the same unresolved finding after an append can return 0 because the finding is now persistent. See the [worked example](review-2026-12-16.md#two-reproduction-checks).
 
 If incomplete evidence and a regression coexist, exit 2 takes priority. Check the summary for both. Combining `--apply` and `--fail-on-regression` appends valid observations before returning the status, including failed checks. Every run replays previous reviews and compares stored projections. Gaps, modified output, stale baselines and scope mismatches stop the operation. Keep independent backups and the trusted last digest to detect truncation or coordinated rewrites. Do not edit old records. Inspect interrupted staging directories before resuming.
 
