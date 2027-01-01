@@ -225,6 +225,8 @@ Start with the [four-session pilot](evals/pilot.md). See the [validation record]
 
 The [36-case suite](evals/README.md#compare-three-conditions) lets an operator compare a control, a previous release and a candidate on matched tasks. The comparison keeps missing observations, invalid fixtures and regressions visible. CI checks preparation and grading logic. Live host results require separate sessions.
 
+[What did the reports miss?](https://github.com/zrack/zrack/blob/main/experiments/failures.md#four-reviews) The engineering field manual connects this pilot to a way of checking review claims.
+
 ## Development
 
 Run the repository checks after making changes:
